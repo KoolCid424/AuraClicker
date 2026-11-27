@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,18 +69,79 @@ h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
     text-decoration: none;
 }
 #message { color: #bbb; }
+#avatarEditor {
+    display: none;
+    margin: 22px 0;
+    padding: 18px;
+    border-radius: 16px;
+    background: #ffffff0d;
+}
+#avatarEditor p {
+    color: #bbb;
+    font-size: 13px;
+    margin-top: 0;
+}
+#avatarChoices {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.avatarChoice {
+    width: 43px;
+    height: 43px;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    background: #ffffff12;
+    font-size: 24px;
+    cursor: pointer;
+}
+.avatarChoice.selected {
+    border: 2px solid #a78bfa;
+    background: #713cff55;
+}
+#saveAvatar {
+    margin-top: 15px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #713cff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+#saveAvatar:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+#avatarMessage {
+    display: block;
+    margin-top: 10px;
+    color: #aaa;
+    font-size: 12px;
+}
 </style>
 </head>
 <body>
 <div class="card">
     <div class="avatar" id="avatar">?</div>
+
     <h1>
-    <span id="username">Loading...</span>
-    <span id="verifiedBadge" style="display:none;color:#1d9bf0;font-size:22px;"
-    title="This account is owned by the official creator!">✔</span>
-</h1>
+        <span id="username">Loading...</span>
+        <span id="verifiedBadge" style="display:none;color:#1d9bf0;font-size:22px;"
+        title="This account is owned by the official creator!">✔</span>
+    </h1>
+
     <div class="subtitle">AuraClicker Player Profile</div>
     <div id="message">Loading player data...</div>
+
+    <div id="avatarEditor">
+        <p>CHOOSE YOUR AVATAR</p>
+        <div id="avatarChoices"></div>
+        <button id="saveAvatar" disabled>Save Avatar</button>
+        <span id="avatarMessage"></span>
+    </div>
+
     <div class="stats" id="stats" style="display:none">
         <div class="stat">
             <strong id="aura">0</strong>
@@ -98,6 +160,7 @@ h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
             <span>LAST UPDATED</span>
         </div>
     </div>
+
     <a class="back" href="/">Back to AuraClicker</a>
 </div>
 
@@ -108,25 +171,96 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const username = new URLSearchParams(location.search).get("user");
 
+const avatarOptions = [
+    "😎","😀","🤩","🔥","👑","💎","🚀","👽",
+    "🤖","🐸","🐵","🦊","🐼","🐱","🐲","🤑",
+    "⚡","🌟","🎮","💀","🧠","🍕","🦄","🏆"
+];
+
+let selectedAvatar = "😎";
+let currentUserId = null;
+
 function formatNumber(number) {
     return Number(number || 0).toLocaleString("en-GB", {
         maximumFractionDigits: 0
     });
 }
 
+function setupAvatarPicker(currentAvatar) {
+    selectedAvatar = currentAvatar || "😎";
+
+    const choices = document.getElementById("avatarChoices");
+    const saveButton = document.getElementById("saveAvatar");
+
+    choices.innerHTML = "";
+
+    avatarOptions.forEach(emoji => {
+        const button = document.createElement("button");
+        button.className = "avatarChoice";
+        button.type = "button";
+        button.textContent = emoji;
+        button.setAttribute("aria-label", "Choose " + emoji);
+
+        if (emoji === selectedAvatar) {
+            button.classList.add("selected");
+        }
+
+        button.addEventListener("click", () => {
+            selectedAvatar = emoji;
+
+            document.querySelectorAll(".avatarChoice").forEach(choice => {
+                choice.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+            document.getElementById("avatar").textContent = emoji;
+            saveButton.disabled = false;
+            document.getElementById("avatarMessage").textContent =
+                "Don't forget to save your avatar!";
+        });
+
+        choices.appendChild(button);
+    });
+
+    saveButton.disabled = true;
+}
+
+document.getElementById("saveAvatar").addEventListener("click", async () => {
+    const saveButton = document.getElementById("saveAvatar");
+    const message = document.getElementById("avatarMessage");
+
+    if (!currentUserId) return;
+
+    saveButton.disabled = true;
+    message.textContent = "Saving...";
+
+    const { error } = await db
+        .from("player_profiles")
+        .update({ avatar: selectedAvatar })
+        .eq("user_id", currentUserId);
+
+    if (error) {
+        message.textContent = "Couldn't save avatar. Check your profile permissions.";
+        saveButton.disabled = false;
+        return;
+    }
+
+    document.getElementById("avatar").textContent = selectedAvatar;
+    message.textContent = "Avatar saved successfully! 🎉";
+});
+
 async function loadProfile() {
     if (!username) {
-        document.getElementById("message").textContent = "No username supplied.";
+        document.getElementById("message").textContent =
+            "No username supplied.";
         return;
     }
 
     document.getElementById("username").textContent = username;
-    document.getElementById("avatar").textContent =
-        username.charAt(0).toUpperCase();
 
     const { data, error } = await db
         .from("player_profiles")
-        .select("username,total_aura,rebirths,rank,updated_at")
+        .select("user_id,username,total_aura,rebirths,rank,updated_at,avatar")
         .ilike("username", username)
         .maybeSingle();
 
@@ -137,11 +271,21 @@ async function loadProfile() {
     }
 
     document.getElementById("username").textContent = data.username;
+
     if (data.username === "The_Creator") {
-    document.getElementById("verifiedBadge").style.display = "inline";
-}
-    document.getElementById("avatar").textContent =
-        data.username.charAt(0).toUpperCase();
+        document.getElementById("verifiedBadge").style.display = "inline";
+    }
+
+    const avatar = data.avatar || data.username.charAt(0).toUpperCase();
+    document.getElementById("avatar").textContent = avatar;
+
+    const { data: userResult } = await db.auth.getUser();
+
+    if (userResult?.user && userResult.user.id === data.user_id) {
+        currentUserId = userResult.user.id;
+        document.getElementById("avatarEditor").style.display = "block";
+        setupAvatarPicker(data.avatar || "😎");
+    }
 
     document.getElementById("aura").textContent =
         formatNumber(data.total_aura);
@@ -149,7 +293,8 @@ async function loadProfile() {
     document.getElementById("rebirths").textContent =
         formatNumber(data.rebirths);
 
-    document.getElementById("rank").textContent = data.rank || "Unranked";
+    document.getElementById("rank").textContent =
+        data.rank || "Unranked";
 
     document.getElementById("updated").textContent =
         data.updated_at
