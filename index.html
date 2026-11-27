@@ -343,7 +343,7 @@ $("soundToggle").addEventListener("change",e=>{settings.sound=e.target.checked;l
 $("reducedToggle").addEventListener("change",e=>{settings.reduced=e.target.checked;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))});
 $("formatToggle").addEventListener("change",e=>{settings.format=e.target.value;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));render()});
 $("aboutLink").addEventListener("click",e=>{e.preventDefault();alert("Tap the orb to earn aura. Buy upgrades to boost clicks and passive aura. Reach the rebirth requirement to reset for a permanent multiplier.")});
-$("privacyLink").addEventListener("click",e=>{e.preventDefault();alert("Guest progress is stored in your browser. Signed-in saves and your chosen player name, rank, aura and rebirth count are stored in the AuraClicker Supabase project. Do not use your real name.")});
+if ($("privacyLink")) $("privacyLink").addEventListener("click",e=>{e.preventDefault();alert("Guest progress is stored in your browser. Signed-in saves and your chosen player name, rank, aura and rebirth count are stored in the AuraClicker Supabase project. Do not use your real name.")});
 
 loadLocal();checkAchievements();render();$("year").textContent=new Date().getFullYear();$("soundToggle").checked=!!settings.sound;$("reducedToggle").checked=!!settings.reduced;$("formatToggle").value=settings.format||"short";initAuth();
 setInterval(()=>{const now=Date.now(),dt=Math.min(2,Math.max(0,(now-lastTick)/1000));lastTick=now;if(dt>0){const gain=autoPower()*dt;state.aura+=gain;state.totalEarned+=gain;state.playSeconds+=dt;checkAchievements();render()}if(now-(state.lastSeen||now)>5000)saveLocal();},1000);
