@@ -73,7 +73,11 @@ h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
 <body>
 <div class="card">
     <div class="avatar" id="avatar">?</div>
-    <h1 id="username">Loading...</h1>
+    <h1>
+    <span id="username">Loading...</span>
+    <span id="verifiedBadge" style="display:none;color:#1d9bf0;font-size:22px;"
+    title="This account is owned by the official creator!">✔</span>
+</h1>
     <div class="subtitle">AuraClicker Player Profile</div>
     <div id="message">Loading player data...</div>
     <div class="stats" id="stats" style="display:none">
@@ -133,6 +137,9 @@ async function loadProfile() {
     }
 
     document.getElementById("username").textContent = data.username;
+    if (data.username === "The_Creator") {
+    document.getElementById("verifiedBadge").style.display = "inline";
+}
     document.getElementById("avatar").textContent =
         data.username.charAt(0).toUpperCase();
 
