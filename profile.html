@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuraClicker Profile</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: radial-gradient(circle at top, #27205b, #090914 65%);
+}
+.card {
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    text-align: center;
+    border: 1px solid #ffffff25;
+    border-radius: 24px;
+    background: #ffffff0d;
+    box-shadow: 0 20px 70px #0008;
+    backdrop-filter: blur(20px);
+}
+.avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#7c3aed,#06b6d4);
+    font-size: 38px;
+    font-weight: bold;
+}
+h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
+.subtitle { color: #aaa; margin-bottom: 28px; }
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.stat {
+    padding: 20px 10px;
+    border-radius: 15px;
+    background: #ffffff12;
+}
+.stat strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+.stat span { color: #aaa; font-size: 12px; }
+.back {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    background: #713cff;
+    color: white;
+    text-decoration: none;
+}
+#message { color: #bbb; }
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="avatar" id="avatar">?</div>
+    <h1 id="username">Loading...</h1>
+    <div class="subtitle">AuraClicker Player Profile</div>
+    <div id="message">Loading player data...</div>
+    <div class="stats" id="stats" style="display:none">
+        <div class="stat">
+            <strong id="aura">0</strong>
+            <span>TOTAL AURA</span>
+        </div>
+        <div class="stat">
+            <strong id="rebirths">0</strong>
+            <span>REBIRTHS</span>
+        </div>
+        <div class="stat">
+            <strong id="rank">-</strong>
+            <span>RANK</span>
+        </div>
+        <div class="stat">
+            <strong id="updated">-</strong>
+            <span>LAST UPDATED</span>
+        </div>
+    </div>
+    <a class="back" href="/">Back to AuraClicker</a>
+</div>
+
+<script>
+const SUPABASE_URL = "https://fmbcketrlexvchhybfnb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_u1hA-60VM1ggOp1Byn7KTA_I8ylhIou";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const username = new URLSearchParams(location.search).get("user");
+
+function formatNumber(number) {
+    return Number(number || 0).toLocaleString("en-GB", {
+        maximumFractionDigits: 0
+    });
+}
+
+async function loadProfile() {
+    if (!username) {
+        document.getElementById("message").textContent = "No username supplied.";
+        return;
+    }
+
+    document.getElementById("username").textContent = username;
+    document.getElementById("avatar").textContent =
+        username.charAt(0).toUpperCase();
+
+    const { data, error } = await db
+        .from("player_profiles")
+        .select("username,total_aura,rebirths,rank,updated_at")
+        .ilike("username", username)
+        .maybeSingle();
+
+    if (error || !data) {
+        document.getElementById("message").textContent =
+            "Player profile not found.";
+        return;
+    }
+
+    document.getElementById("username").textContent = data.username;
+    document.getElementById("avatar").textContent =
+        data.username.charAt(0).toUpperCase();
+
+    document.getElementById("aura").textContent =
+        formatNumber(data.total_aura);
+
+    document.getElementById("rebirths").textContent =
+        formatNumber(data.rebirths);
+
+    document.getElementById("rank").textContent = data.rank || "Unranked";
+
+    document.getElementById("updated").textContent =
+        data.updated_at
+            ? new Date(data.updated_at).toLocaleDateString("en-GB")
+            : "Unknown";
+
+    document.getElementById("message").style.display = "none";
+    document.getElementById("stats").style.display = "grid";
+}
+
+loadProfile();
+</script>
+</body>
+</html>
