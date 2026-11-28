@@ -633,12 +633,36 @@ function setModalStatus(id,message,type=""){
 }
 
 async function adminAction(payload){
+  const {
+    data:{session},
+    error:sessionError
+  }=await sb.auth.getSession();
+
+  if(sessionError)throw sessionError;
+
+  if(!session?.access_token){
+    throw new Error("Your login session has expired. Please sign in again.");
+  }
+
+  if(session.user.id!==CREATOR_ID){
+    throw new Error("The currently signed-in account is not the creator account.");
+  }
+
   const {data,error}=await sb.functions.invoke(
     "creator-admin",
-    {body:payload}
+    {
+      body:payload,
+      headers:{
+        Authorization:`Bearer ${session.access_token}`
+      }
+    }
   );
 
-  if(error)throw error;
+  if(error){
+    console.error("Creator function error:",error);
+    throw error;
+  }
+
   if(!data?.success){
     throw new Error(data?.error||data?.message||"The server rejected the action.");
   }
