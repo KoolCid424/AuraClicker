@@ -4,10 +4,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
 <title>AuraClicker Creator Console</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-  
+:root{
+  color-scheme:dark;
+  --bg:#090b12;
+  --panel:#121622;
+  --border:#252b3b;
+  --muted:#929bb0;
+  --accent:#8b7cff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#f5f6ff;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header{
+  min-height:70px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 6%;
+  background:#0d1019;
+  gap:15px;
+}
+.brand{font-weight:800;letter-spacing:-.5px}
+.brand span{color:var(--accent)}
+main{max-width:1050px;margin:55px auto;padding:0 22px}
+.eyebrow{
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--accent);
+  font-weight:800;
+}
+h1{font-size:34px;margin:10px 0 8px;letter-spacing:-1px}
+h2{margin-top:12px}
+h3{margin-top:0}
+.subtitle{color:var(--muted);margin:0 0 32px}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:18px;
+}
+.status{display:flex;align-items:center;gap:10px;font-size:14px}
+.dot{
+  width:9px;height:9px;border-radius:50%;
+  background:#f0b44b;
+}
+.dot.good{background:#48d597}
+.dot.bad{background:#ff647c}
+button{
+  border:1px solid var(--border);
+  background:#1b2130;
+  color:white;
+  padding:11px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.hidden{display:none!important}
+#message,#statsUpdated{
+  margin-top:15px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
 .stats{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
@@ -19,6 +93,7 @@
   border:1px solid var(--border);
   border-radius:12px;
   padding:18px;
+  min-width:0;
 }
 .stat span{
   display:block;
@@ -32,189 +107,249 @@
   font-size:27px;
   margin-top:12px;
   letter-spacing:-1px;
+  overflow-wrap:anywhere;
 }
-
-:root{color-scheme:dark;--bg:#090b12;--panel:#121622;--border:#252b3b;--muted:#929bb0;--accent:#8b7cff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f5f6ff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{height:70px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0d1019}
-.brand{font-weight:800;letter-spacing:-.5px}
-.brand span{color:var(--accent)}
-main{max-width:1050px;margin:55px auto;padding:0 22px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:800}
-h1{font-size:34px;margin:10px 0 8px;letter-spacing:-1px}
-.subtitle{color:var(--muted);margin:0 0 32px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:18px}
-.status{display:flex;align-items:center;gap:10px;font-size:14px}
-.dot{width:9px;height:9px;border-radius:50%;background:#f0b44b}
-.dot.good{background:#48d597}
-.dot.bad{background:#ff647c}
-button{border:1px solid var(--border);background:#1b2130;color:white;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:700}
-button:hover{border-color:var(--accent)}
-button.primary{background:var(--accent);border-color:var(--accent);color:white}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.small{font-size:12px;color:var(--muted);line-height:1.6}
-.hidden{display:none!important}
-#message{margin-top:15px;color:var(--muted);font-size:13px;line-height:1.6}
-footer{text-align:center;color:#697287;font-size:12px;padding:35px}
+.searchbar{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+input{
+  flex:1;
+  min-width:180px;
+  background:#0d111c;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  font:inherit;
+}
+input:focus{outline:1px solid var(--accent)}
+.player-card{
+  background:#0d111c;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.player-details{
+  margin-top:20px;
+  background:#0d111c;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+}
+.player-info{line-height:2;overflow-wrap:anywhere}
+.save-data{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#090b12;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:10px;
+  font-size:12px;
+  max-height:350px;
+  overflow:auto;
+}
+footer{
+  text-align:center;
+  color:#697287;
+  font-size:12px;
+  padding:35px;
+}
+@media(max-width:550px){
+  main{margin:30px auto}
+  .panel{padding:18px}
+  h1{font-size:29px}
+  header{padding:12px 18px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="brand">AuraClicker <span>CREATOR</span></div>
   <button onclick="location.href='/'">← Back to game</button>
 </header>
 
 <main>
+
   <div class="eyebrow">PRIVATE MANAGEMENT AREA</div>
   <h1>Creator Console</h1>
   <p class="subtitle">The control centre for AuraClicker.</p>
 
+  <!-- ACCESS VERIFICATION -->
   <section class="panel">
     <div class="status">
       <span class="dot" id="statusDot"></span>
       <strong id="statusTitle">Checking creator access...</strong>
     </div>
-    <p class="small" id="statusDescription">Verifying your account securely with the server.</p>
+
+    <p class="small" id="statusDescription">
+      Verifying your account securely with the server.
+    </p>
+
     <div class="actions">
-      <button class="primary" id="retryBtn" onclick="checkAccess()">Retry verification</button>
-      <button onclick="location.href='/'">Return to AuraClicker</button>
+      <button class="primary" id="retryBtn" type="button">
+        Retry verification
+      </button>
+      <button onclick="location.href='/'">
+        Return to AuraClicker
+      </button>
     </div>
+
     <div id="message"></div>
   </section>
 
-  
-<section class="panel hidden" id="playerManager">
-  <div class="eyebrow">PLAYER DATABASE</div>
-  <h2>Player Manager</h2>
-  <p class="small">Search and inspect AuraClicker accounts.</p>
+  <!-- LIVE STATISTICS -->
+  <section class="panel hidden" id="dashboard">
 
-  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
-    <input id="playerSearch" type="search" placeholder="Search username..."
-      style="flex:1;min-width:180px;background:#0d111c;color:white;border:1px solid var(--border);border-radius:10px;padding:13px">
-    <button class="primary" id="searchPlayersBtn" type="button">Search</button>
-  </div>
+    <div class="eyebrow">ACCESS GRANTED</div>
+    <h2>Welcome, Creator.</h2>
+    <p class="small">Your private AuraClicker management dashboard.</p>
 
-  <div id="playerResults" style="margin-top:20px">
-    <p class="small">Enter a username to find a player.</p>
-  </div>
+    <div class="stats">
 
-  <div id="playerDetails" class="hidden" style="margin-top:20px"></div>
-</section>
+      <div class="stat">
+        <span>REGISTERED PLAYERS</span>
+        <strong id="statPlayers">...</strong>
+      </div>
 
+      <div class="stat">
+        <span>PLAYERS WITH SAVES</span>
+        <strong id="statSaves">...</strong>
+      </div>
 
-<section class="panel hidden" id="dashboard">
-  <div class="eyebrow">ACCESS GRANTED</div>
-  <h2>Welcome, Creator.</h2>
-  <p class="small">Your private AuraClicker management dashboard.</p>
+      <div class="stat">
+        <span>TOTAL AURA</span>
+        <strong id="statAura">...</strong>
+      </div>
 
-  <div class="stats">
-    <div class="stat">
-      <span>REGISTERED PLAYERS</span>
-      <strong id="statPlayers">...</strong>
+      <div class="stat">
+        <span>TOTAL REBIRTHS</span>
+        <strong id="statRebirths">...</strong>
+      </div>
+
+      <div class="stat">
+        <span>DIFFERENT RANKS</span>
+        <strong id="statRanks">...</strong>
+      </div>
+
     </div>
-    <div class="stat">
-      <span>PLAYERS WITH SAVES</span>
-      <strong id="statSaves">...</strong>
-    </div>
-    <div class="stat">
-      <span>TOTAL AURA</span>
-      <strong id="statAura">...</strong>
-    </div>
-    <div class="stat">
-      <span>TOTAL REBIRTHS</span>
-      <strong id="statRebirths">...</strong>
-    </div>
-    <div class="stat">
-      <span>DIFFERENT RANKS</span>
-      <strong id="statRanks">...</strong>
-    </div>
-  </div>
 
-  <div class="actions">
-    <button class="primary" onclick="loadStats()">↻ Refresh statistics</button>
-  </div>
-  <p class="small" id="statsUpdated">Waiting for statistics...</p>
-</section>
+    <div class="actions">
+      <button class="primary" id="refreshStatsBtn">
+        ↻ Refresh statistics
+      </button>
+    </div>
 
+    <p class="small" id="statsUpdated">Waiting for statistics...</p>
 
-<footer>AuraClicker Creator Console · Private administration</footer>
+  </section>
+
+  <!-- PLAYER MANAGER -->
+  <section class="panel hidden" id="playerManager">
+
+    <div class="eyebrow">PLAYER DATABASE</div>
+    <h2>Player Manager</h2>
+    <p class="small">Search and inspect AuraClicker accounts.</p>
+
+    <div class="searchbar">
+      <input
+        id="playerSearch"
+        type="search"
+        maxlength="20"
+        placeholder="Search username..."
+        autocomplete="off"
+      >
+      <button class="primary" id="searchPlayersBtn" type="button">
+        Search
+      </button>
+    </div>
+
+    <div id="playerResults" style="margin-top:20px">
+      <p class="small">Enter a username to find a player.</p>
+    </div>
+
+    <div id="playerDetails" class="hidden"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  AuraClicker Creator Console · Private administration
+</footer>
 
 <script>
+"use strict";
+
 const SUPABASE_URL="https://fmbcketrlexvchhybfnb.supabase.co";
 const SUPABASE_KEY="sb_publishable_u1hA-60VM1ggOp1Byn7KTA_I8ylhIou";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+const sb=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $=id=>document.getElementById(id);
+
+function setStatus(type,title,description){
+  $("statusDot").className="dot "+type;
+  $("statusTitle").textContent=title;
+  $("statusDescription").textContent=description;
+}
+
+// LIVE STATISTICS
 async function loadStats(){
-  const updated=document.getElementById("statsUpdated");
+  const updated=$("statsUpdated");
+  const button=$("refreshStatsBtn");
+
   updated.textContent="Loading statistics...";
+  button.disabled=true;
 
   try{
-    const {data,error}=await sb.functions.invoke("creator-admin",{
-      body:{}
-    });
+    const {data,error}=await sb.functions.invoke(
+      "creator-admin",
+      {body:{action:"stats"}}
+    );
 
     if(error)throw error;
-    if(!data?.success||!data?.stats)throw new Error(data?.error||"Statistics unavailable.");
+    if(!data?.success||!data?.stats){
+      throw new Error(data?.error||"Statistics unavailable.");
+    }
 
     const s=data.stats;
     const format=n=>Number(n||0).toLocaleString("en-GB");
 
-    document.getElementById("statPlayers").textContent=format(s.registeredPlayers);
-    document.getElementById("statSaves").textContent=format(s.savedPlayers);
-    document.getElementById("statAura").textContent=format(s.totalAura);
-    document.getElementById("statRebirths").textContent=format(s.totalRebirths);
-    document.getElementById("statRanks").textContent=format(s.ranks);
+    $("statPlayers").textContent=format(s.registeredPlayers);
+    $("statSaves").textContent=format(s.savedPlayers);
+    $("statAura").textContent=format(s.totalAura);
+    $("statRebirths").textContent=format(s.totalRebirths);
+    $("statRanks").textContent=format(s.ranks);
 
     updated.textContent="Last updated: "+new Date().toLocaleTimeString();
+
   }catch(error){
     updated.textContent="Could not load statistics: "+error.message;
+  }finally{
+    button.disabled=false;
   }
 }
 
-function setStatus(type,title,description){
-  document.getElementById("statusDot").className="dot "+type;
-  document.getElementById("statusTitle").textContent=title;
-  document.getElementById("statusDescription").textContent=description;
-}
-document.getElementById("searchPlayersBtn").addEventListener("click", searchPlayers);
-  async function checkAccess(){
-  const button=document.getElementById("retryBtn");
-  const dashboard=document.getElementById("dashboard");
-  const message=document.getElementById("message");
-  button.disabled=true;
-  dashboard.classList.add("hidden");
-  message.textContent="";
-  setStatus("","Checking access...","Verifying your signed-in account.");
-
-  try{
-    const {data:{session},error:sessionError}=await sb.auth.getSession();
-    if(sessionError)throw sessionError;
-
-    if(!session){
-      setStatus("bad","Sign-in required","Please sign in to your AuraClicker creator account first.");
-      message.textContent="You will be redirected to the game in a moment.";
-      setTimeout(()=>location.href="/",1800);
-      return;
-    }
-
-    const {data,error}=await sb.functions.invoke("creator-admin",{
-      body:{}
-    });
-
-    if(error)throw error;
-    if(!data||data.success!==true||data.creator!==true){
-      throw new Error(data?.message||"Creator access was not confirmed.");
-    }
-
-    setStatus("good","Creator access verified","The server has confirmed your creator permissions.");
-    dashboard.classList.remove("hidden");
-    loadStats();
-    
+// SEARCH PLAYERS
 async function searchPlayers(){
-  const query=document.getElementById("playerSearch").value.trim();
-  const results=document.getElementById("playerResults");
-  const details=document.getElementById("playerDetails");
+  const query=$("playerSearch").value.trim();
+  const results=$("playerResults");
+  const details=$("playerDetails");
+  const button=$("searchPlayersBtn");
 
   details.classList.add("hidden");
 
@@ -224,39 +359,57 @@ async function searchPlayers(){
   }
 
   results.textContent="Searching players...";
+  button.disabled=true;
 
   try{
-    const {data,error}=await sb.functions.invoke("creator-admin",{
-      body:{action:"searchPlayers",query}
-    });
+    const {data,error}=await sb.functions.invoke(
+      "creator-admin",
+      {
+        body:{
+          action:"searchPlayers",
+          query
+        }
+      }
+    );
 
     if(error)throw error;
-    if(!data?.success)throw new Error(data?.error||"Search failed.");
+    if(!data?.success){
+      throw new Error(data?.error||"Search failed.");
+    }
 
     results.replaceChildren();
 
-    if(!data.players.length){
+    if(!data.players?.length){
       results.textContent="No players found.";
       return;
     }
 
     data.players.forEach(player=>{
       const card=document.createElement("div");
-      card.style.cssText="background:#0d111c;border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap";
+      card.className="player-card";
 
       const info=document.createElement("div");
+
       const name=document.createElement("strong");
       name.textContent=(player.avatar||"😎")+" "+player.username;
+
       const sub=document.createElement("div");
       sub.className="small";
-      sub.textContent=(player.rank||"Unknown rank")+" · "+Number(player.rebirths||0).toLocaleString()+" rebirths · "+Number(player.total_aura||0).toLocaleString()+" aura";
+      sub.textContent=
+        (player.rank||"Unknown rank")+
+        " · "+Number(player.rebirths||0).toLocaleString()+
+        " rebirths · "+
+        Number(player.total_aura||0).toLocaleString()+
+        " aura";
 
       info.append(name,sub);
 
       const view=document.createElement("button");
       view.className="primary";
       view.textContent="View player";
-      view.addEventListener("click",()=>viewPlayer(player.user_id));
+      view.addEventListener("click",()=>{
+        viewPlayer(player.user_id);
+      });
 
       card.append(info,view);
       results.append(card);
@@ -264,41 +417,56 @@ async function searchPlayers(){
 
   }catch(error){
     results.textContent="Search error: "+error.message;
+  }finally{
+    button.disabled=false;
   }
 }
 
+// VIEW PLAYER DETAILS
 async function viewPlayer(userId){
-  const details=document.getElementById("playerDetails");
+  const details=$("playerDetails");
+
   details.classList.remove("hidden");
   details.textContent="Loading player details...";
 
   try{
-    const {data,error}=await sb.functions.invoke("creator-admin",{
-      body:{action:"playerDetails",user_id:userId}
-    });
+    const {data,error}=await sb.functions.invoke(
+      "creator-admin",
+      {
+        body:{
+          action:"playerDetails",
+          user_id:userId
+        }
+      }
+    );
 
     if(error)throw error;
-    if(!data?.success)throw new Error(data?.error||"Could not load player.");
+    if(!data?.success){
+      throw new Error(data?.error||"Could not load player.");
+    }
 
     const p=data.player;
     const save=data.save;
 
     details.replaceChildren();
+    details.className="player-details";
 
     const heading=document.createElement("h3");
     heading.textContent=(p.avatar||"😎")+" "+p.username;
 
     const stats=document.createElement("div");
-    stats.className="small";
-    stats.style.lineHeight="2";
+    stats.className="small player-info";
+
     stats.textContent=[
       "User ID: "+p.user_id,
       "Rank: "+(p.rank||"Unknown"),
       "Total aura: "+Number(p.total_aura||0).toLocaleString(),
       "Rebirths: "+Number(p.rebirths||0).toLocaleString(),
-      "Last profile update: "+(p.updated_at?new Date(p.updated_at).toLocaleString():"Unknown"),
+      "Last profile update: "+
+        (p.updated_at?new Date(p.updated_at).toLocaleString():"Unknown"),
       "Save found: "+(save?"Yes":"No"),
-      "Save updated: "+(save?.updated_at?new Date(save.updated_at).toLocaleString():"Unknown"),
+      "Save updated: "+
+        (save?.updated_at?new Date(save.updated_at).toLocaleString():"Unknown"),
       "Bio: "+(p.bio||"No bio")
     ].join("\n");
 
@@ -306,28 +474,123 @@ async function viewPlayer(userId){
     saveHeading.textContent="Saved game data";
 
     const saveData=document.createElement("pre");
-    saveData.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;background:#090b12;border:1px solid var(--border);padding:14px;border-radius:10px;font-size:12px;max-height:350px;overflow:auto";
-    saveData.textContent=save?JSON.stringify(save.save_data,null,2):"No saved game data.";
+    saveData.className="save-data";
+    saveData.textContent=save
+      ?JSON.stringify(save.save_data,null,2)
+      :"No saved game data.";
 
-    details.append(heading,stats,saveHeading,saveData);
+    const close=document.createElement("button");
+    close.textContent="Close player details";
+    close.addEventListener("click",()=>{
+      details.classList.add("hidden");
+    });
+
+    details.append(
+      heading,
+      stats,
+      saveHeading,
+      saveData,
+      close
+    );
 
   }catch(error){
+    details.classList.remove("hidden");
     details.textContent="Player details error: "+error.message;
   }
 }
 
-    document.getElementById("playerManager").classList.remove("hidden");
+// CREATOR AUTHENTICATION
+async function checkAccess(){
+  const button=$("retryBtn");
+  const dashboard=$("dashboard");
+  const playerManager=$("playerManager");
+  const message=$("message");
+
+  button.disabled=true;
+  dashboard.classList.add("hidden");
+  playerManager.classList.add("hidden");
+  message.textContent="";
+
+  setStatus(
+    "",
+    "Checking access...",
+    "Verifying your signed-in account."
+  );
+
+  try{
+    const {
+      data:{session},
+      error:sessionError
+    }=await sb.auth.getSession();
+
+    if(sessionError)throw sessionError;
+
+    if(!session){
+      setStatus(
+        "bad",
+        "Sign-in required",
+        "Please sign in to your AuraClicker creator account first."
+      );
+
+      message.textContent="Returning to the game...";
+      setTimeout(()=>location.href="/",1800);
+      return;
+    }
+
+    const {data,error}=await sb.functions.invoke(
+      "creator-admin",
+      {body:{action:"stats"}}
+    );
+
+    if(error)throw error;
+
+    if(!data||data.success!==true||data.creator!==true){
+      throw new Error(
+        data?.message||data?.error||"Creator access was not confirmed."
+      );
+    }
+
+    setStatus(
+      "good",
+      "Creator access verified",
+      "The server has confirmed your creator permissions."
+    );
+
+    dashboard.classList.remove("hidden");
+    playerManager.classList.remove("hidden");
+
     message.textContent="Authentication successful.";
+
+    await loadStats();
+
   }catch(error){
     console.error("Creator verification:",error);
-    setStatus("bad","Access could not be verified","The server did not confirm creator access.");
+
+    setStatus(
+      "bad",
+      "Access could not be verified",
+      "The server did not confirm creator access."
+    );
+
     message.textContent=error.message||"An unexpected error occurred.";
+
   }finally{
     button.disabled=false;
   }
 }
 
+// BUTTON EVENTS
+$("searchPlayersBtn").addEventListener("click",searchPlayers);
+$("refreshStatsBtn").addEventListener("click",loadStats);
+$("retryBtn").addEventListener("click",checkAccess);
+
+$("playerSearch").addEventListener("keydown",event=>{
+  if(event.key==="Enter")searchPlayers();
+});
+
+// START
 checkAccess();
 </script>
+
 </body>
 </html>
