@@ -160,6 +160,9 @@ textarea{width:100%;min-height:100px;background:#090611;color:white;border:1px s
 <div id="signedInView" hidden>
 <div class="authfield"><label for="profileUsername">PLAYER NAME</label><input id="profileUsername" maxlength="20"></div>
 <p id="signedInSummary" class="subnote"></p>
+  <button class="pillbtn full" id="creatorConsoleBtn" hidden onclick="location.href='/creator.html'">
+  ⚡ Creator Console
+</button>
 <div class="actions"><button class="primary" id="saveProfileBtn">Save profile</button><button class="pillbtn" id="syncNowBtn">Sync now</button></div>
 <button class="pillbtn full" id="signOutBtn">Sign out</button>
 </div>
@@ -304,8 +307,24 @@ function loadLocal(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||"nul
 function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveLocal();queueCloudSync()},250)}
 function queueCloudSync(){if(!currentUser)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloudNow,1400)}
 function setAuthMessage(s){$("authMessage").textContent=s}
-function updateAccountUI(){const signed=!!currentUser;$("signedOutView").hidden=signed||recoveryMode;$("signedInView").hidden=!signed||recoveryMode;$("recoveryView").hidden=!recoveryMode;$("accountBtn").textContent=signed?"👤 "+(profileName||"Account").slice(0,14):"👤 Account";$("accountIntro").textContent=recoveryMode?"Reset your AuraClicker password.":signed?"Your account is connected. Cloud saves are enabled.":"Play as a guest or sign in to sync progress.";if(signed&&!recoveryMode){$("profileUsername").value=profileName||currentUser.email?.split("@")[0]||"AuraPlayer";$("signedInSummary").textContent="Signed in as "+(currentUser.email||"Google account")}}
-function makeUpgradeButton(u){const p=cost(u),b=document.createElement("button");b.className="upgrade";b.disabled=state.aura<p;b.innerHTML='<span class="uicon">'+u.icon+'</span><span><span class="uname">'+u.name+'</span><span class="udesc">'+u.desc+'</span><span class="owned">OWNED: '+owned(u.id)+'</span></span><span class="ucost">✨ '+number(p)+'</span>';b.addEventListener("click",()=>buy(u.id));return b}
+function updateAccountUI(){
+  const signed=!!currentUser;
+  const isCreator=currentUser?.id==="1cb36b9a-c912-414e-b4c8-832f890bdc76";
+
+  $("signedOutView").hidden=signed||recoveryMode;
+  $("signedInView").hidden=!signed||recoveryMode;
+  $("recoveryView").hidden=!recoveryMode;
+
+  $("creatorConsoleBtn").hidden=!isCreator;
+
+  $("accountBtn").textContent=signed?"👤 "+(profileName||"Account").slice(0,14):"👤 Account";
+  $("accountIntro").textContent=recoveryMode?"Reset your AuraClicker password.":signed?"Your account is connected. Cloud saves are enabled.":"Play as a guest or sign in to sync progress.";
+
+  if(signed&&!recoveryMode){
+    $("profileUsername").value=profileName||currentUser.email?.split("@")[0]||"AuraPlayer";
+    $("signedInSummary").textContent="Signed in as "+(currentUser.email||"Google account");
+  }
+}function makeUpgradeButton(u){const p=cost(u),b=document.createElement("button");b.className="upgrade";b.disabled=state.aura<p;b.innerHTML='<span class="uicon">'+u.icon+'</span><span><span class="uname">'+u.name+'</span><span class="udesc">'+u.desc+'</span><span class="owned">OWNED: '+owned(u.id)+'</span></span><span class="ucost">✨ '+number(p)+'</span>';b.addEventListener("click",()=>buy(u.id));return b}
 function renderShop(){$("shop").innerHTML="";upgrades.slice(0,6).forEach(u=>$('shop').appendChild(makeUpgradeButton(u)));$('shopHint').textContent="Showing 6 of "+upgrades.length+" upgrades"}
 function checkAchievements(){achievements.forEach(a=>{if(a.test(state)&&!state.unlocked.includes(a.id))state.unlocked.push(a.id)})}
 function renderAchievements(){$("achievements").innerHTML="";achievements.slice(0,6).forEach(a=>{const yes=state.unlocked.includes(a.id),d=document.createElement("div");d.className="achievement";d.innerHTML='<span class="achicon">'+a.icon+'</span><div><div class="achname">'+a.name+'</div><div class="achdesc">'+a.desc+'</div></div><span class="check">'+(yes?"✓":"🔒")+'</span>';if(yes)d.style.background="#c8ff4209";$('achievements').appendChild(d)});$('achCount').textContent=state.unlocked.length+" / "+achievements.length;$('achievementHint').textContent="Showing 6 of "+achievements.length+" achievements"}
