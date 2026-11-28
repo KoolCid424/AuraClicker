@@ -83,6 +83,25 @@ footer{text-align:center;color:#697287;font-size:12px;padding:35px}
     <div id="message"></div>
   </section>
 
+  
+<section class="panel hidden" id="playerManager">
+  <div class="eyebrow">PLAYER DATABASE</div>
+  <h2>Player Manager</h2>
+  <p class="small">Search and inspect AuraClicker accounts.</p>
+
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+    <input id="playerSearch" type="search" placeholder="Search username..."
+      style="flex:1;min-width:180px;background:#0d111c;color:white;border:1px solid var(--border);border-radius:10px;padding:13px">
+    <button class="primary" onclick="searchPlayers()">Search</button>
+  </div>
+
+  <div id="playerResults" style="margin-top:20px">
+    <p class="small">Enter a username to find a player.</p>
+  </div>
+
+  <div id="playerDetails" class="hidden" style="margin-top:20px"></div>
+</section>
+
 
 <section class="panel hidden" id="dashboard">
   <div class="eyebrow">ACCESS GRANTED</div>
@@ -191,6 +210,113 @@ async function checkAccess(){
     setStatus("good","Creator access verified","The server has confirmed your creator permissions.");
     dashboard.classList.remove("hidden");
     loadStats();
+    
+async function searchPlayers(){
+  const query=document.getElementById("playerSearch").value.trim();
+  const results=document.getElementById("playerResults");
+  const details=document.getElementById("playerDetails");
+
+  details.classList.add("hidden");
+
+  if(query.length<2){
+    results.textContent="Enter at least 2 characters.";
+    return;
+  }
+
+  results.textContent="Searching players...";
+
+  try{
+    const {data,error}=await sb.functions.invoke("creator-admin",{
+      body:{action:"searchPlayers",query}
+    });
+
+    if(error)throw error;
+    if(!data?.success)throw new Error(data?.error||"Search failed.");
+
+    results.replaceChildren();
+
+    if(!data.players.length){
+      results.textContent="No players found.";
+      return;
+    }
+
+    data.players.forEach(player=>{
+      const card=document.createElement("div");
+      card.style.cssText="background:#0d111c;border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap";
+
+      const info=document.createElement("div");
+      const name=document.createElement("strong");
+      name.textContent=(player.avatar||"😎")+" "+player.username;
+      const sub=document.createElement("div");
+      sub.className="small";
+      sub.textContent=(player.rank||"Unknown rank")+" · "+Number(player.rebirths||0).toLocaleString()+" rebirths · "+Number(player.total_aura||0).toLocaleString()+" aura";
+
+      info.append(name,sub);
+
+      const view=document.createElement("button");
+      view.className="primary";
+      view.textContent="View player";
+      view.addEventListener("click",()=>viewPlayer(player.user_id));
+
+      card.append(info,view);
+      results.append(card);
+    });
+
+  }catch(error){
+    results.textContent="Search error: "+error.message;
+  }
+}
+
+async function viewPlayer(userId){
+  const details=document.getElementById("playerDetails");
+  details.classList.remove("hidden");
+  details.textContent="Loading player details...";
+
+  try{
+    const {data,error}=await sb.functions.invoke("creator-admin",{
+      body:{action:"playerDetails",user_id:userId}
+    });
+
+    if(error)throw error;
+    if(!data?.success)throw new Error(data?.error||"Could not load player.");
+
+    const p=data.player;
+    const save=data.save;
+
+    details.replaceChildren();
+
+    const heading=document.createElement("h3");
+    heading.textContent=(p.avatar||"😎")+" "+p.username;
+
+    const stats=document.createElement("div");
+    stats.className="small";
+    stats.style.lineHeight="2";
+    stats.textContent=[
+      "User ID: "+p.user_id,
+      "Rank: "+(p.rank||"Unknown"),
+      "Total aura: "+Number(p.total_aura||0).toLocaleString(),
+      "Rebirths: "+Number(p.rebirths||0).toLocaleString(),
+      "Last profile update: "+(p.updated_at?new Date(p.updated_at).toLocaleString():"Unknown"),
+      "Save found: "+(save?"Yes":"No"),
+      "Save updated: "+(save?.updated_at?new Date(save.updated_at).toLocaleString():"Unknown"),
+      "Bio: "+(p.bio||"No bio")
+    ].join("\n");
+
+    const saveHeading=document.createElement("h4");
+    saveHeading.textContent="Saved game data";
+
+    const saveData=document.createElement("pre");
+    saveData.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;background:#090b12;border:1px solid var(--border);padding:14px;border-radius:10px;font-size:12px;max-height:350px;overflow:auto";
+    saveData.textContent=save?JSON.stringify(save.save_data,null,2):"No saved game data.";
+
+    details.append(heading,stats,saveHeading,saveData);
+
+  }catch(error){
+    details.textContent="Player details error: "+error.message;
+  }
+}
+
+    document.getElementById("playerManager").classList.remove("hidden");
     message.textContent="Authentication successful.";
   }catch(error){
     console.error("Creator verification:",error);
