@@ -157,6 +157,70 @@ input:focus{outline:1px solid var(--accent)}
   max-height:350px;
   overflow:auto;
 }
+
+/* EMERGENCY ZONE */
+.emergency-panel{
+  border-color:#713342;
+  background:linear-gradient(145deg,#19131c,#121622);
+}
+.emergency-panel .eyebrow{color:#ff647c}
+.emergency-warning{
+  background:#29151d;
+  border:1px solid #713342;
+  color:#ffb4c0;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+  margin:18px 0;
+}
+.emergency-control{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.emergency-control:last-child{border-bottom:0}
+.emergency-control strong{display:block;font-size:14px}
+.emergency-control .small{margin-top:5px}
+.switch{
+  width:48px;
+  height:26px;
+  flex:none;
+  accent-color:#ff647c;
+  cursor:pointer;
+}
+.emergency-input{
+  width:100%;
+  min-width:0;
+  margin-top:9px;
+}
+textarea.emergency-input{
+  min-height:85px;
+  resize:vertical;
+  background:#0d111c;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  font:inherit;
+}
+button.danger{
+  background:#702638;
+  border-color:#a33b53;
+}
+button.danger:hover{
+  background:#91334a;
+  border-color:#ff647c;
+}
+#emergencyStatus{
+  margin-top:15px;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+}
 footer{
   text-align:center;
   color:#697287;
@@ -279,6 +343,74 @@ footer{
     </div>
 
     <div id="playerDetails" class="hidden"></div>
+
+  </section>
+
+  <!-- GAME EMERGENCY ZONE -->
+  <section class="panel emergency-panel hidden" id="emergencyZone">
+
+    <div class="eyebrow">CRITICAL GAME CONTROLS</div>
+    <h2>🚨 Emergency Zone</h2>
+    <p class="small">Manage global game availability and emergency settings.</p>
+
+    <div class="emergency-warning">
+      ⚠️ Changes here affect the entire AuraClicker game.
+      Check your settings carefully before saving.
+    </div>
+
+    <div class="emergency-control">
+      <div>
+        <strong>Maintenance Mode</strong>
+        <div class="small">Mark the game as temporarily unavailable.</div>
+      </div>
+      <input class="switch" type="checkbox" id="maintenanceMode">
+    </div>
+
+    <label for="maintenanceMessage">
+      <strong>Maintenance Message</strong>
+    </label>
+    <textarea class="emergency-input" id="maintenanceMessage"
+      maxlength="300"
+      placeholder="AuraClicker is temporarily offline for maintenance."></textarea>
+
+    <div class="emergency-control">
+      <div>
+        <strong>New Registrations</strong>
+        <div class="small">Allow players to create accounts.</div>
+      </div>
+      <input class="switch" type="checkbox" id="registrationsEnabled">
+    </div>
+
+    <div class="emergency-control">
+      <div>
+        <strong>Cloud Saving</strong>
+        <div class="small">Allow players to save game progress to the cloud.</div>
+      </div>
+      <input class="switch" type="checkbox" id="cloudSavesEnabled">
+    </div>
+
+    <div style="margin-top:22px">
+      <label for="emergencyAnnouncement">
+        <strong>Global Emergency Announcement</strong>
+      </label>
+      <textarea class="emergency-input" id="emergencyAnnouncement"
+        maxlength="500"
+        placeholder="Write an announcement for AuraClicker players..."></textarea>
+      <p class="small">Leave empty to clear the announcement.</p>
+    </div>
+
+    <div class="actions">
+      <button class="danger" id="saveEmergencyBtn" type="button">
+        Save emergency settings
+      </button>
+      <button id="refreshEmergencyBtn" type="button">
+        ↻ Refresh settings
+      </button>
+    </div>
+
+    <div id="emergencyStatus">
+      Emergency settings have not been loaded yet.
+    </div>
 
   </section>
 
@@ -499,16 +631,115 @@ async function viewPlayer(userId){
   }
 }
 
+// EMERGENCY ZONE: LOAD SETTINGS
+async function loadEmergencySettings(){
+  const status=$("emergencyStatus");
+  const button=$("refreshEmergencyBtn");
+
+  status.textContent="Loading emergency settings...";
+  button.disabled=true;
+
+  try{
+    const {data,error}=await sb.functions.invoke(
+      "creator-admin",
+      {body:{action:"getEmergencySettings"}}
+    );
+
+    if(error)throw error;
+    if(!data?.success||!data?.settings){
+      throw new Error(data?.error||"Could not load settings.");
+    }
+
+    const s=data.settings;
+
+    $("maintenanceMode").checked=s.maintenance_mode;
+    $("maintenanceMessage").value=s.maintenance_message||"";
+    $("registrationsEnabled").checked=s.registrations_enabled;
+    $("cloudSavesEnabled").checked=s.cloud_saves_enabled;
+    $("emergencyAnnouncement").value=s.emergency_announcement||"";
+
+    status.textContent=
+      "Settings loaded. Last updated: "+
+      (s.updated_at?new Date(s.updated_at).toLocaleString():"Unknown");
+
+  }catch(error){
+    status.textContent="Error loading settings: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
+}
+
+// EMERGENCY ZONE: SAVE SETTINGS
+async function saveEmergencySettings(){
+  const button=$("saveEmergencyBtn");
+  const status=$("emergencyStatus");
+
+  const settings={
+    maintenance_mode:$("maintenanceMode").checked,
+    maintenance_message:$("maintenanceMessage").value,
+    registrations_enabled:$("registrationsEnabled").checked,
+    cloud_saves_enabled:$("cloudSavesEnabled").checked,
+    emergency_announcement:$("emergencyAnnouncement").value
+  };
+
+  if(settings.maintenance_message.trim().length===0){
+    status.textContent="Please enter a maintenance message.";
+    return;
+  }
+
+  const confirmed=confirm(
+    "Are you sure you want to update AuraClicker's global emergency settings?\n\n"+
+    "Maintenance mode: "+(settings.maintenance_mode?"ON":"OFF")+"\n"+
+    "Registrations: "+(settings.registrations_enabled?"ENABLED":"DISABLED")+"\n"+
+    "Cloud saving: "+(settings.cloud_saves_enabled?"ENABLED":"DISABLED")+"\n\n"+
+    "This will save the settings to the server."
+  );
+
+  if(!confirmed)return;
+
+  button.disabled=true;
+  status.textContent="Saving emergency settings...";
+
+  try{
+    const {data,error}=await sb.functions.invoke(
+      "creator-admin",
+      {
+        body:{
+          action:"updateEmergencySettings",
+          ...settings,
+          confirm:true
+        }
+      }
+    );
+
+    if(error)throw error;
+    if(!data?.success){
+      throw new Error(data?.error||"Settings update failed.");
+    }
+
+    status.textContent="✓ Emergency settings successfully saved.";
+
+    await loadEmergencySettings();
+
+  }catch(error){
+    status.textContent="Could not save settings: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
+}
+
 // CREATOR AUTHENTICATION
 async function checkAccess(){
   const button=$("retryBtn");
   const dashboard=$("dashboard");
   const playerManager=$("playerManager");
+  const emergencyZone=$("emergencyZone");
   const message=$("message");
 
   button.disabled=true;
   dashboard.classList.add("hidden");
   playerManager.classList.add("hidden");
+  emergencyZone.classList.add("hidden");
   message.textContent="";
 
   setStatus(
@@ -558,10 +789,12 @@ async function checkAccess(){
 
     dashboard.classList.remove("hidden");
     playerManager.classList.remove("hidden");
+    emergencyZone.classList.remove("hidden");
 
     message.textContent="Authentication successful.";
 
     await loadStats();
+    await loadEmergencySettings();
 
   }catch(error){
     console.error("Creator verification:",error);
@@ -583,6 +816,8 @@ async function checkAccess(){
 $("searchPlayersBtn").addEventListener("click",searchPlayers);
 $("refreshStatsBtn").addEventListener("click",loadStats);
 $("retryBtn").addEventListener("click",checkAccess);
+$("saveEmergencyBtn").addEventListener("click",saveEmergencySettings);
+$("refreshEmergencyBtn").addEventListener("click",loadEmergencySettings);
 
 $("playerSearch").addEventListener("keydown",event=>{
   if(event.key==="Enter")searchPlayers();
