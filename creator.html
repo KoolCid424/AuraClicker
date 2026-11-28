@@ -177,10 +177,8 @@ function setStatus(type,title,description){
   document.getElementById("statusTitle").textContent=title;
   document.getElementById("statusDescription").textContent=description;
 }
-
 document.getElementById("searchPlayersBtn").addEventListener("click", searchPlayers);
-  
-async function checkAccess(){
+  async function checkAccess(){
   const button=document.getElementById("retryBtn");
   const dashboard=document.getElementById("dashboard");
   const message=document.getElementById("message");
