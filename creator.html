@@ -92,7 +92,7 @@ footer{text-align:center;color:#697287;font-size:12px;padding:35px}
   <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
     <input id="playerSearch" type="search" placeholder="Search username..."
       style="flex:1;min-width:180px;background:#0d111c;color:white;border:1px solid var(--border);border-radius:10px;padding:13px">
-    <button class="primary" onclick="searchPlayers()">Search</button>
+    <button class="primary" id="searchPlayersBtn" type="button">Search</button>
   </div>
 
   <div id="playerResults" style="margin-top:20px">
@@ -178,6 +178,8 @@ function setStatus(type,title,description){
   document.getElementById("statusDescription").textContent=description;
 }
 
+document.getElementById("searchPlayersBtn").addEventListener("click", searchPlayers);
+  
 async function checkAccess(){
   const button=document.getElementById("retryBtn");
   const dashboard=document.getElementById("dashboard");
