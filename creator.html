@@ -632,39 +632,60 @@ function setModalStatus(id,message,type=""){
   element.className="modal-status "+type;
 }
 
-async function adminAction(payload){
+async function adminAction(payload) {
   const {
-    data:{session},
-    error:sessionError
-  }=await sb.auth.getSession();
+    data: { session },
+    error: sessionError
+  } = await sb.auth.getSession();
 
-  if(sessionError)throw sessionError;
+  if (sessionError) throw sessionError;
 
-  if(!session?.access_token){
-    throw new Error("Your login session has expired. Please sign in again.");
+  if (!session?.access_token) {
+    throw new Error("No active login session. Please sign in again.");
   }
 
-  if(session.user.id!==CREATOR_ID){
-    throw new Error("The currently signed-in account is not the creator account.");
+  if (session.user.id !== CREATOR_ID) {
+    throw new Error(
+      "Wrong account signed in. Current UID: " + session.user.id
+    );
   }
 
-  const {data,error}=await sb.functions.invoke(
+  const { data, error } = await sb.functions.invoke(
     "creator-admin",
     {
-      body:payload,
-      headers:{
-        Authorization:`Bearer ${session.access_token}`
+      body: payload,
+      headers: {
+        Authorization: `Bearer ${session.access_token}`
       }
     }
   );
 
-  if(error){
-    console.error("Creator function error:",error);
-    throw error;
+  if (error) {
+    console.error("FULL CREATOR ERROR:", error);
+
+    let detail = error.message;
+
+    if (error.context) {
+      try {
+        const response = error.context.clone();
+        const body = await response.json();
+
+        detail = body.error || body.message || JSON.stringify(body);
+        console.error("SERVER RESPONSE:", body);
+      } catch {
+        try {
+          detail = await error.context.clone().text();
+        } catch {}
+      }
+    }
+
+    throw new Error("Creator server error: " + detail);
   }
 
-  if(!data?.success){
-    throw new Error(data?.error||data?.message||"The server rejected the action.");
+  if (!data?.success) {
+    throw new Error(
+      data?.error || data?.message || "The server rejected the action."
+    );
   }
 
   return data;
