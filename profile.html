@@ -69,14 +69,15 @@ h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
     text-decoration: none;
 }
 #message { color: #bbb; }
-#avatarEditor {
+
+#avatarEditor, #bioEditor {
     display: none;
     margin: 22px 0;
     padding: 18px;
     border-radius: 16px;
     background: #ffffff0d;
 }
-#avatarEditor p {
+#avatarEditor p, #bioEditor p {
     color: #bbb;
     font-size: 13px;
     margin-top: 0;
@@ -100,7 +101,7 @@ h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
     border: 2px solid #a78bfa;
     background: #713cff55;
 }
-#saveAvatar {
+#saveAvatar, #editBio, #saveBio {
     margin-top: 15px;
     padding: 11px 22px;
     border: 0;
@@ -110,15 +111,52 @@ h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
     font-weight: bold;
     cursor: pointer;
 }
-#saveAvatar:disabled {
+#saveAvatar:disabled, #saveBio:disabled {
     opacity: .5;
     cursor: not-allowed;
 }
-#avatarMessage {
+#avatarMessage, #bioMessage {
     display: block;
     margin-top: 10px;
     color: #aaa;
     font-size: 12px;
+}
+#bioDisplay {
+    margin: 18px 0;
+    padding: 16px;
+    border-radius: 15px;
+    background: #ffffff0d;
+    color: #ddd;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+#bioDisplay.empty {
+    color: #888;
+    font-style: italic;
+}
+#bioInput {
+    width: 100%;
+    min-height: 85px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    outline: none;
+    background: #090914aa;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+#bioInput:focus {
+    border-color: #a78bfa;
+}
+#bioCounter {
+    display: block;
+    text-align: right;
+    margin-top: 6px;
+    color: #888;
+    font-size: 11px;
 }
 </style>
 </head>
@@ -134,6 +172,19 @@ h1 { margin: 0 0 8px; overflow-wrap: anywhere; }
 
     <div class="subtitle">AuraClicker Player Profile</div>
     <div id="message">Loading player data...</div>
+
+    <div id="bioDisplay" class="empty">This player hasn't written a bio yet.</div>
+
+    <div id="bioEditor">
+        <p>YOUR PLAYER BIO</p>
+        <textarea id="bioInput" maxlength="160"
+        placeholder="Tell other players a little about yourself..."></textarea>
+        <span id="bioCounter">0/160</span>
+        <button id="saveBio">Save Bio</button>
+        <span id="bioMessage"></span>
+    </div>
+
+    <button id="editBio" style="display:none;">✏️ Edit Bio</button>
 
     <div id="avatarEditor">
         <p>CHOOSE YOUR AVATAR</p>
@@ -249,6 +300,62 @@ document.getElementById("saveAvatar").addEventListener("click", async () => {
     message.textContent = "Avatar saved successfully! 🎉";
 });
 
+const bioInput = document.getElementById("bioInput");
+const bioCounter = document.getElementById("bioCounter");
+
+bioInput.addEventListener("input", () => {
+    bioCounter.textContent = bioInput.value.length + "/160";
+});
+
+document.getElementById("editBio").addEventListener("click", () => {
+    const editor = document.getElementById("bioEditor");
+    const isOpen = editor.style.display === "block";
+
+    editor.style.display = isOpen ? "none" : "block";
+    document.getElementById("editBio").textContent =
+        isOpen ? "✏️ Edit Bio" : "Cancel Editing";
+});
+
+document.getElementById("saveBio").addEventListener("click", async () => {
+    const saveButton = document.getElementById("saveBio");
+    const message = document.getElementById("bioMessage");
+    const bio = bioInput.value.trim();
+
+    if (!currentUserId) return;
+
+    saveButton.disabled = true;
+    message.textContent = "Saving...";
+
+    const { error } = await db
+        .from("player_profiles")
+        .update({ bio: bio })
+        .eq("user_id", currentUserId);
+
+    if (error) {
+        message.textContent = "Couldn't save bio. Check your profile permissions.";
+        saveButton.disabled = false;
+        return;
+    }
+
+    showBio(bio);
+    message.textContent = "Bio saved successfully! 🎉";
+    document.getElementById("bioEditor").style.display = "none";
+    document.getElementById("editBio").textContent = "✏️ Edit Bio";
+    saveButton.disabled = false;
+});
+
+function showBio(bio) {
+    const display = document.getElementById("bioDisplay");
+
+    if (bio && bio.trim()) {
+        display.textContent = bio;
+        display.classList.remove("empty");
+    } else {
+        display.textContent = "This player hasn't written a bio yet.";
+        display.classList.add("empty");
+    }
+}
+
 async function loadProfile() {
     if (!username) {
         document.getElementById("message").textContent =
@@ -260,7 +367,7 @@ async function loadProfile() {
 
     const { data, error } = await db
         .from("player_profiles")
-        .select("user_id,username,total_aura,rebirths,rank,updated_at,avatar")
+        .select("user_id,username,total_aura,rebirths,rank,updated_at,avatar,bio")
         .ilike("username", username)
         .maybeSingle();
 
@@ -279,12 +386,20 @@ async function loadProfile() {
     const avatar = data.avatar || data.username.charAt(0).toUpperCase();
     document.getElementById("avatar").textContent = avatar;
 
+    showBio(data.bio || "");
+
     const { data: userResult } = await db.auth.getUser();
 
     if (userResult?.user && userResult.user.id === data.user_id) {
         currentUserId = userResult.user.id;
+
         document.getElementById("avatarEditor").style.display = "block";
+        document.getElementById("editBio").style.display = "inline-block";
+
         setupAvatarPicker(data.avatar || "😎");
+
+        bioInput.value = data.bio || "";
+        bioCounter.textContent = bioInput.value.length + "/160";
     }
 
     document.getElementById("aura").textContent =
