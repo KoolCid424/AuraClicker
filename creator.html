@@ -16,6 +16,8 @@
   --border:#252b3b;
   --muted:#929bb0;
   --accent:#8b7cff;
+  --red:#ff647c;
+  --green:#48d597;
 }
 *{box-sizing:border-box}
 body{
@@ -59,8 +61,8 @@ h3{margin-top:0}
   width:9px;height:9px;border-radius:50%;
   background:#f0b44b;
 }
-.dot.good{background:#48d597}
-.dot.bad{background:#ff647c}
+.dot.good{background:var(--green)}
+.dot.bad{background:var(--red)}
 button{
   border:1px solid var(--border);
   background:#1b2130;
@@ -69,10 +71,14 @@ button{
   border-radius:10px;
   cursor:pointer;
   font-weight:700;
+  font:inherit;
 }
 button:hover{border-color:var(--accent)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.primary{background:var(--accent);border-color:var(--accent)}
+button.danger{background:#702638;border-color:#a33b53}
+button.danger:hover{background:#91334a;border-color:var(--red)}
+button.success{background:#176447;border-color:#248b65}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .small{font-size:12px;color:var(--muted);line-height:1.6}
 .hidden{display:none!important}
@@ -115,17 +121,20 @@ button.primary{background:var(--accent);border-color:var(--accent)}
   margin-top:20px;
   flex-wrap:wrap;
 }
-input{
-  flex:1;
-  min-width:180px;
+input,textarea,select{
   background:#0d111c;
   color:white;
   border:1px solid var(--border);
   border-radius:10px;
   padding:13px;
   font:inherit;
+  width:100%;
 }
-input:focus{outline:1px solid var(--accent)}
+input:focus,textarea:focus,select:focus{
+  outline:1px solid var(--accent);
+  border-color:var(--accent);
+}
+.searchbar input{flex:1;min-width:180px}
 .player-card{
   background:#0d111c;
   border:1px solid var(--border);
@@ -138,14 +147,7 @@ input:focus{outline:1px solid var(--accent)}
   gap:12px;
   flex-wrap:wrap;
 }
-.player-details{
-  margin-top:20px;
-  background:#0d111c;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:18px;
-}
-.player-info{line-height:2;overflow-wrap:anywhere}
+.player-info{line-height:2;overflow-wrap:anywhere;white-space:pre-wrap}
 .save-data{
   white-space:pre-wrap;
   overflow-wrap:anywhere;
@@ -157,13 +159,212 @@ input:focus{outline:1px solid var(--accent)}
   max-height:350px;
   overflow:auto;
 }
+.player-buttons{display:flex;gap:8px;align-items:center}
+.menu-button{
+  width:42px;height:42px;padding:0;
+  font-size:23px;line-height:1;
+  display:grid;place-items:center;
+}
+.player-card strong{font-size:15px}
+
+/* PLAYER COMMAND CENTRE */
+.player-modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.76);
+  backdrop-filter:blur(9px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.player-modal-backdrop.open{
+  opacity:1;
+  pointer-events:auto;
+}
+.player-modal{
+  width:min(760px,94vw);
+  height:min(760px,86vh);
+  background:#111622;
+  border:1px solid #343b51;
+  border-radius:20px;
+  box-shadow:0 25px 100px rgba(0,0,0,.65);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transform:scale(.94) translateY(12px);
+  transition:transform .22s ease;
+}
+.player-modal-backdrop.open .player-modal{
+  transform:scale(1) translateY(0);
+}
+.modal-top{
+  padding:20px 22px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  background:#151b2a;
+}
+.modal-top h2{margin:5px 0;font-size:22px}
+.modal-top .small{margin:0}
+.modal-close{
+  width:38px;height:38px;padding:0;
+  font-size:22px;
+  flex:none;
+}
+.modal-player-heading{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+}
+.modal-avatar{
+  width:48px;height:48px;
+  border-radius:14px;
+  background:#252b40;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  flex:none;
+}
+.modal-tabs{
+  display:flex;
+  gap:7px;
+  padding:12px 18px;
+  overflow-x:auto;
+  border-bottom:1px solid var(--border);
+  background:#101521;
+}
+.modal-tab{
+  white-space:nowrap;
+  padding:9px 13px;
+  font-size:12px;
+  border-radius:8px;
+  color:#b7bfd1;
+}
+.modal-tab.active{
+  background:#302a55;
+  border-color:#7669d8;
+  color:white;
+}
+.modal-content{
+  flex:1;
+  overflow-y:auto;
+  padding:22px;
+}
+.modal-section{display:none}
+.modal-section.active{display:block}
+.modal-section h3{margin:0 0 8px;font-size:17px}
+.modal-section>p{margin:0 0 20px}
+.command-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin:18px 0;
+}
+.command-stat{
+  background:#0c111c;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:12px;
+  min-width:0;
+}
+.command-stat span{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+  font-weight:800;
+}
+.command-stat strong{
+  display:block;
+  font-size:21px;
+  margin-top:8px;
+  overflow-wrap:anywhere;
+}
+.field{margin:15px 0}
+.field label{
+  display:block;
+  font-size:12px;
+  color:#c6cce0;
+  font-weight:700;
+  margin-bottom:7px;
+}
+.field textarea{min-height:90px;resize:vertical}
+.field-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.modal-divider{
+  height:1px;
+  background:var(--border);
+  margin:22px 0;
+}
+.modal-notice{
+  padding:12px;
+  background:#191e2d;
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  margin:15px 0;
+}
+.modal-notice.warning{
+  background:#29151d;
+  border-color:#713342;
+  color:#ffb4c0;
+}
+.modal-status{
+  min-height:20px;
+  margin-top:13px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.modal-status.good{color:var(--green)}
+.modal-status.bad{color:var(--red)}
+.command-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+.command-actions button{font-size:12px}
+.danger-zone{
+  border:1px solid #713342;
+  background:#1c131b;
+  padding:17px;
+  border-radius:13px;
+  margin-top:20px;
+}
+.danger-zone h3{color:#ff8498}
+.copy-id{
+  font-family:monospace;
+  font-size:11px;
+  color:#b9c0d2;
+  overflow-wrap:anywhere;
+}
+footer{
+  text-align:center;
+  color:#697287;
+  font-size:12px;
+  padding:35px;
+}
 
 /* EMERGENCY ZONE */
 .emergency-panel{
   border-color:#713342;
   background:linear-gradient(145deg,#19131c,#121622);
 }
-.emergency-panel .eyebrow{color:#ff647c}
+.emergency-panel .eyebrow{color:var(--red)}
 .emergency-warning{
   background:#29151d;
   border:1px solid #713342;
@@ -186,10 +387,9 @@ input:focus{outline:1px solid var(--accent)}
 .emergency-control strong{display:block;font-size:14px}
 .emergency-control .small{margin-top:5px}
 .switch{
-  width:48px;
-  height:26px;
+  width:48px;height:26px;
   flex:none;
-  accent-color:#ff647c;
+  accent-color:var(--red);
   cursor:pointer;
 }
 .emergency-input{
@@ -200,20 +400,6 @@ input:focus{outline:1px solid var(--accent)}
 textarea.emergency-input{
   min-height:85px;
   resize:vertical;
-  background:#0d111c;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:13px;
-  font:inherit;
-}
-button.danger{
-  background:#702638;
-  border-color:#a33b53;
-}
-button.danger:hover{
-  background:#91334a;
-  border-color:#ff647c;
 }
 #emergencyStatus{
   margin-top:15px;
@@ -221,17 +407,25 @@ button.danger:hover{
   color:var(--muted);
   line-height:1.6;
 }
-footer{
-  text-align:center;
-  color:#697287;
-  font-size:12px;
-  padding:35px;
-}
-@media(max-width:550px){
+@media(max-width:650px){
   main{margin:30px auto}
   .panel{padding:18px}
   h1{font-size:29px}
   header{padding:12px 18px}
+  .player-modal-backdrop{padding:8px}
+  .player-modal{
+    width:100%;
+    height:94vh;
+    border-radius:15px;
+  }
+  .modal-top{padding:15px}
+  .modal-content{padding:16px}
+  .modal-tabs{padding:10px}
+  .field-grid{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+  .command-grid{grid-template-columns:1fr}
+  .player-buttons button:not(.menu-button){padding:9px;font-size:12px}
 }
 </style>
 </head>
@@ -249,93 +443,49 @@ footer{
   <h1>Creator Console</h1>
   <p class="subtitle">The control centre for AuraClicker.</p>
 
-  <!-- ACCESS VERIFICATION -->
   <section class="panel">
     <div class="status">
       <span class="dot" id="statusDot"></span>
       <strong id="statusTitle">Checking creator access...</strong>
     </div>
-
     <p class="small" id="statusDescription">
       Verifying your account securely with the server.
     </p>
-
     <div class="actions">
-      <button class="primary" id="retryBtn" type="button">
-        Retry verification
-      </button>
-      <button onclick="location.href='/'">
-        Return to AuraClicker
-      </button>
+      <button class="primary" id="retryBtn" type="button">Retry verification</button>
+      <button onclick="location.href='/'">Return to AuraClicker</button>
     </div>
-
     <div id="message"></div>
   </section>
 
-  <!-- LIVE STATISTICS -->
   <section class="panel hidden" id="dashboard">
-
     <div class="eyebrow">ACCESS GRANTED</div>
     <h2>Welcome, Creator.</h2>
     <p class="small">Your private AuraClicker management dashboard.</p>
 
     <div class="stats">
-
-      <div class="stat">
-        <span>REGISTERED PLAYERS</span>
-        <strong id="statPlayers">...</strong>
-      </div>
-
-      <div class="stat">
-        <span>PLAYERS WITH SAVES</span>
-        <strong id="statSaves">...</strong>
-      </div>
-
-      <div class="stat">
-        <span>TOTAL AURA</span>
-        <strong id="statAura">...</strong>
-      </div>
-
-      <div class="stat">
-        <span>TOTAL REBIRTHS</span>
-        <strong id="statRebirths">...</strong>
-      </div>
-
-      <div class="stat">
-        <span>DIFFERENT RANKS</span>
-        <strong id="statRanks">...</strong>
-      </div>
-
+      <div class="stat"><span>REGISTERED PLAYERS</span><strong id="statPlayers">...</strong></div>
+      <div class="stat"><span>PLAYERS WITH SAVES</span><strong id="statSaves">...</strong></div>
+      <div class="stat"><span>TOTAL AURA</span><strong id="statAura">...</strong></div>
+      <div class="stat"><span>TOTAL REBIRTHS</span><strong id="statRebirths">...</strong></div>
+      <div class="stat"><span>DIFFERENT RANKS</span><strong id="statRanks">...</strong></div>
     </div>
 
     <div class="actions">
-      <button class="primary" id="refreshStatsBtn">
-        ↻ Refresh statistics
-      </button>
+      <button class="primary" id="refreshStatsBtn">↻ Refresh statistics</button>
     </div>
-
     <p class="small" id="statsUpdated">Waiting for statistics...</p>
-
   </section>
 
-  <!-- PLAYER MANAGER -->
   <section class="panel hidden" id="playerManager">
-
     <div class="eyebrow">PLAYER DATABASE</div>
     <h2>Player Manager</h2>
-    <p class="small">Search and inspect AuraClicker accounts.</p>
+    <p class="small">Search players, inspect accounts and open the full command centre.</p>
 
     <div class="searchbar">
-      <input
-        id="playerSearch"
-        type="search"
-        maxlength="20"
-        placeholder="Search username..."
-        autocomplete="off"
-      >
-      <button class="primary" id="searchPlayersBtn" type="button">
-        Search
-      </button>
+      <input id="playerSearch" type="search" maxlength="20"
+        placeholder="Search username..." autocomplete="off">
+      <button class="primary" id="searchPlayersBtn" type="button">Search</button>
     </div>
 
     <div id="playerResults" style="margin-top:20px">
@@ -343,12 +493,9 @@ footer{
     </div>
 
     <div id="playerDetails" class="hidden"></div>
-
   </section>
 
-  <!-- GAME EMERGENCY ZONE -->
   <section class="panel emergency-panel hidden" id="emergencyZone">
-
     <div class="eyebrow">CRITICAL GAME CONTROLS</div>
     <h2>🚨 Emergency Zone</h2>
     <p class="small">Manage global game availability and emergency settings.</p>
@@ -359,66 +506,198 @@ footer{
     </div>
 
     <div class="emergency-control">
-      <div>
-        <strong>Maintenance Mode</strong>
-        <div class="small">Mark the game as temporarily unavailable.</div>
-      </div>
+      <div><strong>Maintenance Mode</strong><div class="small">Mark the game as temporarily unavailable.</div></div>
       <input class="switch" type="checkbox" id="maintenanceMode">
     </div>
 
-    <label for="maintenanceMessage">
-      <strong>Maintenance Message</strong>
-    </label>
-    <textarea class="emergency-input" id="maintenanceMessage"
-      maxlength="300"
+    <label for="maintenanceMessage"><strong>Maintenance Message</strong></label>
+    <textarea class="emergency-input" id="maintenanceMessage" maxlength="300"
       placeholder="AuraClicker is temporarily offline for maintenance."></textarea>
 
     <div class="emergency-control">
-      <div>
-        <strong>New Registrations</strong>
-        <div class="small">Allow players to create accounts.</div>
-      </div>
+      <div><strong>New Registrations</strong><div class="small">Allow players to create accounts.</div></div>
       <input class="switch" type="checkbox" id="registrationsEnabled">
     </div>
 
     <div class="emergency-control">
-      <div>
-        <strong>Cloud Saving</strong>
-        <div class="small">Allow players to save game progress to the cloud.</div>
-      </div>
+      <div><strong>Cloud Saving</strong><div class="small">Allow players to save game progress to the cloud.</div></div>
       <input class="switch" type="checkbox" id="cloudSavesEnabled">
     </div>
 
     <div style="margin-top:22px">
-      <label for="emergencyAnnouncement">
-        <strong>Global Emergency Announcement</strong>
-      </label>
-      <textarea class="emergency-input" id="emergencyAnnouncement"
-        maxlength="500"
+      <label for="emergencyAnnouncement"><strong>Global Emergency Announcement</strong></label>
+      <textarea class="emergency-input" id="emergencyAnnouncement" maxlength="500"
         placeholder="Write an announcement for AuraClicker players..."></textarea>
       <p class="small">Leave empty to clear the announcement.</p>
     </div>
 
     <div class="actions">
-      <button class="danger" id="saveEmergencyBtn" type="button">
-        Save emergency settings
-      </button>
-      <button id="refreshEmergencyBtn" type="button">
-        ↻ Refresh settings
-      </button>
+      <button class="danger" id="saveEmergencyBtn" type="button">Save emergency settings</button>
+      <button id="refreshEmergencyBtn" type="button">↻ Refresh settings</button>
     </div>
-
-    <div id="emergencyStatus">
-      Emergency settings have not been loaded yet.
-    </div>
-
+    <div id="emergencyStatus">Emergency settings have not been loaded yet.</div>
   </section>
 
 </main>
 
-<footer>
-  AuraClicker Creator Console · Private administration
-</footer>
+<footer>AuraClicker Creator Console · Private administration</footer>
+
+<!-- PLAYER COMMAND CENTRE -->
+<div class="player-modal-backdrop" id="playerModalBackdrop" aria-hidden="true">
+  <div class="player-modal" role="dialog" aria-modal="true" aria-labelledby="modalPlayerName">
+
+    <div class="modal-top">
+      <div class="modal-player-heading">
+        <div class="modal-avatar" id="modalAvatar">😎</div>
+        <div style="min-width:0">
+          <div class="eyebrow">PLAYER COMMAND CENTRE</div>
+          <h2 id="modalPlayerName">Loading player...</h2>
+          <p class="small" id="modalPlayerSubtitle">Retrieving account information</p>
+        </div>
+      </div>
+      <button class="modal-close" id="closePlayerModal" aria-label="Close">×</button>
+    </div>
+
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="overview">Overview</button>
+      <button class="modal-tab" data-tab="profile">Profile editor</button>
+      <button class="modal-tab" data-tab="progression">Progression</button>
+      <button class="modal-tab" data-tab="save">Save inspector</button>
+      <button class="modal-tab" data-tab="danger">Danger zone</button>
+    </div>
+
+    <div class="modal-content">
+
+      <!-- OVERVIEW -->
+      <section class="modal-section active" id="tab-overview">
+        <h3>Account overview</h3>
+        <p class="small">A snapshot of this player's AuraClicker account.</p>
+
+        <div class="command-grid">
+          <div class="command-stat"><span>TOTAL AURA</span><strong id="overviewAura">...</strong></div>
+          <div class="command-stat"><span>REBIRTHS</span><strong id="overviewRebirths">...</strong></div>
+          <div class="command-stat"><span>CURRENT RANK</span><strong id="overviewRank">...</strong></div>
+          <div class="command-stat"><span>SAVE STATUS</span><strong id="overviewSave">...</strong></div>
+        </div>
+
+        <div class="modal-divider"></div>
+        <h3>Account information</h3>
+        <div class="player-info small" id="overviewInfo">Loading...</div>
+
+        <div class="modal-divider"></div>
+        <div class="copy-id" id="playerIdDisplay"></div>
+
+        <div class="command-actions">
+          <button id="copyPlayerIdBtn">Copy player ID</button>
+          <button class="primary" id="refreshPlayerBtn">↻ Refresh player</button>
+        </div>
+        <div class="modal-status" id="overviewStatus"></div>
+      </section>
+
+      <!-- PROFILE EDITOR -->
+      <section class="modal-section" id="tab-profile">
+        <h3>Profile editor</h3>
+        <p class="small">Change the public profile details associated with this player.</p>
+
+        <div class="field">
+          <label for="editUsername">Username</label>
+          <input id="editUsername" maxlength="20" placeholder="Username">
+          <div class="small">Must be between 2 and 20 characters.</div>
+        </div>
+
+        <div class="field">
+          <label for="editAvatar">Avatar / emoji</label>
+          <input id="editAvatar" maxlength="12" placeholder="😎">
+        </div>
+
+        <div class="field">
+          <label for="editBio">Biography</label>
+          <textarea id="editBio" maxlength="160" placeholder="Player biography..."></textarea>
+          <div class="small">Maximum 160 characters.</div>
+        </div>
+
+        <div class="command-actions">
+          <button class="primary" id="saveProfileBtn">Save profile changes</button>
+          <button id="resetProfileFieldsBtn">Reload original values</button>
+        </div>
+        <div class="modal-status" id="profileStatus"></div>
+      </section>
+
+      <!-- PROGRESSION -->
+      <section class="modal-section" id="tab-progression">
+        <h3>Progression editor</h3>
+        <p class="small">Set the player's game progression directly.</p>
+
+        <div class="field">
+          <label for="editAura">Aura</label>
+          <input id="editAura" type="number" min="0" step="1">
+        </div>
+
+        <div class="field">
+          <label for="editRebirths">Rebirths</label>
+          <input id="editRebirths" type="number" min="0" step="1">
+        </div>
+
+        <div class="field">
+          <label for="editRank">Rank</label>
+          <input id="editRank" maxlength="40" placeholder="Enter rank">
+        </div>
+
+        <div class="modal-notice warning">
+          Changing progression updates the player's profile and, when a cloud save exists,
+          its aura and rebirth values. It does not automatically recalculate other game data.
+        </div>
+
+        <div class="command-actions">
+          <button class="primary" id="saveProgressionBtn">Apply progression changes</button>
+          <button id="reloadProgressionBtn">Reload current values</button>
+        </div>
+        <div class="modal-status" id="progressionStatus"></div>
+      </section>
+
+      <!-- SAVE INSPECTOR -->
+      <section class="modal-section" id="tab-save">
+        <h3>Save inspector</h3>
+        <p class="small">Inspect the latest cloud save returned by the server.</p>
+
+        <div class="command-actions">
+          <button id="refreshSaveBtn">↻ Reload save data</button>
+          <button id="copySaveBtn">Copy save JSON</button>
+        </div>
+
+        <div class="modal-notice" id="saveMetadata">Save information will appear here.</div>
+        <pre class="save-data" id="playerSaveData">Loading save data...</pre>
+        <div class="modal-status" id="saveStatus"></div>
+      </section>
+
+      <!-- DANGER ZONE -->
+      <section class="modal-section" id="tab-danger">
+        <h3>Danger zone</h3>
+        <p class="small">Actions on this page can permanently change player progression.</p>
+
+        <div class="danger-zone">
+          <h3>Reset player save</h3>
+          <p class="small">
+            Deletes this player's cloud save and resets their profile aura and rebirths to zero.
+            Their rank will become NPC ENERGY.
+          </p>
+          <div class="modal-notice warning">
+            This action cannot be automatically undone. Make sure you have checked the account first.
+          </div>
+          <button class="danger" id="resetPlayerBtn">Reset this player's save</button>
+          <div class="modal-status" id="dangerStatus"></div>
+        </div>
+
+        <div class="modal-notice">
+          Account bans, permanent deletion, session revocation and account suspension are not
+          enabled in this console. They require additional server-side account administration
+          and safeguards, so this panel will not pretend those actions have happened.
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -426,17 +705,41 @@ footer{
 const SUPABASE_URL="https://fmbcketrlexvchhybfnb.supabase.co";
 const SUPABASE_KEY="sb_publishable_u1hA-60VM1ggOp1Byn7KTA_I8ylhIou";
 
-const sb=window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+
+let activePlayerId=null;
+let activePlayer=null;
+let activeSave=null;
 
 function setStatus(type,title,description){
   $("statusDot").className="dot "+type;
   $("statusTitle").textContent=title;
   $("statusDescription").textContent=description;
+}
+
+function formatNumber(value){
+  return Number(value||0).toLocaleString("en-GB");
+}
+
+function setModalStatus(id,message,type=""){
+  const element=$(id);
+  element.textContent=message;
+  element.className="modal-status "+type;
+}
+
+async function adminAction(payload){
+  const {data,error}=await sb.functions.invoke(
+    "creator-admin",
+    {body:payload}
+  );
+
+  if(error)throw error;
+  if(!data?.success){
+    throw new Error(data?.error||data?.message||"The server rejected the action.");
+  }
+
+  return data;
 }
 
 // LIVE STATISTICS
@@ -448,27 +751,14 @@ async function loadStats(){
   button.disabled=true;
 
   try{
-    const {data,error}=await sb.functions.invoke(
-      "creator-admin",
-      {body:{action:"stats"}}
-    );
-
-    if(error)throw error;
-    if(!data?.success||!data?.stats){
-      throw new Error(data?.error||"Statistics unavailable.");
-    }
-
+    const data=await adminAction({action:"stats"});
     const s=data.stats;
-    const format=n=>Number(n||0).toLocaleString("en-GB");
-
-    $("statPlayers").textContent=format(s.registeredPlayers);
-    $("statSaves").textContent=format(s.savedPlayers);
-    $("statAura").textContent=format(s.totalAura);
-    $("statRebirths").textContent=format(s.totalRebirths);
-    $("statRanks").textContent=format(s.ranks);
-
+    $("statPlayers").textContent=formatNumber(s.registeredPlayers);
+    $("statSaves").textContent=formatNumber(s.savedPlayers);
+    $("statAura").textContent=formatNumber(s.totalAura);
+    $("statRebirths").textContent=formatNumber(s.totalRebirths);
+    $("statRanks").textContent=formatNumber(s.ranks);
     updated.textContent="Last updated: "+new Date().toLocaleTimeString();
-
   }catch(error){
     updated.textContent="Could not load statistics: "+error.message;
   }finally{
@@ -494,20 +784,10 @@ async function searchPlayers(){
   button.disabled=true;
 
   try{
-    const {data,error}=await sb.functions.invoke(
-      "creator-admin",
-      {
-        body:{
-          action:"searchPlayers",
-          query
-        }
-      }
-    );
-
-    if(error)throw error;
-    if(!data?.success){
-      throw new Error(data?.error||"Search failed.");
-    }
+    const data=await adminAction({
+      action:"searchPlayers",
+      query
+    });
 
     results.replaceChildren();
 
@@ -521,7 +801,6 @@ async function searchPlayers(){
       card.className="player-card";
 
       const info=document.createElement("div");
-
       const name=document.createElement("strong");
       name.textContent=(player.avatar||"😎")+" "+player.username;
 
@@ -529,21 +808,29 @@ async function searchPlayers(){
       sub.className="small";
       sub.textContent=
         (player.rank||"Unknown rank")+
-        " · "+Number(player.rebirths||0).toLocaleString()+
-        " rebirths · "+
-        Number(player.total_aura||0).toLocaleString()+
-        " aura";
+        " · "+formatNumber(player.rebirths)+" rebirths · "+
+        formatNumber(player.total_aura)+" aura";
 
       info.append(name,sub);
+
+      const buttons=document.createElement("div");
+      buttons.className="player-buttons";
 
       const view=document.createElement("button");
       view.className="primary";
       view.textContent="View player";
-      view.addEventListener("click",()=>{
-        viewPlayer(player.user_id);
-      });
+      view.addEventListener("click",()=>viewPlayer(player.user_id));
 
-      card.append(info,view);
+      const menu=document.createElement("button");
+      menu.className="menu-button";
+      menu.type="button";
+      menu.title="Open player command centre";
+      menu.setAttribute("aria-label","Open player command centre");
+      menu.textContent="⋮";
+      menu.addEventListener("click",()=>openPlayerCommandCentre(player.user_id));
+
+      buttons.append(view,menu);
+      card.append(info,buttons);
       results.append(card);
     });
 
@@ -554,28 +841,17 @@ async function searchPlayers(){
   }
 }
 
-// VIEW PLAYER DETAILS
+// EXISTING VIEW PLAYER FUNCTION
 async function viewPlayer(userId){
   const details=$("playerDetails");
-
   details.classList.remove("hidden");
   details.textContent="Loading player details...";
 
   try{
-    const {data,error}=await sb.functions.invoke(
-      "creator-admin",
-      {
-        body:{
-          action:"playerDetails",
-          user_id:userId
-        }
-      }
-    );
-
-    if(error)throw error;
-    if(!data?.success){
-      throw new Error(data?.error||"Could not load player.");
-    }
+    const data=await adminAction({
+      action:"playerDetails",
+      user_id:userId
+    });
 
     const p=data.player;
     const save=data.save;
@@ -588,12 +864,11 @@ async function viewPlayer(userId){
 
     const stats=document.createElement("div");
     stats.className="small player-info";
-
     stats.textContent=[
       "User ID: "+p.user_id,
       "Rank: "+(p.rank||"Unknown"),
-      "Total aura: "+Number(p.total_aura||0).toLocaleString(),
-      "Rebirths: "+Number(p.rebirths||0).toLocaleString(),
+      "Total aura: "+formatNumber(p.total_aura),
+      "Rebirths: "+formatNumber(p.rebirths),
       "Last profile update: "+
         (p.updated_at?new Date(p.updated_at).toLocaleString():"Unknown"),
       "Save found: "+(save?"Yes":"No"),
@@ -613,21 +888,344 @@ async function viewPlayer(userId){
 
     const close=document.createElement("button");
     close.textContent="Close player details";
-    close.addEventListener("click",()=>{
-      details.classList.add("hidden");
-    });
+    close.addEventListener("click",()=>details.classList.add("hidden"));
 
-    details.append(
-      heading,
-      stats,
-      saveHeading,
-      saveData,
-      close
-    );
+    details.append(heading,stats,saveHeading,saveData,close);
 
   }catch(error){
     details.classList.remove("hidden");
     details.textContent="Player details error: "+error.message;
+  }
+}
+
+// COMMAND CENTRE OPEN / CLOSE
+function openPlayerModal(){
+  $("playerModalBackdrop").classList.add("open");
+  $("playerModalBackdrop").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+
+function closePlayerModal(){
+  $("playerModalBackdrop").classList.remove("open");
+  $("playerModalBackdrop").setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+
+function switchPlayerTab(tab){
+  document.querySelectorAll(".modal-tab").forEach(button=>{
+    button.classList.toggle("active",button.dataset.tab===tab);
+  });
+
+  document.querySelectorAll(".modal-section").forEach(section=>{
+    section.classList.toggle("active",section.id==="tab-"+tab);
+  });
+}
+
+async function openPlayerCommandCentre(userId){
+  activePlayerId=userId;
+  activePlayer=null;
+  activeSave=null;
+
+  $("modalPlayerName").textContent="Loading player...";
+  $("modalPlayerSubtitle").textContent="Retrieving account information";
+  $("modalAvatar").textContent="⏳";
+  $("overviewInfo").textContent="Loading...";
+  $("playerIdDisplay").textContent="Player ID: "+userId;
+  $("playerSaveData").textContent="Loading save data...";
+  $("saveMetadata").textContent="Loading save information...";
+
+  switchPlayerTab("overview");
+  openPlayerModal();
+
+  await refreshActivePlayer();
+}
+
+async function refreshActivePlayer(){
+  if(!activePlayerId)return;
+
+  $("modalPlayerName").textContent="Loading player...";
+  $("overviewInfo").textContent="Retrieving player details...";
+
+  try{
+    const data=await adminAction({
+      action:"playerDetails",
+      user_id:activePlayerId
+    });
+
+    activePlayer=data.player;
+    activeSave=data.save;
+
+    renderActivePlayer();
+
+  }catch(error){
+    $("modalPlayerName").textContent="Could not load player";
+    $("overviewInfo").textContent=error.message;
+    setModalStatus("overviewStatus","Could not refresh player: "+error.message,"bad");
+  }
+}
+
+function renderActivePlayer(){
+  const p=activePlayer;
+  const save=activeSave;
+
+  if(!p)return;
+
+  $("modalPlayerName").textContent=p.username||"Unknown player";
+  $("modalPlayerSubtitle").textContent=
+    (p.rank||"Unknown rank")+" · "+formatNumber(p.rebirths)+" rebirths";
+  $("modalAvatar").textContent=p.avatar||"😎";
+
+  $("overviewAura").textContent=formatNumber(p.total_aura);
+  $("overviewRebirths").textContent=formatNumber(p.rebirths);
+  $("overviewRank").textContent=p.rank||"Unknown";
+  $("overviewSave").textContent=save?"Found":"Missing";
+
+  $("overviewInfo").textContent=[
+    "Username: "+(p.username||"Unknown"),
+    "Avatar: "+(p.avatar||"None"),
+    "Bio: "+(p.bio||"No biography"),
+    "Profile last updated: "+
+      (p.updated_at?new Date(p.updated_at).toLocaleString():"Unknown"),
+    "Cloud save: "+(save?"Available":"Not found"),
+    "Save last updated: "+
+      (save?.updated_at?new Date(save.updated_at).toLocaleString():"Unknown")
+  ].join("\n");
+
+  $("playerIdDisplay").textContent="PLAYER ID: "+p.user_id;
+
+  $("editUsername").value=p.username||"";
+  $("editAvatar").value=p.avatar||"";
+  $("editBio").value=p.bio||"";
+
+  $("editAura").value=Number(p.total_aura||0);
+  $("editRebirths").value=Number(p.rebirths||0);
+  $("editRank").value=p.rank||"";
+
+  $("playerSaveData").textContent=save
+    ?JSON.stringify(save.save_data,null,2)
+    :"No saved game data exists for this player.";
+
+  $("saveMetadata").textContent=save
+    ?"Cloud save found · Last updated: "+
+      (save.updated_at?new Date(save.updated_at).toLocaleString():"Unknown")
+    :"No cloud save was found for this player.";
+
+  setModalStatus("overviewStatus","Player information loaded.","good");
+  setModalStatus("profileStatus","");
+  setModalStatus("progressionStatus","");
+  setModalStatus("saveStatus","");
+  setModalStatus("dangerStatus","");
+}
+
+// COPY PLAYER ID
+async function copyPlayerId(){
+  if(!activePlayerId)return;
+
+  try{
+    await navigator.clipboard.writeText(activePlayerId);
+    setModalStatus("overviewStatus","Player ID copied to clipboard.","good");
+  }catch(error){
+    setModalStatus("overviewStatus","Could not access clipboard. Player ID: "+activePlayerId,"bad");
+  }
+}
+
+// PROFILE EDITOR
+async function saveProfile(){
+  if(!activePlayerId)return;
+
+  const button=$("saveProfileBtn");
+  const username=$("editUsername").value.trim();
+  const avatar=$("editAvatar").value;
+  const bio=$("editBio").value;
+
+  if(username.length<2||username.length>20){
+    setModalStatus("profileStatus","Username must be 2 to 20 characters.","bad");
+    return;
+  }
+
+  if(avatar.length>12||bio.length>160){
+    setModalStatus("profileStatus","Avatar or biography is too long.","bad");
+    return;
+  }
+
+  button.disabled=true;
+  setModalStatus("profileStatus","Saving profile changes...");
+
+  try{
+    await adminAction({
+      action:"editPlayer",
+      user_id:activePlayerId,
+      username,
+      avatar,
+      bio
+    });
+
+    await refreshActivePlayer();
+    setModalStatus("profileStatus","✓ Profile successfully updated.","good");
+
+    searchPlayersAfterChange();
+
+  }catch(error){
+    setModalStatus("profileStatus","Profile update failed: "+error.message,"bad");
+  }finally{
+    button.disabled=false;
+  }
+}
+
+function reloadProfileFields(){
+  if(!activePlayer)return;
+  $("editUsername").value=activePlayer.username||"";
+  $("editAvatar").value=activePlayer.avatar||"";
+  $("editBio").value=activePlayer.bio||"";
+  setModalStatus("profileStatus","Original profile values restored.");
+}
+
+// PROGRESSION EDITOR
+async function saveProgression(){
+  if(!activePlayerId)return;
+
+  const button=$("saveProgressionBtn");
+  const aura=Number($("editAura").value);
+  const rebirths=Number($("editRebirths").value);
+  const rank=$("editRank").value.trim();
+
+  if(!Number.isSafeInteger(aura)||aura<0){
+    setModalStatus("progressionStatus","Aura must be a valid non-negative whole number.","bad");
+    return;
+  }
+
+  if(!Number.isSafeInteger(rebirths)||rebirths<0){
+    setModalStatus("progressionStatus","Rebirths must be a valid non-negative whole number.","bad");
+    return;
+  }
+
+  if(rank.length<1||rank.length>40){
+    setModalStatus("progressionStatus","Rank must be between 1 and 40 characters.","bad");
+    return;
+  }
+
+  const confirmed=confirm(
+    "Apply these progression changes?\n\n"+
+    "Aura: "+formatNumber(aura)+"\n"+
+    "Rebirths: "+formatNumber(rebirths)+"\n"+
+    "Rank: "+rank
+  );
+
+  if(!confirmed)return;
+
+  button.disabled=true;
+  setModalStatus("progressionStatus","Applying progression changes...");
+
+  try{
+    await adminAction({
+      action:"updateProgression",
+      user_id:activePlayerId,
+      aura,
+      rebirths,
+      rank
+    });
+
+    await refreshActivePlayer();
+    setModalStatus("progressionStatus","✓ Player progression updated.","good");
+    searchPlayersAfterChange();
+
+  }catch(error){
+    setModalStatus("progressionStatus","Update failed: "+error.message,"bad");
+  }finally{
+    button.disabled=false;
+  }
+}
+
+function reloadProgressionFields(){
+  if(!activePlayer)return;
+  $("editAura").value=Number(activePlayer.total_aura||0);
+  $("editRebirths").value=Number(activePlayer.rebirths||0);
+  $("editRank").value=activePlayer.rank||"";
+  setModalStatus("progressionStatus","Current progression values reloaded.");
+}
+
+// SAVE INSPECTOR
+async function refreshPlayerSave(){
+  if(!activePlayerId)return;
+
+  $("playerSaveData").textContent="Refreshing save...";
+  setModalStatus("saveStatus","Loading latest save...");
+
+  try{
+    const data=await adminAction({
+      action:"playerDetails",
+      user_id:activePlayerId
+    });
+
+    activePlayer=data.player;
+    activeSave=data.save;
+    renderActivePlayer();
+
+    setModalStatus("saveStatus","Save information refreshed.","good");
+  }catch(error){
+    $("playerSaveData").textContent="Could not load save data.";
+    setModalStatus("saveStatus","Save refresh failed: "+error.message,"bad");
+  }
+}
+
+async function copySaveData(){
+  if(!activeSave){
+    setModalStatus("saveStatus","There is no cloud save to copy.","bad");
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(
+      JSON.stringify(activeSave.save_data,null,2)
+    );
+    setModalStatus("saveStatus","Save JSON copied to clipboard.","good");
+  }catch(error){
+    setModalStatus("saveStatus","Could not access clipboard.","bad");
+  }
+}
+
+// DANGER ZONE
+async function resetPlayer(){
+  if(!activePlayerId)return;
+
+  const username=activePlayer?.username||"this player";
+
+  const confirmed=confirm(
+    "⚠️ RESET PLAYER SAVE\n\n"+
+    "You are about to reset "+username+".\n\n"+
+    "This deletes their cloud save and resets their profile progression.\n\n"+
+    "This cannot be automatically undone. Continue?"
+  );
+
+  if(!confirmed)return;
+
+  const button=$("resetPlayerBtn");
+  button.disabled=true;
+  setModalStatus("dangerStatus","Resetting player...");
+
+  try{
+    await adminAction({
+      action:"resetPlayerSave",
+      user_id:activePlayerId,
+      confirm:true
+    });
+
+    await refreshActivePlayer();
+    setModalStatus("dangerStatus","✓ Player save and progression reset successfully.","good");
+    searchPlayersAfterChange();
+    loadStats();
+
+  }catch(error){
+    setModalStatus("dangerStatus","Reset failed: "+error.message,"bad");
+  }finally{
+    button.disabled=false;
+  }
+}
+
+// REFRESH SEARCH RESULTS AFTER EDITS
+function searchPlayersAfterChange(){
+  if($("playerSearch").value.trim().length>=2){
+    searchPlayers();
   }
 }
 
@@ -640,16 +1238,7 @@ async function loadEmergencySettings(){
   button.disabled=true;
 
   try{
-    const {data,error}=await sb.functions.invoke(
-      "creator-admin",
-      {body:{action:"getEmergencySettings"}}
-    );
-
-    if(error)throw error;
-    if(!data?.success||!data?.settings){
-      throw new Error(data?.error||"Could not load settings.");
-    }
-
+    const data=await adminAction({action:"getEmergencySettings"});
     const s=data.settings;
 
     $("maintenanceMode").checked=s.maintenance_mode;
@@ -658,8 +1247,7 @@ async function loadEmergencySettings(){
     $("cloudSavesEnabled").checked=s.cloud_saves_enabled;
     $("emergencyAnnouncement").value=s.emergency_announcement||"";
 
-    status.textContent=
-      "Settings loaded. Last updated: "+
+    status.textContent="Settings loaded. Last updated: "+
       (s.updated_at?new Date(s.updated_at).toLocaleString():"Unknown");
 
   }catch(error){
@@ -701,24 +1289,13 @@ async function saveEmergencySettings(){
   status.textContent="Saving emergency settings...";
 
   try{
-    const {data,error}=await sb.functions.invoke(
-      "creator-admin",
-      {
-        body:{
-          action:"updateEmergencySettings",
-          ...settings,
-          confirm:true
-        }
-      }
-    );
-
-    if(error)throw error;
-    if(!data?.success){
-      throw new Error(data?.error||"Settings update failed.");
-    }
+    await adminAction({
+      action:"updateEmergencySettings",
+      ...settings,
+      confirm:true
+    });
 
     status.textContent="✓ Emergency settings successfully saved.";
-
     await loadEmergencySettings();
 
   }catch(error){
@@ -742,11 +1319,7 @@ async function checkAccess(){
   emergencyZone.classList.add("hidden");
   message.textContent="";
 
-  setStatus(
-    "",
-    "Checking access...",
-    "Verifying your signed-in account."
-  );
+  setStatus("","Checking access...","Verifying your signed-in account.");
 
   try{
     const {
@@ -768,17 +1341,10 @@ async function checkAccess(){
       return;
     }
 
-    const {data,error}=await sb.functions.invoke(
-      "creator-admin",
-      {body:{action:"stats"}}
-    );
+    const data=await adminAction({action:"stats"});
 
-    if(error)throw error;
-
-    if(!data||data.success!==true||data.creator!==true){
-      throw new Error(
-        data?.message||data?.error||"Creator access was not confirmed."
-      );
+    if(data.creator!==true){
+      throw new Error("Creator access was not confirmed.");
     }
 
     setStatus(
@@ -822,6 +1388,32 @@ $("refreshEmergencyBtn").addEventListener("click",loadEmergencySettings);
 $("playerSearch").addEventListener("keydown",event=>{
   if(event.key==="Enter")searchPlayers();
 });
+
+$("closePlayerModal").addEventListener("click",closePlayerModal);
+
+$("playerModalBackdrop").addEventListener("click",event=>{
+  if(event.target===$("playerModalBackdrop"))closePlayerModal();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closePlayerModal();
+});
+
+document.querySelectorAll(".modal-tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+    switchPlayerTab(button.dataset.tab);
+  });
+});
+
+$("copyPlayerIdBtn").addEventListener("click",copyPlayerId);
+$("refreshPlayerBtn").addEventListener("click",refreshActivePlayer);
+$("saveProfileBtn").addEventListener("click",saveProfile);
+$("resetProfileFieldsBtn").addEventListener("click",reloadProfileFields);
+$("saveProgressionBtn").addEventListener("click",saveProgression);
+$("reloadProgressionBtn").addEventListener("click",reloadProgressionFields);
+$("refreshSaveBtn").addEventListener("click",refreshPlayerSave);
+$("copySaveBtn").addEventListener("click",copySaveData);
+$("resetPlayerBtn").addEventListener("click",resetPlayer);
 
 // START
 checkAccess();
