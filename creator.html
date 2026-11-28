@@ -21,57 +21,34 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:#f5f6ff;
+  margin:0;background:var(--bg);color:#f5f6ff;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 header{
-  min-height:70px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:12px 6%;
-  background:#0d1019;
-  gap:15px;
+  min-height:70px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 6%;background:#0d1019;gap:15px;
 }
 .brand{font-weight:800;letter-spacing:-.5px}
 .brand span{color:var(--accent)}
 main{max-width:1050px;margin:55px auto;padding:0 22px}
-.eyebrow{
-  font-size:11px;
-  letter-spacing:2px;
-  color:var(--accent);
-  font-weight:800;
-}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:800}
 h1{font-size:34px;margin:10px 0 8px;letter-spacing:-1px}
 h2{margin-top:12px}
 h3{margin-top:0}
 .subtitle{color:var(--muted);margin:0 0 32px}
 .panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:24px;
-  margin-bottom:18px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:18px;
 }
 .status{display:flex;align-items:center;gap:10px;font-size:14px}
-.dot{
-  width:9px;height:9px;border-radius:50%;
-  background:#f0b44b;
-}
+.dot{width:9px;height:9px;border-radius:50%;background:#f0b44b}
 .dot.good{background:var(--green)}
 .dot.bad{background:var(--red)}
 button{
-  border:1px solid var(--border);
-  background:#1b2130;
-  color:white;
-  padding:11px 16px;
-  border-radius:10px;
-  cursor:pointer;
-  font-weight:700;
-  font:inherit;
+  border:1px solid var(--border);background:#1b2130;color:white;
+  padding:11px 16px;border-radius:10px;cursor:pointer;
+  font-weight:700;font:inherit;
 }
 button:hover{border-color:var(--accent)}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -83,341 +60,182 @@ button.success{background:#176447;border-color:#248b65}
 .small{font-size:12px;color:var(--muted);line-height:1.6}
 .hidden{display:none!important}
 #message,#statsUpdated{
-  margin-top:15px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
+  margin-top:15px;color:var(--muted);font-size:13px;line-height:1.6;
 }
 .stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:12px;
-  margin-top:25px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;margin-top:25px;
 }
 .stat{
-  background:#0d111c;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:18px;
-  min-width:0;
+  background:#0d111c;border:1px solid var(--border);
+  border-radius:12px;padding:18px;min-width:0;
 }
 .stat span{
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
+  display:block;color:var(--muted);font-size:10px;
+  font-weight:800;letter-spacing:1px;
 }
 .stat strong{
-  display:block;
-  font-size:27px;
-  margin-top:12px;
-  letter-spacing:-1px;
-  overflow-wrap:anywhere;
+  display:block;font-size:27px;margin-top:12px;
+  letter-spacing:-1px;overflow-wrap:anywhere;
 }
-.searchbar{
-  display:flex;
-  gap:10px;
-  margin-top:20px;
-  flex-wrap:wrap;
-}
+.searchbar{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 input,textarea,select{
-  background:#0d111c;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:13px;
-  font:inherit;
-  width:100%;
+  background:#0d111c;color:white;border:1px solid var(--border);
+  border-radius:10px;padding:13px;font:inherit;width:100%;
 }
 input:focus,textarea:focus,select:focus{
-  outline:1px solid var(--accent);
-  border-color:var(--accent);
+  outline:1px solid var(--accent);border-color:var(--accent);
 }
 .searchbar input{flex:1;min-width:180px}
 .player-card{
-  background:#0d111c;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:15px;
-  margin-bottom:10px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
+  background:#0d111c;border:1px solid var(--border);
+  border-radius:12px;padding:15px;margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;
 }
 .player-info{line-height:2;overflow-wrap:anywhere;white-space:pre-wrap}
 .save-data{
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  background:#090b12;
-  border:1px solid var(--border);
-  padding:14px;
-  border-radius:10px;
-  font-size:12px;
-  max-height:350px;
-  overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;background:#090b12;
+  border:1px solid var(--border);padding:14px;border-radius:10px;
+  font-size:12px;max-height:350px;overflow:auto;
 }
 .player-buttons{display:flex;gap:8px;align-items:center}
 .menu-button{
-  width:42px;height:42px;padding:0;
-  font-size:23px;line-height:1;
+  width:42px;height:42px;padding:0;font-size:23px;line-height:1;
   display:grid;place-items:center;
 }
 .player-card strong{font-size:15px}
 
 /* PLAYER COMMAND CENTRE */
 .player-modal-backdrop{
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  background:rgba(0,0,0,.76);
-  backdrop-filter:blur(9px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  opacity:0;
-  pointer-events:none;
+  position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.76);
+  backdrop-filter:blur(9px);display:flex;align-items:center;
+  justify-content:center;padding:20px;opacity:0;pointer-events:none;
   transition:opacity .2s ease;
 }
-.player-modal-backdrop.open{
-  opacity:1;
-  pointer-events:auto;
-}
+.player-modal-backdrop.open{opacity:1;pointer-events:auto}
 .player-modal{
-  width:min(760px,94vw);
-  height:min(760px,86vh);
-  background:#111622;
-  border:1px solid #343b51;
-  border-radius:20px;
+  width:min(760px,94vw);height:min(760px,86vh);
+  background:#111622;border:1px solid #343b51;border-radius:20px;
   box-shadow:0 25px 100px rgba(0,0,0,.65);
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-  transform:scale(.94) translateY(12px);
-  transition:transform .22s ease;
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:scale(.94) translateY(12px);transition:transform .22s ease;
 }
-.player-modal-backdrop.open .player-modal{
-  transform:scale(1) translateY(0);
-}
+.player-modal-backdrop.open .player-modal{transform:scale(1) translateY(0)}
 .modal-top{
-  padding:20px 22px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:15px;
-  background:#151b2a;
+  padding:20px 22px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:15px;background:#151b2a;
 }
 .modal-top h2{margin:5px 0;font-size:22px}
 .modal-top .small{margin:0}
-.modal-close{
-  width:38px;height:38px;padding:0;
-  font-size:22px;
-  flex:none;
-}
-.modal-player-heading{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  min-width:0;
-}
+.modal-close{width:38px;height:38px;padding:0;font-size:22px;flex:none}
+.modal-player-heading{display:flex;align-items:center;gap:13px;min-width:0}
 .modal-avatar{
-  width:48px;height:48px;
-  border-radius:14px;
-  background:#252b40;
-  display:grid;
-  place-items:center;
-  font-size:25px;
-  flex:none;
+  width:48px;height:48px;border-radius:14px;background:#252b40;
+  display:grid;place-items:center;font-size:25px;flex:none;
 }
 .modal-tabs{
-  display:flex;
-  gap:7px;
-  padding:12px 18px;
-  overflow-x:auto;
-  border-bottom:1px solid var(--border);
-  background:#101521;
+  display:flex;gap:7px;padding:12px 18px;overflow-x:auto;
+  border-bottom:1px solid var(--border);background:#101521;
 }
 .modal-tab{
-  white-space:nowrap;
-  padding:9px 13px;
-  font-size:12px;
-  border-radius:8px;
-  color:#b7bfd1;
+  white-space:nowrap;padding:9px 13px;font-size:12px;
+  border-radius:8px;color:#b7bfd1;
 }
-.modal-tab.active{
-  background:#302a55;
-  border-color:#7669d8;
-  color:white;
-}
-.modal-content{
-  flex:1;
-  overflow-y:auto;
-  padding:22px;
-}
+.modal-tab.active{background:#302a55;border-color:#7669d8;color:white}
+.modal-content{flex:1;overflow-y:auto;padding:22px}
 .modal-section{display:none}
 .modal-section.active{display:block}
 .modal-section h3{margin:0 0 8px;font-size:17px}
 .modal-section>p{margin:0 0 20px}
 .command-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
-  margin:18px 0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;margin:18px 0;
 }
 .command-stat{
-  background:#0c111c;
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:12px;
-  min-width:0;
+  background:#0c111c;border:1px solid var(--border);
+  padding:15px;border-radius:12px;min-width:0;
 }
 .command-stat span{
-  display:block;
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:1px;
-  font-weight:800;
+  display:block;font-size:10px;color:var(--muted);
+  letter-spacing:1px;font-weight:800;
 }
 .command-stat strong{
-  display:block;
-  font-size:21px;
-  margin-top:8px;
-  overflow-wrap:anywhere;
+  display:block;font-size:21px;margin-top:8px;overflow-wrap:anywhere;
 }
 .field{margin:15px 0}
 .field label{
-  display:block;
-  font-size:12px;
-  color:#c6cce0;
-  font-weight:700;
-  margin-bottom:7px;
+  display:block;font-size:12px;color:#c6cce0;
+  font-weight:700;margin-bottom:7px;
 }
 .field textarea{min-height:90px;resize:vertical}
-.field-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.modal-divider{
-  height:1px;
-  background:var(--border);
-  margin:22px 0;
-}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-divider{height:1px;background:var(--border);margin:22px 0}
 .modal-notice{
-  padding:12px;
-  background:#191e2d;
-  border:1px solid var(--border);
-  border-radius:10px;
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
-  margin:15px 0;
+  padding:12px;background:#191e2d;border:1px solid var(--border);
+  border-radius:10px;font-size:12px;color:var(--muted);
+  line-height:1.6;margin:15px 0;
 }
 .modal-notice.warning{
-  background:#29151d;
-  border-color:#713342;
-  color:#ffb4c0;
+  background:#29151d;border-color:#713342;color:#ffb4c0;
+}
+.modal-notice.success{
+  background:#12251e;border-color:#24684c;color:#a5f0ce;
 }
 .modal-status{
-  min-height:20px;
-  margin-top:13px;
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
+  min-height:20px;margin-top:13px;font-size:12px;
+  color:var(--muted);line-height:1.6;
 }
 .modal-status.good{color:var(--green)}
 .modal-status.bad{color:var(--red)}
-.command-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-top:18px;
-}
+.command-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .command-actions button{font-size:12px}
 .danger-zone{
-  border:1px solid #713342;
-  background:#1c131b;
-  padding:17px;
-  border-radius:13px;
-  margin-top:20px;
+  border:1px solid #713342;background:#1c131b;
+  padding:17px;border-radius:13px;margin-top:20px;
 }
 .danger-zone h3{color:#ff8498}
-.copy-id{
-  font-family:monospace;
-  font-size:11px;
-  color:#b9c0d2;
-  overflow-wrap:anywhere;
+.copy-id{font-family:monospace;font-size:11px;color:#b9c0d2;overflow-wrap:anywhere}
+.moderation-card{
+  background:#0c111c;border:1px solid var(--border);
+  padding:16px;border-radius:12px;margin:15px 0;
 }
-footer{
-  text-align:center;
-  color:#697287;
-  font-size:12px;
-  padding:35px;
-}
+.moderation-card h4{margin:0 0 8px;font-size:14px}
+.moderation-card .small{margin:0}
+.moderation-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.moderation-actions button{font-size:12px}
+footer{text-align:center;color:#697287;font-size:12px;padding:35px}
 
 /* EMERGENCY ZONE */
 .emergency-panel{
-  border-color:#713342;
-  background:linear-gradient(145deg,#19131c,#121622);
+  border-color:#713342;background:linear-gradient(145deg,#19131c,#121622);
 }
 .emergency-panel .eyebrow{color:var(--red)}
 .emergency-warning{
-  background:#29151d;
-  border:1px solid #713342;
-  color:#ffb4c0;
-  padding:13px;
-  border-radius:10px;
-  font-size:13px;
-  line-height:1.6;
-  margin:18px 0;
+  background:#29151d;border:1px solid #713342;color:#ffb4c0;
+  padding:13px;border-radius:10px;font-size:13px;
+  line-height:1.6;margin:18px 0;
 }
 .emergency-control{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding:15px 0;
-  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding:15px 0;border-bottom:1px solid var(--border);
 }
 .emergency-control:last-child{border-bottom:0}
 .emergency-control strong{display:block;font-size:14px}
 .emergency-control .small{margin-top:5px}
-.switch{
-  width:48px;height:26px;
-  flex:none;
-  accent-color:var(--red);
-  cursor:pointer;
-}
-.emergency-input{
-  width:100%;
-  min-width:0;
-  margin-top:9px;
-}
-textarea.emergency-input{
-  min-height:85px;
-  resize:vertical;
-}
-#emergencyStatus{
-  margin-top:15px;
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.6;
-}
+.switch{width:48px;height:26px;flex:none;accent-color:var(--red);cursor:pointer}
+.emergency-input{width:100%;min-width:0;margin-top:9px}
+textarea.emergency-input{min-height:85px;resize:vertical}
+#emergencyStatus{margin-top:15px;font-size:13px;color:var(--muted);line-height:1.6}
+
 @media(max-width:650px){
   main{margin:30px auto}
   .panel{padding:18px}
   h1{font-size:29px}
   header{padding:12px 18px}
   .player-modal-backdrop{padding:8px}
-  .player-modal{
-    width:100%;
-    height:94vh;
-    border-radius:15px;
-  }
+  .player-modal{width:100%;height:94vh;border-radius:15px}
   .modal-top{padding:15px}
   .modal-content{padding:16px}
   .modal-tabs{padding:10px}
@@ -438,7 +256,6 @@ textarea.emergency-input{
 </header>
 
 <main>
-
   <div class="eyebrow">PRIVATE MANAGEMENT AREA</div>
   <h1>Creator Console</h1>
   <p class="subtitle">The control centre for AuraClicker.</p>
@@ -491,7 +308,6 @@ textarea.emergency-input{
     <div id="playerResults" style="margin-top:20px">
       <p class="small">Enter a username to find a player.</p>
     </div>
-
     <div id="playerDetails" class="hidden"></div>
   </section>
 
@@ -537,7 +353,6 @@ textarea.emergency-input{
     </div>
     <div id="emergencyStatus">Emergency settings have not been loaded yet.</div>
   </section>
-
 </main>
 
 <footer>AuraClicker Creator Console · Private administration</footer>
@@ -563,6 +378,7 @@ textarea.emergency-input{
       <button class="modal-tab" data-tab="profile">Profile editor</button>
       <button class="modal-tab" data-tab="progression">Progression</button>
       <button class="modal-tab" data-tab="save">Save inspector</button>
+      <button class="modal-tab" data-tab="moderation">Moderation</button>
       <button class="modal-tab" data-tab="danger">Danger zone</button>
     </div>
 
@@ -670,10 +486,70 @@ textarea.emergency-input{
         <div class="modal-status" id="saveStatus"></div>
       </section>
 
+      <!-- MODERATION -->
+      <section class="modal-section" id="tab-moderation">
+        <h3>Account moderation</h3>
+        <p class="small">Manage this player's access to AuraClicker.</p>
+
+        <div class="modal-notice warning">
+          A ban prevents the player from signing in or refreshing their session.
+          Previously issued access tokens may remain usable until they expire.
+          Always provide a clear and accurate reason for moderation.
+        </div>
+
+        <div class="moderation-card">
+          <h4>🚫 Ban player</h4>
+          <p class="small">Choose how long this account should be banned.</p>
+
+          <div class="field">
+            <label for="banDuration">Ban duration</label>
+            <select id="banDuration">
+              <option value="1h">1 hour</option>
+              <option value="24h">24 hours</option>
+              <option value="7d">7 days</option>
+              <option value="30d">30 days</option>
+              <option value="permanent">Permanent-length (100 years)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="banReason">Reason for ban</label>
+            <textarea id="banReason" maxlength="300"
+              placeholder="Explain why this account is being banned..."></textarea>
+          </div>
+
+          <div class="moderation-actions">
+            <button class="danger" id="banPlayerBtn">Ban this player</button>
+          </div>
+        </div>
+
+        <div class="moderation-card">
+          <h4>🔓 Unban player</h4>
+          <p class="small">Remove the current Supabase ban from this account.</p>
+
+          <div class="field">
+            <label for="unbanReason">Reason for unbanning</label>
+            <textarea id="unbanReason" maxlength="300"
+              placeholder="Explain why this account is being unbanned..."></textarea>
+          </div>
+
+          <div class="moderation-actions">
+            <button class="success" id="unbanPlayerBtn">Unban this player</button>
+          </div>
+        </div>
+
+        <div class="modal-notice">
+          This panel does not currently display the player's live ban status.
+          The unban action can still be used to clear an existing ban.
+        </div>
+
+        <div class="modal-status" id="moderationStatus"></div>
+      </section>
+
       <!-- DANGER ZONE -->
       <section class="modal-section" id="tab-danger">
         <h3>Danger zone</h3>
-        <p class="small">Actions on this page can permanently change player progression.</p>
+        <p class="small">Actions on this page can permanently change or remove player data.</p>
 
         <div class="danger-zone">
           <h3>Reset player save</h3>
@@ -688,10 +564,37 @@ textarea.emergency-input{
           <div class="modal-status" id="dangerStatus"></div>
         </div>
 
-        <div class="modal-notice">
-          Account bans, permanent deletion, session revocation and account suspension are not
-          enabled in this console. They require additional server-side account administration
-          and safeguards, so this panel will not pretend those actions have happened.
+        <div class="danger-zone">
+          <h3>Delete player account</h3>
+          <p class="small">
+            Permanently deletes this player's Supabase authentication account.
+            The function also attempts to clean up their player profile and cloud save.
+          </p>
+
+          <div class="modal-notice warning">
+            THIS ACTION IS PERMANENT. The player will lose access to this account.
+            Make absolutely sure you have selected the correct player.
+          </div>
+
+          <div class="field">
+            <label for="deleteUsernameConfirmation">
+              Type the player's exact username to confirm
+            </label>
+            <input id="deleteUsernameConfirmation" autocomplete="off"
+              placeholder="Exact username">
+          </div>
+
+          <div class="field">
+            <label for="deleteReason">Reason for account deletion</label>
+            <textarea id="deleteReason" maxlength="300"
+              placeholder="Explain why this account is being deleted..."></textarea>
+          </div>
+
+          <button class="danger" id="deletePlayerBtn">
+            Permanently delete this account
+          </button>
+
+          <div class="modal-status" id="deleteStatus"></div>
         </div>
       </section>
 
@@ -703,7 +606,8 @@ textarea.emergency-input{
 "use strict";
 
 const SUPABASE_URL="https://fmbcketrlexvchhybfnb.supabase.co";
-const SUPABASE_KEY="sb_publishable_u1hA-60VM1ggOp1Byn7KTA_I8ylhIou";
+const SUPABASE_KEY="sb_publishable_u1hA-60VM1ggOp1Byn7KTA_I8ylIou";
+const CREATOR_ID="1cb36b9a-c912-414e-b4c8-832f890bdc76";
 
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
@@ -742,6 +646,10 @@ async function adminAction(payload){
   return data;
 }
 
+function isActiveCreator(){
+  return activePlayerId===CREATOR_ID;
+}
+
 // LIVE STATISTICS
 async function loadStats(){
   const updated=$("statsUpdated");
@@ -753,11 +661,13 @@ async function loadStats(){
   try{
     const data=await adminAction({action:"stats"});
     const s=data.stats;
+
     $("statPlayers").textContent=formatNumber(s.registeredPlayers);
     $("statSaves").textContent=formatNumber(s.savedPlayers);
     $("statAura").textContent=formatNumber(s.totalAura);
     $("statRebirths").textContent=formatNumber(s.totalRebirths);
     $("statRanks").textContent=formatNumber(s.ranks);
+
     updated.textContent="Last updated: "+new Date().toLocaleTimeString();
   }catch(error){
     updated.textContent="Could not load statistics: "+error.message;
@@ -841,7 +751,7 @@ async function searchPlayers(){
   }
 }
 
-// EXISTING VIEW PLAYER FUNCTION
+// VIEW PLAYER
 async function viewPlayer(userId){
   const details=$("playerDetails");
   details.classList.remove("hidden");
@@ -934,6 +844,14 @@ async function openPlayerCommandCentre(userId){
   $("playerSaveData").textContent="Loading save data...";
   $("saveMetadata").textContent="Loading save information...";
 
+  $("banReason").value="";
+  $("unbanReason").value="";
+  $("deleteReason").value="";
+  $("deleteUsernameConfirmation").value="";
+
+  setModalStatus("moderationStatus","");
+  setModalStatus("deleteStatus","");
+
   switchPlayerTab("overview");
   openPlayerModal();
 
@@ -1010,6 +928,28 @@ function renderActivePlayer(){
       (save.updated_at?new Date(save.updated_at).toLocaleString():"Unknown")
     :"No cloud save was found for this player.";
 
+  // Protect the creator account in the interface too.
+  const creator=isActiveCreator();
+
+  [
+    "saveProfileBtn",
+    "saveProgressionBtn",
+    "resetPlayerBtn",
+    "banPlayerBtn",
+    "unbanPlayerBtn",
+    "deletePlayerBtn"
+  ].forEach(id=>{
+    $(id).disabled=creator;
+  });
+
+  if(creator){
+    setModalStatus(
+      "moderationStatus",
+      "Creator account protection is active. Player-management actions are disabled.",
+      "bad"
+    );
+  }
+
   setModalStatus("overviewStatus","Player information loaded.","good");
   setModalStatus("profileStatus","");
   setModalStatus("progressionStatus","");
@@ -1031,7 +971,7 @@ async function copyPlayerId(){
 
 // PROFILE EDITOR
 async function saveProfile(){
-  if(!activePlayerId)return;
+  if(!activePlayerId||isActiveCreator())return;
 
   const button=$("saveProfileBtn");
   const username=$("editUsername").value.trim();
@@ -1062,7 +1002,6 @@ async function saveProfile(){
 
     await refreshActivePlayer();
     setModalStatus("profileStatus","✓ Profile successfully updated.","good");
-
     searchPlayersAfterChange();
 
   }catch(error){
@@ -1082,7 +1021,7 @@ function reloadProfileFields(){
 
 // PROGRESSION EDITOR
 async function saveProgression(){
-  if(!activePlayerId)return;
+  if(!activePlayerId||isActiveCreator())return;
 
   const button=$("saveProgressionBtn");
   const aura=Number($("editAura").value);
@@ -1184,9 +1123,112 @@ async function copySaveData(){
   }
 }
 
-// DANGER ZONE
+// MODERATION: BAN PLAYER
+async function banPlayer(){
+  if(!activePlayerId||!activePlayer||isActiveCreator())return;
+
+  const duration=$("banDuration").value;
+  const reason=$("banReason").value.trim();
+
+  if(reason.length<3||reason.length>300){
+    setModalStatus("moderationStatus","Enter a reason between 3 and 300 characters.","bad");
+    return;
+  }
+
+  const durationLabels={
+    "1h":"1 hour",
+    "24h":"24 hours",
+    "7d":"7 days",
+    "30d":"30 days",
+    "permanent":"100 years"
+  };
+
+  const confirmed=confirm(
+    "Confirm player ban\n\n"+
+    "Player: "+activePlayer.username+"\n"+
+    "Duration: "+durationLabels[duration]+"\n"+
+    "Reason: "+reason+"\n\n"+
+    "Continue?"
+  );
+
+  if(!confirmed)return;
+
+  const button=$("banPlayerBtn");
+  button.disabled=true;
+  setModalStatus("moderationStatus","Applying ban...");
+
+  try{
+    const result=await adminAction({
+      action:"moderatePlayer",
+      mode:"ban",
+      user_id:activePlayerId,
+      duration,
+      reason
+    });
+
+    let message=result.message||"Player ban applied.";
+
+    if(result.warning)message+=" "+result.warning;
+
+    setModalStatus("moderationStatus",message,"good");
+    $("banReason").value="";
+
+  }catch(error){
+    setModalStatus("moderationStatus","Ban failed: "+error.message,"bad");
+  }finally{
+    button.disabled=isActiveCreator();
+  }
+}
+
+// MODERATION: UNBAN PLAYER
+async function unbanPlayer(){
+  if(!activePlayerId||!activePlayer||isActiveCreator())return;
+
+  const reason=$("unbanReason").value.trim();
+
+  if(reason.length<3||reason.length>300){
+    setModalStatus("moderationStatus","Enter a reason between 3 and 300 characters.","bad");
+    return;
+  }
+
+  const confirmed=confirm(
+    "Confirm unban\n\n"+
+    "Player: "+activePlayer.username+"\n"+
+    "Reason: "+reason+"\n\n"+
+    "Remove this account's ban?"
+  );
+
+  if(!confirmed)return;
+
+  const button=$("unbanPlayerBtn");
+  button.disabled=true;
+  setModalStatus("moderationStatus","Removing ban...");
+
+  try{
+    const result=await adminAction({
+      action:"moderatePlayer",
+      mode:"unban",
+      user_id:activePlayerId,
+      reason
+    });
+
+    let message=result.message||"Player unbanned.";
+
+    if(result.warning)message+=" "+result.warning;
+
+    setModalStatus("moderationStatus",message,"good");
+    $("unbanReason").value="";
+
+  }catch(error){
+    setModalStatus("moderationStatus","Unban failed: "+error.message,"bad");
+  }finally{
+    button.disabled=isActiveCreator();
+  }
+}
+
+// DANGER ZONE: RESET PLAYER
 async function resetPlayer(){
-  if(!activePlayerId)return;
+  if(!activePlayerId||isActiveCreator())return;
 
   const username=activePlayer?.username||"this player";
 
@@ -1217,6 +1259,92 @@ async function resetPlayer(){
 
   }catch(error){
     setModalStatus("dangerStatus","Reset failed: "+error.message,"bad");
+  }finally{
+    button.disabled=isActiveCreator();
+  }
+}
+
+// DANGER ZONE: DELETE ACCOUNT
+async function deletePlayerAccount(){
+  if(!activePlayerId||!activePlayer||isActiveCreator())return;
+
+  const usernameConfirmation=$("deleteUsernameConfirmation").value.trim();
+  const reason=$("deleteReason").value.trim();
+
+  if(usernameConfirmation!==activePlayer.username){
+    setModalStatus(
+      "deleteStatus",
+      "The username you typed does not exactly match this player's username.",
+      "bad"
+    );
+    return;
+  }
+
+  if(reason.length<3||reason.length>300){
+    setModalStatus(
+      "deleteStatus",
+      "Enter a deletion reason between 3 and 300 characters.",
+      "bad"
+    );
+    return;
+  }
+
+  const confirmed=confirm(
+    "FINAL ACCOUNT DELETION CONFIRMATION\n\n"+
+    "Account: "+activePlayer.username+"\n"+
+    "User ID: "+activePlayerId+"\n"+
+    "Reason: "+reason+"\n\n"+
+    "This permanently deletes the authentication account.\n"+
+    "This cannot be undone.\n\n"+
+    "Are you absolutely sure?"
+  );
+
+  if(!confirmed)return;
+
+  const button=$("deletePlayerBtn");
+  button.disabled=true;
+  setModalStatus("deleteStatus","Deleting account. Please do not close this window...");
+
+  try{
+    const result=await adminAction({
+      action:"deletePlayerAccount",
+      user_id:activePlayerId,
+      confirm:true,
+      username_confirmation:usernameConfirmation,
+      reason
+    });
+
+    if(result.partial){
+      setModalStatus(
+        "deleteStatus",
+        result.message+" "+(result.warning||""),
+        "bad"
+      );
+      return;
+    }
+
+    setModalStatus(
+      "deleteStatus",
+      result.message||"Account permanently deleted.",
+      "good"
+    );
+
+    // Remove the deleted player from the visible search results.
+    const deletedId=activePlayerId;
+    activePlayerId=null;
+    activePlayer=null;
+    activeSave=null;
+
+    searchPlayersAfterChange();
+    await loadStats();
+
+    setTimeout(()=>{
+      closePlayerModal();
+      $("playerDetails").classList.add("hidden");
+    },1800);
+
+  }catch(error){
+    setModalStatus("deleteStatus","Account deletion failed: "+error.message,"bad");
   }finally{
     button.disabled=false;
   }
@@ -1414,6 +1542,10 @@ $("reloadProgressionBtn").addEventListener("click",reloadProgressionFields);
 $("refreshSaveBtn").addEventListener("click",refreshPlayerSave);
 $("copySaveBtn").addEventListener("click",copySaveData);
 $("resetPlayerBtn").addEventListener("click",resetPlayer);
+
+$("banPlayerBtn").addEventListener("click",banPlayer);
+$("unbanPlayerBtn").addEventListener("click",unbanPlayer);
+$("deletePlayerBtn").addEventListener("click",deletePlayerAccount);
 
 // START
 checkAccess();
