@@ -205,6 +205,13 @@ input:focus,textarea:focus,select:focus{
 .moderation-card .small{margin:0}
 .moderation-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .moderation-actions button{font-size:12px}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.admin-list{display:grid;gap:9px;margin-top:14px}
+.admin-row{background:#0c111c;border:1px solid var(--border);padding:13px;border-radius:10px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.admin-row strong{display:block;font-size:13px}.admin-row .small{margin-top:4px}
+.admin-input{width:100%;background:#0c111c;border:1px solid var(--border);border-radius:10px;padding:12px;color:white;font:inherit;margin:7px 0 12px}
+.admin-input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.admin-output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;background:#0c111c;border:1px solid var(--border);padding:14px;border-radius:10px;font:12px/1.6 ui-monospace,monospace}
 footer{text-align:center;color:#697287;font-size:12px;padding:35px}
 
 /* EMERGENCY ZONE */
@@ -309,6 +316,42 @@ textarea.emergency-input{min-height:85px;resize:vertical}
       <p class="small">Enter a username to find a player.</p>
     </div>
     <div id="playerDetails" class="hidden"></div>
+  </section>
+
+  <section class="panel hidden" id="analyticsZone">
+    <div class="eyebrow">LIVE GAME INTELLIGENCE</div><h2>📊 Analytics & System Health</h2>
+    <p class="small">Live summaries calculated from AuraClicker's existing player tables.</p>
+    <div class="admin-grid">
+      <div><strong>Rank distribution</strong><div class="admin-list" id="rankAnalytics"><p class="small">Loading...</p></div></div>
+      <div><strong>Top players by aura</strong><div class="admin-list" id="topPlayersAnalytics"><p class="small">Loading...</p></div></div>
+    </div>
+    <div class="actions"><button class="primary" id="refreshAnalyticsBtn">↻ Refresh analytics</button><button id="systemHealthBtn">Run system check</button></div>
+    <pre class="admin-output" id="systemHealthOutput">System check has not been run.</pre>
+  </section>
+
+  <section class="panel hidden" id="auditZone">
+    <div class="eyebrow">ACCOUNTABILITY</div><h2>🧾 Creator Audit Log</h2>
+    <p class="small">Recent privileged actions recorded in creator_moderation_log.</p>
+    <div class="actions"><button class="primary" id="refreshAuditBtn">↻ Load audit history</button></div>
+    <div class="admin-list" id="auditResults"><p class="small">Audit history has not been loaded.</p></div>
+  </section>
+
+  <section class="panel hidden" id="announcementsZone">
+    <div class="eyebrow">PLAYER COMMUNICATIONS</div><h2>📣 Announcements</h2>
+    <p class="small">Publish announcements for the game. Active announcements are readable by the game client.</p>
+    <label for="announcementTitle"><strong>Announcement title</strong></label><input class="admin-input" id="announcementTitle" maxlength="80" placeholder="A new AuraClicker update">
+    <label for="announcementMessage"><strong>Message</strong></label><textarea class="admin-input" id="announcementMessage" maxlength="1000" rows="4" placeholder="Tell players what's new..."></textarea>
+    <div class="actions"><button class="primary" id="publishAnnouncementBtn">Publish announcement</button><button id="refreshAnnouncementsBtn">↻ Refresh announcements</button></div>
+    <div class="admin-list" id="announcementResults"><p class="small">No announcements loaded.</p></div>
+  </section>
+
+  <section class="panel hidden" id="bulkZone">
+    <div class="eyebrow">PLAYER OPERATIONS</div><h2>🛠️ Bulk moderation</h2>
+    <p class="small">Apply a ban or unban to a manually supplied list of player UUIDs. Maximum 25 accounts per operation. The creator account is always protected.</p>
+    <label for="bulkUserIds"><strong>Player UUIDs, one per line</strong></label><textarea class="admin-input" id="bulkUserIds" rows="5" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></textarea>
+    <div class="field-grid"><div><label for="bulkMode"><strong>Action</strong></label><select class="admin-input" id="bulkMode"><option value="ban">Ban</option><option value="unban">Unban</option></select></div><div><label for="bulkDuration"><strong>Ban duration</strong></label><select class="admin-input" id="bulkDuration"><option value="24h">24 hours</option><option value="7d">7 days</option><option value="30d">30 days</option><option value="permanent">Permanent</option></select></div></div>
+    <label for="bulkReason"><strong>Reason</strong></label><textarea class="admin-input" id="bulkReason" maxlength="300" rows="2" placeholder="Reason for this moderation action..."></textarea>
+    <div class="actions"><button class="danger" id="runBulkBtn">Run bulk operation</button></div><div class="admin-list" id="bulkResults"></div>
   </section>
 
   <section class="panel emergency-panel hidden" id="emergencyZone">
@@ -1470,6 +1513,7 @@ async function saveEmergencySettings(){
 
     status.textContent="✓ Emergency settings successfully saved.";
     await loadEmergencySettings();
+    await Promise.all([loadAnalytics(),loadAudit(),loadAnnouncements()]);
 
   }catch(error){
     status.textContent="Could not save settings: "+error.message;
@@ -1478,18 +1522,70 @@ async function saveEmergencySettings(){
   }
 }
 
+// GOD MODE: ANALYTICS, AUDIT, ANNOUNCEMENTS AND BULK MODERATION
+async function loadAnalytics(){
+  const rankBox=$("rankAnalytics"),topBox=$("topPlayersAnalytics");
+  rankBox.textContent="Loading...";topBox.textContent="Loading...";
+  try{
+    const d=await adminAction({action:"analytics"});
+    rankBox.innerHTML="";topBox.innerHTML="";
+    (d.analytics.ranks||[]).forEach(r=>{const el=document.createElement("div");el.className="admin-row";el.textContent=`${r.rank}: ${formatNumber(r.players)} players`;rankBox.appendChild(el)});
+    if(!d.analytics.ranks?.length)rankBox.textContent="No rank data yet.";
+    (d.analytics.topPlayers||[]).forEach(p=>{const el=document.createElement("div");el.className="admin-row";const left=document.createElement("div"),name=document.createElement("strong"),sub=document.createElement("div");name.textContent=p.username||"Unknown player";sub.className="small";sub.textContent=`${formatNumber(p.total_aura)} aura · ${formatNumber(p.rebirths)} rebirths`;left.append(name,sub);el.append(left);topBox.append(el)});
+    if(!d.analytics.topPlayers?.length)topBox.textContent="No player data yet.";
+  }catch(e){rankBox.textContent=e.message;topBox.textContent="Analytics unavailable."}
+}
+async function runSystemHealth(){
+  const out=$("systemHealthOutput");out.textContent="Checking...";
+  try{const d=await adminAction({action:"systemHealth"});out.textContent=JSON.stringify(d.health,null,2)}catch(e){out.textContent="System check failed: "+e.message}
+}
+async function loadAudit(){
+  const box=$("auditResults");box.textContent="Loading audit history...";
+  try{const d=await adminAction({action:"auditLogs"});box.innerHTML="";
+    (d.logs||[]).forEach(log=>{const el=document.createElement("div");el.className="admin-row";const left=document.createElement("div"),title=document.createElement("strong"),desc=document.createElement("div");title.textContent=log.action||"Creator action";desc.className="small";desc.textContent=`${log.reason||"No reason recorded"} · Target: ${log.target_user_id||"Global"} · ${log.created_at?new Date(log.created_at).toLocaleString():"Time unavailable"}`;left.append(title,desc);el.append(left);box.append(el)});
+    if(!(d.logs||[]).length)box.textContent="No audit records found.";
+  }catch(e){box.textContent="Could not load audit history: "+e.message}
+}
+async function loadAnnouncements(){
+  const box=$("announcementResults");box.textContent="Loading announcements...";
+  try{const d=await adminAction({action:"listAnnouncements",includeInactive:true});box.innerHTML="";
+    (d.announcements||[]).forEach(a=>{const el=document.createElement("div");el.className="admin-row";const left=document.createElement("div"),title=document.createElement("strong"),msg=document.createElement("div"),meta=document.createElement("div"),btn=document.createElement("button");title.textContent=a.title;msg.className="small";msg.textContent=a.message;meta.className="small";meta.textContent=(a.active?"ACTIVE":"INACTIVE")+" · "+new Date(a.created_at).toLocaleString();left.append(title,msg,meta);btn.textContent=a.active?"Deactivate":"Activate";btn.addEventListener("click",()=>toggleAnnouncement(a.id,!a.active));el.append(left,btn);box.append(el)});
+    if(!(d.announcements||[]).length)box.textContent="No announcements yet.";
+  }catch(e){box.textContent="Could not load announcements: "+e.message}
+}
+async function toggleAnnouncement(id,active){try{await adminAction({action:"setAnnouncement",id,active});await loadAnnouncements()}catch(e){alert(e.message)}}
+async function publishAnnouncement(){
+  const title=$("announcementTitle").value.trim(),message=$("announcementMessage").value.trim();
+  if(title.length<3||!message){alert("Enter a title (at least 3 characters) and a message.");return}
+  const btn=$("publishAnnouncementBtn");btn.disabled=true;
+  try{await adminAction({action:"createAnnouncement",title,message});$("announcementTitle").value="";$("announcementMessage").value="";await loadAnnouncements();alert("Announcement published.")}
+  catch(e){alert("Could not publish: "+e.message)}finally{btn.disabled=false}
+}
+async function runBulkModeration(){
+  const ids=[...new Set($("bulkUserIds").value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean))];
+  const mode=$("bulkMode").value,reason=$("bulkReason").value.trim(),duration=$("bulkDuration").value;
+  if(!ids.length||ids.length>25){alert("Enter between 1 and 25 player UUIDs.");return}
+  if(reason.length<3){alert("Enter a reason of at least 3 characters.");return}
+  if(!confirm(`Run ${mode} on ${ids.length} account(s)? The creator account is protected.`))return;
+  const btn=$("runBulkBtn"),box=$("bulkResults");btn.disabled=true;box.textContent="Processing...";
+  try{const d=await adminAction({action:"bulkModerate",user_ids:ids,mode,duration,reason});box.textContent="";(d.results||[]).forEach(r=>{const el=document.createElement("div");el.className="admin-row";el.textContent=`${r.user_id}: ${r.success?"SUCCESS":"FAILED"} · ${r.message||r.error||"Completed"}`;box.append(el)})}
+  catch(e){box.textContent="Bulk operation failed: "+e.message}finally{btn.disabled=false}
+}
+
 // CREATOR AUTHENTICATION
 async function checkAccess(){
   const button=$("retryBtn");
   const dashboard=$("dashboard");
   const playerManager=$("playerManager");
   const emergencyZone=$("emergencyZone");
+  const extraZones=["analyticsZone","auditZone","announcementsZone","bulkZone"].map($);
   const message=$("message");
 
   button.disabled=true;
   dashboard.classList.add("hidden");
   playerManager.classList.add("hidden");
   emergencyZone.classList.add("hidden");
+  extraZones.forEach(el=>el.classList.add("hidden"));
   message.textContent="";
 
   setStatus("","Checking access...","Verifying your signed-in account.");
@@ -1529,11 +1625,13 @@ async function checkAccess(){
     dashboard.classList.remove("hidden");
     playerManager.classList.remove("hidden");
     emergencyZone.classList.remove("hidden");
+    extraZones.forEach(el=>el.classList.remove("hidden"));
 
     message.textContent="Authentication successful.";
 
     await loadStats();
     await loadEmergencySettings();
+    await Promise.all([loadAnalytics(),loadAudit(),loadAnnouncements()]);
 
   }catch(error){
     console.error("Creator verification:",error);
@@ -1557,6 +1655,12 @@ $("refreshStatsBtn").addEventListener("click",loadStats);
 $("retryBtn").addEventListener("click",checkAccess);
 $("saveEmergencyBtn").addEventListener("click",saveEmergencySettings);
 $("refreshEmergencyBtn").addEventListener("click",loadEmergencySettings);
+$("refreshAnalyticsBtn").addEventListener("click",loadAnalytics);
+$("systemHealthBtn").addEventListener("click",runSystemHealth);
+$("refreshAuditBtn").addEventListener("click",loadAudit);
+$("publishAnnouncementBtn").addEventListener("click",publishAnnouncement);
+$("refreshAnnouncementsBtn").addEventListener("click",loadAnnouncements);
+$("runBulkBtn").addEventListener("click",runBulkModeration);
 
 $("playerSearch").addEventListener("keydown",event=>{
   if(event.key==="Enter")searchPlayers();
