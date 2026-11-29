@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,7 +6,7 @@
 <meta name="theme-color" content="#090611">
 <meta name="description" content="Grind aura. Buy upgrades. Become a cosmic menace. Play AuraClicker for free.">
 <title>AuraClicker⚡ The Aura Grind Never Stops</title>
-<link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8883710794470326" crossorigin="anonymous"></script>
@@ -29,6 +28,30 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visib
 .hero{text-align:center;margin:20px 0 25px}.eyebrow{color:var(--lime);font-size:.72rem;font-weight:1000;letter-spacing:.18em}
 h1{font-size:clamp(2.5rem,8vw,5.8rem);line-height:.92;letter-spacing:-.075em;margin:12px 0;background:linear-gradient(100deg,#fff,#ff83e6,#bba1ff,#74efff,#fff);background-clip:text;color:transparent}
 .hero p{color:var(--muted);max-width:620px;margin:auto;line-height:1.5}
+
+
+/* Emergency maintenance controls */
+.emergency-banner{margin:0 0 12px;padding:13px 15px;border:1px solid #ffb84d88;border-radius:14px;background:linear-gradient(110deg,#ff9d241f,#ff3b6b12);box-shadow:0 8px 28px #0004}
+.emergency-banner strong{display:block;color:#ffd18a;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.emergency-banner p{margin:5px 0 0;color:#fff0d8;font-size:.8rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.maintenance-screen{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#a855f755,transparent 55%),#080510f5;backdrop-filter:blur(18px)}
+.maintenance-screen.visible{display:flex}
+.maintenance-card{width:min(100%,560px);padding:clamp(24px,5vw,42px);border:1px solid #ffb84d77;border-radius:25px;background:linear-gradient(145deg,#25162e,#110d20 65%,#17152a);box-shadow:0 30px 120px #000c,0 0 55px #a855f733;text-align:center}
+.maintenance-icon{font-size:3rem}
+.maintenance-card h2{margin:14px 0 8px;font-size:clamp(1.6rem,5vw,2.3rem);letter-spacing:-.05em}
+.maintenance-card p{color:#d6c9e4;line-height:1.65;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.maintenance-status{display:inline-block;margin-top:12px;padding:8px 12px;border:1px solid #ffb84d55;border-radius:99px;color:#ffd18a;background:#ffb84d12;font-size:.68rem;font-weight:950;letter-spacing:.1em}
+
+/* Creator announcements */
+.announcement-area{display:grid;gap:9px;margin:-5px 0 18px}
+.announcement-card{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 32px;gap:11px;align-items:start;padding:14px 13px;border:1px solid #b77cff66;border-radius:16px;background:linear-gradient(110deg,#a855f72b,#35d8ff13 62%,#ff3bd410);box-shadow:0 10px 35px #0004,inset 0 0 24px #a855f70b}
+.announcement-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:#a855f733;font-size:1.05rem}
+.announcement-label{color:#d8a9ff;font-size:.62rem;font-weight:1000;letter-spacing:.13em;text-transform:uppercase}
+.announcement-title{margin-top:3px;font-size:.91rem;font-weight:950;overflow-wrap:anywhere}
+.announcement-message{margin-top:4px;color:#e4d9f2;font-size:.78rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.announcement-close{width:30px;height:30px;border:1px solid #ffffff25;border-radius:9px;background:#08051066;color:#d9c9ec;font-size:1rem}
+.announcement-close:hover{background:#ffffff20;color:#fff}
+@media(max-width:560px){.announcement-card{grid-template-columns:29px minmax(0,1fr) 29px;padding:11px;gap:8px}.announcement-icon{width:28px;height:28px}}
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:15px;align-items:start}
 .panel{background:linear-gradient(150deg,#ffffff0c,#ffffff04),var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 60px #0006}
 .arena{text-align:center;padding:18px;min-height:520px;background:radial-gradient(ellipse at 50% 45%,#a82eff20,transparent 55%)}
@@ -84,68 +107,11 @@ h1{font-size:clamp(2.5rem,8vw,5.8rem);line-height:.92;letter-spacing:-.075em;mar
 .actions{margin-top:12px;flex-wrap:wrap}.actions>*{flex:1}.full{width:100%;margin-top:8px}.authmessage{font-size:.8rem;color:var(--lime);line-height:1.45;overflow-wrap:anywhere}.tiny{font-size:.7rem;color:var(--muted);line-height:1.5}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#201432;border:1px solid #ffffff2b;border-radius:12px;padding:12px 16px;z-index:50;display:none;max-width:90vw;text-align:center}.toast.show{display:block}
 textarea{width:100%;min-height:100px;background:#090611;color:white;border:1px solid var(--line);border-radius:10px;padding:10px}
-
-/* Emergency Zone display */
-#emergencyAnnouncement{
-  display:none;
-  margin:0 0 16px;
-  padding:13px 16px;
-  border:1px solid #ffd45c66;
-  border-radius:14px;
-  background:linear-gradient(100deg,#ffd45c20,#ff3bd420);
-  color:#fff1b5;
-  font-size:.85rem;
-  font-weight:800;
-  text-align:center;
-}
-#maintenanceScreen{
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  display:grid;
-  place-items:center;
-  padding:24px;
-  background:radial-gradient(ellipse at 50% 0%,#57207a,#090611 65%);
-  text-align:center;
-}
-#maintenanceScreen[hidden]{display:none}
-.maintenance-card{
-  width:min(100%,520px);
-  padding:35px 25px;
-  border:1px solid #ffffff25;
-  border-radius:24px;
-  background:#151022;
-  box-shadow:0 25px 100px #000b;
-}
-.maintenance-card h1{
-  font-size:clamp(2rem,7vw,3.5rem);
-  margin:15px 0;
-}
-.maintenance-card p{
-  color:var(--muted);
-  line-height:1.6;
-}
-
 @media(max-width:800px){.grid{grid-template-columns:1fr}.arena{min-height:0}.lowergrid{grid-template-columns:1fr}.topbar{align-items:flex-start}.brand{font-size:1.1rem}.top-actions .pillbtn{padding:8px;font-size:.72rem}}
 </style>
 </head>
 <body>
-
-<!-- Emergency maintenance screen -->
-<div id="maintenanceScreen" hidden>
-  <div class="maintenance-card">
-    <div style="font-size:3rem">🔧</div>
-    <div class="eyebrow">AURACLICKER TEMPORARILY OFFLINE</div>
-    <h1>WE'LL BE BACK.</h1>
-    <p id="maintenanceMessage">AuraClicker is temporarily offline for maintenance.</p>
-    <p class="subnote">Your local progress remains saved on this device.</p>
-  </div>
-</div>
-
 <div class="wrap">
-
-<div id="emergencyAnnouncement" role="status"></div>
-
 <header class="topbar">
   <div class="brand">⚡ AURA<em>CLICKER</em></div>
   <div class="top-actions">
@@ -160,6 +126,12 @@ textarea{width:100%;min-height:100px;background:#090611;color:white;border:1px s
   <h1>THE AURA GRIND<br>NEVER STOPS.</h1>
   <p>Zero aura. Infinite potential. Tap the orb, stack upgrades, ascend beyond cringe and become an absolutely unreasonable cosmic menace.</p>
 </section>
+
+<section class="emergency-banner" id="emergencyBanner" aria-live="polite" hidden>
+  <strong>⚠ Emergency notice</strong>
+  <p id="emergencyBannerMessage"></p>
+</section>
+<section class="announcement-area" id="announcementArea" aria-label="Official announcements" aria-live="polite" hidden></section>
 
 <main class="grid">
 <section class="panel arena">
@@ -195,8 +167,7 @@ textarea{width:100%;min-height:100px;background:#090611;color:white;border:1px s
 </div>
 
 <section class="panel" style="margin-top:15px"><div class="sidehead"><h2>🌍 GLOBAL AURA LEADERBOARD</h2><button class="smallbtn" id="refreshLeaderboard">↻ Refresh</button></div><div class="contentpad"><div class="myposition" id="myPosition"><span>👤 Your global position</span><strong id="myPositionValue">Sign in to see your position</strong></div><input class="leadersearch" id="leaderboardSearch" type="search" placeholder="🔎 Search player names..." aria-label="Search leaderboard by player name"><div id="leaderboardList"><p class="subnote">Loading aura legends...</p></div><button class="pillbtn loadmore" id="loadMoreLeaderboard" hidden>Load more players ↓</button></div></section>
-<footer class="footer"><span>© <span id="year"></span> AuraClicker.online · Free to play.</span><span><a href="#" id="aboutLink">How to play</a> · <a href="/privacy" >Privacy</a></span></footer>
-
+<footer class="footer"><span>© <span id="year"></span> AuraClicker.online · Free to play.</span><span><a href="#" id="aboutLink">How to play</a> · <a href="#" id="privacyLink">Privacy</a></span></footer>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -218,9 +189,6 @@ textarea{width:100%;min-height:100px;background:#090611;color:white;border:1px s
 <div id="signedInView" hidden>
 <div class="authfield"><label for="profileUsername">PLAYER NAME</label><input id="profileUsername" maxlength="20"></div>
 <p id="signedInSummary" class="subnote"></p>
-<button class="pillbtn full" id="creatorConsoleBtn" hidden onclick="location.href='/creator.html'">
-  ⚡ Creator Console
-</button>
 <div class="actions"><button class="primary" id="saveProfileBtn">Save profile</button><button class="pillbtn" id="syncNowBtn">Sync now</button></div>
 <button class="pillbtn full" id="signOutBtn">Sign out</button>
 </div>
@@ -253,6 +221,7 @@ textarea{width:100%;min-height:100px;background:#090611;color:white;border:1px s
 <div class="modalback catalogueback" id="achievementsModal" role="dialog" aria-modal="true" aria-labelledby="achievementsTitle">
 <div class="modal catalogue"><div class="cataloguehead"><div class="modalhead"><h2 id="achievementsTitle">🏆 THE ACHIEVEMENT VAULT</h2><button class="close" data-close="achievementsModal" aria-label="Close">✕</button></div><p>All challenges, with descriptions and live unlock status.</p></div><div class="cataloguebody"><div class="cataloguegrid" id="allAchievements"></div></div></div></div>
 
+<div class="maintenance-screen" id="maintenanceScreen" role="dialog" aria-modal="true" aria-labelledby="maintenanceTitle"><div class="maintenance-card"><div class="maintenance-icon">🛠️</div><div class="eyebrow">AURACLICKER SYSTEM NOTICE</div><h2 id="maintenanceTitle">Temporary maintenance</h2><p id="maintenanceMessage">AuraClicker is temporarily unavailable while we carry out maintenance. Please check back shortly.</p><span class="maintenance-status">PLEASE CHECK BACK SOON</span></div></div>
 <script>
 (() => {
 "use strict";
@@ -267,48 +236,6 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY);
 const SAVE_KEY = "auraclicker-save-v1";
 const SETTINGS_KEY = "auraclicker-settings-v1";
 const $ = id => document.getElementById(id);
-
-/* Public emergency settings */
-let gameSettings = {
-  maintenance_mode:false,
-  maintenance_message:"AuraClicker is temporarily offline for maintenance.",
-  registrations_enabled:true,
-  cloud_saves_enabled:true,
-  emergency_announcement:""
-};
-
-async function loadGameSettings(){
-  try{
-    const {data,error}=await sb
-      .from("game_settings")
-      .select("maintenance_mode,maintenance_message,registrations_enabled,cloud_saves_enabled,emergency_announcement")
-      .eq("id",1)
-      .single();
-
-    if(error)throw error;
-    if(data)gameSettings={...gameSettings,...data};
-  }catch(error){
-    console.warn("Could not load game settings:",error);
-    return;
-  }
-
-  $("maintenanceScreen").hidden=!gameSettings.maintenance_mode;
-
-  $("maintenanceMessage").textContent=
-    gameSettings.maintenance_message ||
-    "AuraClicker is temporarily offline for maintenance.";
-
-  const message=String(gameSettings.emergency_announcement||"").trim();
-  $("emergencyAnnouncement").textContent=message;
-  $("emergencyAnnouncement").style.display=message?"block":"none";
-
-  $("signUpBtn").disabled=!gameSettings.registrations_enabled;
-  $("googleSignInBtn").disabled=!gameSettings.registrations_enabled;
-
-  $("signupHint").textContent=gameSettings.registrations_enabled
-    ?"Create an account to save your progress across devices."
-    :"New registrations are temporarily disabled.";
-}
 
 const upgrades = [
 {id:"finger",icon:"👆",name:"Index Finger DLC",desc:"+1 aura per click",base:15,scale:1.16,type:"click",value:1},
@@ -407,27 +334,7 @@ function loadLocal(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||"nul
 function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveLocal();queueCloudSync()},250)}
 function queueCloudSync(){if(!currentUser)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloudNow,1400)}
 function setAuthMessage(s){$("authMessage").textContent=s}
-function updateAccountUI(){
-  const signed=!!currentUser;
-  const isCreator=currentUser?.id==="1cb36b9a-c912-414e-b4c8-832f890bdc76";
-
-  $("signedOutView").hidden=signed||recoveryMode;
-  $("signedInView").hidden=!signed||recoveryMode;
-  $("recoveryView").hidden=!recoveryMode;
-
-  $("creatorConsoleBtn").hidden=!isCreator;
-
-  $("accountBtn").textContent=signed?"👤 "+(profileName||"Account").slice(0,14):"👤 Account";
-  $("accountIntro").textContent=recoveryMode?"Reset your AuraClicker password.":signed?"Your account is connected. Cloud saves are enabled.":"Play as a guest or sign in to sync progress.";
-
-  if(signed&&!recoveryMode){
-    $("profileUsername").value=profileName||currentUser.email?.split("@")[0]||"AuraPlayer";
-    $("signedInSummary").textContent="Signed in as "+(currentUser.email||"Google account");
-    if(!gameSettings.cloud_saves_enabled){
-      $("signedInSummary").textContent+=" · Cloud saving is temporarily paused.";
-    }
-  }
-}
+function updateAccountUI(){const signed=!!currentUser;$("signedOutView").hidden=signed||recoveryMode;$("signedInView").hidden=!signed||recoveryMode;$("recoveryView").hidden=!recoveryMode;$("accountBtn").textContent=signed?"👤 "+(profileName||"Account").slice(0,14):"👤 Account";$("accountIntro").textContent=recoveryMode?"Reset your AuraClicker password.":signed?"Your account is connected. Cloud saves are enabled.":"Play as a guest or sign in to sync progress.";if(signed&&!recoveryMode){$("profileUsername").value=profileName||currentUser.email?.split("@")[0]||"AuraPlayer";$("signedInSummary").textContent="Signed in as "+(currentUser.email||"Google account")}}
 function makeUpgradeButton(u){const p=cost(u),b=document.createElement("button");b.className="upgrade";b.disabled=state.aura<p;b.innerHTML='<span class="uicon">'+u.icon+'</span><span><span class="uname">'+u.name+'</span><span class="udesc">'+u.desc+'</span><span class="owned">OWNED: '+owned(u.id)+'</span></span><span class="ucost">✨ '+number(p)+'</span>';b.addEventListener("click",()=>buy(u.id));return b}
 function renderShop(){$("shop").innerHTML="";upgrades.slice(0,6).forEach(u=>$('shop').appendChild(makeUpgradeButton(u)));$('shopHint').textContent="Showing 6 of "+upgrades.length+" upgrades"}
 function checkAchievements(){achievements.forEach(a=>{if(a.test(state)&&!state.unlocked.includes(a.id))state.unlocked.push(a.id)})}
@@ -442,34 +349,107 @@ $("rebirthBtn").addEventListener("click",()=>{if(state.aura<rebirthRequirement()
 
 async function ensureProfile(){if(!currentUser)return;const {data,error}=await sb.from("player_profiles").select("username").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;profileName=data?.username||safeName(currentUser.user_metadata?.username||currentUser.user_metadata?.name||currentUser.email?.split("@")[0]);if(!data){const {error:e}=await sb.from("player_profiles").insert({user_id:currentUser.id,username:profileName,total_aura:Math.floor(state.totalEarned),rebirths:state.rebirths,rank:rankFor().name});if(e)throw e}}
 async function loadCloudSave(){if(!currentUser)return;const {data,error}=await sb.from("player_saves").select("save_data").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;if(data?.save_data&&typeof data.save_data.aura==="number"){const local=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!local||Number(data.save_data.totalEarned||0)>Number(local.totalEarned||0)){state={...freshState(),...data.save_data,upgrades:data.save_data.upgrades||{},unlocked:Array.isArray(data.save_data.unlocked)?data.save_data.unlocked:[]};saveLocal();checkAchievements();render();toast("Cloud save loaded.")}}}
-async function syncCloudNow(){
-  if(!currentUser||cloudBusy)return;
-
-  if(!gameSettings.cloud_saves_enabled){
-    setAuthMessage("Cloud saving is temporarily disabled. Your progress is still saved locally.");
-    return;
-  }
-
-  cloudBusy=true;
-  try{const {error:e1}=await sb.from("player_saves").upsert({user_id:currentUser.id,save_data:{...state,lastSeen:Date.now(),version:1},updated_at:new Date().toISOString()},{onConflict:"user_id"});if(e1)throw e1;const {error:e2}=await sb.from("player_profiles").upsert({user_id:currentUser.id,username:safeName(profileName),total_aura:Math.floor(state.totalEarned),rebirths:state.rebirths,rank:rankFor().name,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(e2)throw e2;setAuthMessage("Cloud save synced.");refreshLeaderboard()}catch(e){setAuthMessage("Cloud sync failed: "+(e.message||"Check that the SQL tables and policies are installed."))}finally{cloudBusy=false}
-}
+async function syncCloudNow(){if(!currentUser||cloudBusy)return;cloudBusy=true;try{const {error:e1}=await sb.from("player_saves").upsert({user_id:currentUser.id,save_data:{...state,lastSeen:Date.now(),version:1},updated_at:new Date().toISOString()},{onConflict:"user_id"});if(e1)throw e1;const {error:e2}=await sb.from("player_profiles").upsert({user_id:currentUser.id,username:safeName(profileName),total_aura:Math.floor(state.totalEarned),rebirths:state.rebirths,rank:rankFor().name,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(e2)throw e2;setAuthMessage("Cloud save synced.");refreshLeaderboard()}catch(e){setAuthMessage("Cloud sync failed: "+(e.message||"Check that the SQL tables and policies are installed."))}finally{cloudBusy=false}}
 let leaderboardOffset=0,leaderboardRequest=0,leaderboardSearchTimer=0;
-function addLeaderboardRow(p,index){const row=document.createElement("div");row.className="leaderrow";const place=document.createElement("div");place.className="leaderplace";place.textContent=["🥇","🥈","🥉"][index-1]||"#"+index;const details=document.createElement("div"),name=document.createElement("a"),sub=document.createElement("div"),score=document.createElement("div");name.className="leadername";name.textContent=(p.avatar||"😎")+" "+(p.username||"AuraPlayer");name.href="/u/"+encodeURIComponent(p.username||"AuraPlayer");name.style.color="inherit";name.style.textDecoration="none";name.style.cursor="pointer";name.title="View player profile";if(p.username==="The_Creator"){const badge=document.createElement("span");badge.className="verified";badge.textContent="✓";badge.setAttribute("role","img");badge.setAttribute("aria-label","Verified creator account");badge.tabIndex=0;name.appendChild(badge)}sub.className="leadersub";sub.textContent=(p.rank||"NPC ENERGY")+" · "+(p.rebirths||0)+" rebirths";score.className="leaderscore";score.textContent=number(p.total_aura);details.append(name,sub);row.append(place,details,score);$("leaderboardList").appendChild(row)}async function refreshMyPosition(){const value=$("myPositionValue");if(!currentUser){value.textContent="Sign in to see your position";return}value.textContent="Calculating...";try{const {data:mine,error:mineError}=await sb.from("player_profiles").select("total_aura").eq("user_id",currentUser.id).maybeSingle();if(mineError)throw mineError;if(!mine){value.textContent="Profile not found";return}const {count,error}=await sb.from("player_profiles").select("user_id",{count:"exact",head:true}).gt("total_aura",Number(mine.total_aura)||0);if(error)throw error;value.textContent="#"+((count||0)+1)+" globally"}catch(e){value.textContent="Position unavailable"}}
-async function refreshLeaderboard(reset=true){const list=$("leaderboardList"),more=$("loadMoreLeaderboard"),request=++leaderboardRequest;if(reset){leaderboardOffset=0;list.innerHTML='<p class="subnote">Loading aura legends...</p>';more.hidden=true}more.disabled=true;try{let query=sb.from("player_profiles").select("username,total_aura,rebirths,rank,avatar").order("total_aura",{ascending:false}).range(leaderboardOffset,leaderboardOffset+10);const term=$("leaderboardSearch").value.trim();if(term)query=query.ilike("username","%"+term+"%");const {data,error}=await query;if(error)throw error;if(request!==leaderboardRequest)return;if(reset)list.innerHTML="";const visible=(data||[]).slice(0,10);if(!visible.length&&reset)list.innerHTML='<p class="subnote">No players found. Try another name.</p>';visible.forEach((p,i)=>addLeaderboardRow(p,leaderboardOffset+i+1));leaderboardOffset+=visible.length;more.hidden=(data||[]).length<=10;refreshMyPosition()}catch(e){if(request===leaderboardRequest){if(reset)list.innerHTML='<p class="subnote">Leaderboard unavailable. Check the SQL tables and RLS policies in Supabase.</p>';more.hidden=true}}finally{if(request===leaderboardRequest)more.disabled=false}}
+function addLeaderboardRow(p,index){const row=document.createElement("div");row.className="leaderrow";const place=document.createElement("div");place.className="leaderplace";place.textContent=["🥇","🥈","🥉"][index-1]||"#"+index;const details=document.createElement("div"),name=document.createElement("div"),sub=document.createElement("div"),score=document.createElement("div");name.className="leadername";name.textContent=p.username||"AuraPlayer";if(p.username==="The_Creator"){const badge=document.createElement("span");badge.className="verified";badge.textContent="✓";badge.setAttribute("role","img");badge.setAttribute("aria-label","Verified creator account");badge.tabIndex=0;name.appendChild(badge)}sub.className="leadersub";sub.textContent=(p.rank||"NPC ENERGY")+" · "+(p.rebirths||0)+" rebirths";score.className="leaderscore";score.textContent=number(p.total_aura);details.append(name,sub);row.append(place,details,score);$("leaderboardList").appendChild(row)}
+async function refreshMyPosition(){const value=$("myPositionValue");if(!currentUser){value.textContent="Sign in to see your position";return}value.textContent="Calculating...";try{const {data:mine,error:mineError}=await sb.from("player_profiles").select("total_aura").eq("user_id",currentUser.id).maybeSingle();if(mineError)throw mineError;if(!mine){value.textContent="Profile not found";return}const {count,error}=await sb.from("player_profiles").select("user_id",{count:"exact",head:true}).gt("total_aura",Number(mine.total_aura)||0);if(error)throw error;value.textContent="#"+((count||0)+1)+" globally"}catch(e){value.textContent="Position unavailable"}}
+async function refreshLeaderboard(reset=true){const list=$("leaderboardList"),more=$("loadMoreLeaderboard"),request=++leaderboardRequest;if(reset){leaderboardOffset=0;list.innerHTML='<p class="subnote">Loading aura legends...</p>';more.hidden=true}more.disabled=true;try{let query=sb.from("player_profiles").select("username,total_aura,rebirths,rank").order("total_aura",{ascending:false}).range(leaderboardOffset,leaderboardOffset+10);const term=$("leaderboardSearch").value.trim();if(term)query=query.ilike("username","%"+term+"%");const {data,error}=await query;if(error)throw error;if(request!==leaderboardRequest)return;if(reset)list.innerHTML="";const visible=(data||[]).slice(0,10);if(!visible.length&&reset)list.innerHTML='<p class="subnote">No players found. Try another name.</p>';visible.forEach((p,i)=>addLeaderboardRow(p,leaderboardOffset+i+1));leaderboardOffset+=visible.length;more.hidden=(data||[]).length<=10;refreshMyPosition()}catch(e){if(request===leaderboardRequest){if(reset)list.innerHTML='<p class="subnote">Leaderboard unavailable. Check the SQL tables and RLS policies in Supabase.</p>';more.hidden=true}}finally{if(request===leaderboardRequest)more.disabled=false}}
+
+// =====================================================
+// OFFICIAL CREATOR ANNOUNCEMENTS
+// Public read access is limited by Supabase RLS to active, unexpired rows.
+// =====================================================
+const dismissedAnnouncementIds = new Set();
+try {
+  JSON.parse(sessionStorage.getItem("ac_dismissed_announcements") || "[]").forEach(id => dismissedAnnouncementIds.add(String(id)));
+} catch (e) {}
+
+function dismissAnnouncement(id) {
+  dismissedAnnouncementIds.add(String(id));
+  try { sessionStorage.setItem("ac_dismissed_announcements", JSON.stringify([...dismissedAnnouncementIds])); } catch (e) {}
+  renderAnnouncements(window._acAnnouncementCache || []);
+}
+
+function renderAnnouncements(rows) {
+  const area = $("announcementArea");
+  if (!area) return;
+  area.replaceChildren();
+  const visible = (rows || []).filter(item => !dismissedAnnouncementIds.has(String(item.id)));
+  area.hidden = visible.length === 0;
+  visible.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "announcement-card";
+    const icon = document.createElement("div");
+    icon.className = "announcement-icon";
+    icon.textContent = "📢";
+    const content = document.createElement("div");
+    const label = document.createElement("div");
+    label.className = "announcement-label";
+    label.textContent = "Official AuraClicker announcement";
+    const title = document.createElement("div");
+    title.className = "announcement-title";
+    title.textContent = item.title || "Announcement";
+    const message = document.createElement("div");
+    message.className = "announcement-message";
+    message.textContent = item.message || "";
+    content.append(label, title, message);
+    const close = document.createElement("button");
+    close.className = "announcement-close";
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "Dismiss announcement");
+    close.addEventListener("click", () => dismissAnnouncement(item.id));
+    card.append(icon, content, close);
+    area.appendChild(card);
+  });
+}
+
+async function refreshAnnouncements() {
+  try {
+    const { data, error } = await sb.from("creator_announcements")
+      .select("id,title,message,created_at,expires_at")
+      .eq("active", true)
+      .order("created_at", { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    window._acAnnouncementCache = data || [];
+    renderAnnouncements(window._acAnnouncementCache);
+  } catch (error) {
+    // Announcement failures must never stop the game from loading.
+    console.warn("AuraClicker announcements could not be loaded:", error.message || error);
+  }
+}
+
+async function refreshEmergencySettings() {
+  try {
+    const { data, error } = await sb.from("game_settings")
+      .select("maintenance_mode,maintenance_message,emergency_announcement,registrations_enabled,cloud_saves_enabled,updated_at")
+      .eq("id", 1)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) return;
+
+    const maintenanceOn = data.maintenance_mode === true;
+    const screen = $("maintenanceScreen");
+    const message = typeof data.maintenance_message === "string" && data.maintenance_message.trim()
+      ? data.maintenance_message.trim()
+      : "AuraClicker is temporarily unavailable while we carry out maintenance. Please check back shortly.";
+    $("maintenanceMessage").textContent = message;
+    screen.classList.toggle("visible", maintenanceOn);
+    screen.setAttribute("aria-hidden", maintenanceOn ? "false" : "true");
+
+    const notice = typeof data.emergency_announcement === "string" ? data.emergency_announcement.trim() : "";
+    $("emergencyBannerMessage").textContent = notice;
+    $("emergencyBanner").hidden = !notice;
+    window._acEmergencySettings = data;
+  } catch (error) {
+    // A settings read failure must not accidentally lock players out of the game.
+    console.warn("AuraClicker emergency settings could not be loaded:", error.message || error);
+  }
+}
+
 async function initAuth(){const {data,error}=await sb.auth.getSession();if(error)console.warn(error);currentUser=data.session?.user||null;if(currentUser){try{await ensureProfile();await loadCloudSave();await syncCloudNow()}catch(e){setAuthMessage(e.message||"Could not load account data.")}}updateAccountUI();refreshLeaderboard();sb.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;if(event==="PASSWORD_RECOVERY"){recoveryMode=true;openModal("accountModal");setAuthMessage("Enter and confirm your new password below.")}setTimeout(async()=>{if(currentUser&&!recoveryMode){try{await ensureProfile();await loadCloudSave();await syncCloudNow()}catch(e){setAuthMessage(e.message||"Account setup failed.")}}updateAccountUI();refreshLeaderboard()},0)})}
-async function authAction(action){setAuthMessage("Working...");const email=$("authEmail").value.trim(),password=$("authPassword").value;try{
-if(action==="signup"){
-  if(!gameSettings.registrations_enabled){
-    throw Error("New registrations are temporarily disabled.");
-  }
-  if(password.length<8)throw Error("Use a password with at least 8 characters.");const {data,error}=await sb.auth.signUp({email,password,options:{data:{username:safeName($("authUsername").value)},emailRedirectTo:AUTH_REDIRECT_URL}});if(error)throw error;if(!data.session){setAuthMessage("Check your email for the confirmation link, then sign in.");return}currentUser=data.user;profileName=safeName($("authUsername").value||email.split("@")[0]);await ensureProfile();await syncCloudNow()
-}else if(action==="signin"){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await ensureProfile();await loadCloudSave();await syncCloudNow()
-}else if(action==="google"){
-  if(!gameSettings.registrations_enabled){
-    throw Error("New registrations are temporarily disabled.");
-  }
-  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT_URL}});if(error)throw error;return
-}else if(action==="forgot"){if(!email)throw Error("Enter your email address first.");const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:AUTH_REDIRECT_URL});if(error)throw error;setAuthMessage("If the address has an account, a reset email has been sent.");return}updateAccountUI();setAuthMessage("Account connected. Your progress is syncing.");toast("Aura account connected!")}catch(e){setAuthMessage(e.message||"That action failed.")}}
+async function authAction(action){setAuthMessage("Working...");const email=$("authEmail").value.trim(),password=$("authPassword").value;try{if(action==="signup"){if(password.length<8)throw Error("Use a password with at least 8 characters.");const {data,error}=await sb.auth.signUp({email,password,options:{data:{username:safeName($("authUsername").value)},emailRedirectTo:AUTH_REDIRECT_URL}});if(error)throw error;if(!data.session){setAuthMessage("Check your email for the confirmation link, then sign in.");return}currentUser=data.user;profileName=safeName($("authUsername").value||email.split("@")[0]);await ensureProfile();await syncCloudNow()}else if(action==="signin"){const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await ensureProfile();await loadCloudSave();await syncCloudNow()}else if(action==="google"){const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:AUTH_REDIRECT_URL}});if(error)throw error;return}else if(action==="forgot"){if(!email)throw Error("Enter your email address first.");const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:AUTH_REDIRECT_URL});if(error)throw error;setAuthMessage("If the address has an account, a reset email has been sent.");return}updateAccountUI();setAuthMessage("Account connected. Your progress is syncing.");toast("Aura account connected!")}catch(e){setAuthMessage(e.message||"That action failed.")}}
 $("openUpgrades").addEventListener("click",()=>{renderUpgradeCatalogue();openModal("upgradesModal")});$("openAchievements").addEventListener("click",()=>{renderAchievementCatalogue();openModal("achievementsModal")});
 $("accountBtn").addEventListener("click",()=>{setAuthMessage("");updateAccountUI();openModal("accountModal")});
 $("signInBtn").addEventListener("click",()=>authAction("signin"));$("signUpBtn").addEventListener("click",()=>authAction("signup"));$("googleSignInBtn").addEventListener("click",()=>authAction("google"));$("forgotPasswordBtn").addEventListener("click",()=>authAction("forgot"));
@@ -487,18 +467,9 @@ $("soundToggle").addEventListener("change",e=>{settings.sound=e.target.checked;l
 $("reducedToggle").addEventListener("change",e=>{settings.reduced=e.target.checked;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))});
 $("formatToggle").addEventListener("change",e=>{settings.format=e.target.value;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));render()});
 $("aboutLink").addEventListener("click",e=>{e.preventDefault();alert("Tap the orb to earn aura. Buy upgrades to boost clicks and passive aura. Reach the rebirth requirement to reset for a permanent multiplier.")});
-if ($("privacyLink")) $("privacyLink").addEventListener("click",e=>{e.preventDefault();alert("Guest progress is stored in your browser. Signed-in saves and your chosen player name, rank, aura and rebirth count are stored in the AuraClicker Supabase project. Do not use your real name.")});
+$("privacyLink").addEventListener("click",e=>{e.preventDefault();alert("Guest progress is stored in your browser. Signed-in saves and your chosen player name, rank, aura and rebirth count are stored in the AuraClicker Supabase project. Do not use your real name.")});
 
-loadLocal();
-checkAchievements();
-render();
-$("year").textContent=new Date().getFullYear();
-$("soundToggle").checked=!!settings.sound;
-$("reducedToggle").checked=!!settings.reduced;
-$("formatToggle").value=settings.format||"short";
-
-loadGameSettings().finally(()=>initAuth());
-
+loadLocal();checkAchievements();render();$("year").textContent=new Date().getFullYear();$("soundToggle").checked=!!settings.sound;$("reducedToggle").checked=!!settings.reduced;$("formatToggle").value=settings.format||"short";refreshAnnouncements();setInterval(refreshAnnouncements,60000);refreshEmergencySettings();setInterval(refreshEmergencySettings,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshAnnouncements();refreshEmergencySettings()}});initAuth();
 setInterval(()=>{const now=Date.now(),dt=Math.min(2,Math.max(0,(now-lastTick)/1000));lastTick=now;if(dt>0){const gain=autoPower()*dt;state.aura+=gain;state.totalEarned+=gain;state.playSeconds+=dt;checkAchievements();render()}if(now-(state.lastSeen||now)>5000)saveLocal();},1000);
 window.addEventListener("beforeunload",saveLocal);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)saveLocal();else{const now=Date.now(),elapsed=Math.min(8*60*60,Math.max(0,(now-(state.lastSeen||now))/1000)),gain=autoPower()*elapsed;if(gain>0){state.aura+=gain;state.totalEarned+=gain}lastTick=now;render();saveSoon()}});
