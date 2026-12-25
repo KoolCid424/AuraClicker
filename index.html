@@ -385,7 +385,7 @@ function addLeaderboardRow(p,index){
   );
 
   const avatarUrl=String(p.avatar||"").trim();
-  avatar.src=/^https:\/\/[^\s]+$/i.test(avatarUrl)?avatarUrl:fallback;
+  if(avatarUrl && !/^https:\/\//i.test(avatarUrl)){   avatar.remove();   const emoji=document.createElement("span");   emoji.className="leaderavatar";   emoji.textContent=avatarUrl;   emoji.style.display="grid";   emoji.style.placeItems="center";   emoji.style.fontSize="25px";   identity.appendChild(emoji); }else{   avatar.src=avatarUrl||fallback;   identity.appendChild(avatar); }
   avatar.onerror=()=>{avatar.src=fallback};
 
   const name=document.createElement("div");
