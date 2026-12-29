@@ -1,1 +1,156 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0713">
+<title>AuraClicker Wiki</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b0713;
+  color: #f5edff;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 260px;
+  padding: 28px 20px;
+  background: #110b1d;
+  border-right: 1px solid #291b3b;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: #c49aff;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #82718f;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 35px;
+}
+
+.section {
+  color: #78658c;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin: 25px 0 10px;
+}
+
+.nav-item {
+  display: block;
+  color: #b9abc9;
+  text-decoration: none;
+  padding: 11px 13px;
+  border-radius: 9px;
+  margin: 3px 0;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #29183c;
+  color: #d4b5ff;
+}
+
+.main {
+  margin-left: 260px;
+  padding: 45px;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #251a32;
+  padding-bottom: 20px;
+}
+
+.topbar span {
+  color: #9584a7;
+  font-size: 13px;
+}
+
+.content {
+  max-width: 950px;
+  margin: 65px auto;
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #291b3b;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 25px 18px;
+  }
+
+  .content {
+    margin-top: 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo">⚡ AuraClicker</div>
+  <div class="subtitle">OFFICIAL WIKI</div>
+
+  <div class="section">GENERAL</div>
+  <a class="nav-item active" href="?page=home">Home</a>
+  <a class="nav-item" href="?page=about">About AuraClicker</a>
+  <a class="nav-item" href="?page=getting-started">Getting Started</a>
+
+  <div class="section">GAMEPLAY</div>
+  <a class="nav-item" href="?page=aura">Aura</a>
+  <a class="nav-item" href="?page=upgrades">Upgrades</a>
+  <a class="nav-item" href="?page=rebirths">Rebirths</a>
+  <a class="nav-item" href="?page=leaderboards">Leaderboards</a>
+
+  <div class="section">DISCOVER</div>
+  <a class="nav-item" href="?page=ranks">Ranks</a>
+  <a class="nav-item" href="?page=achievements">Achievements</a>
+  <a class="nav-item" href="?page=faq">FAQ</a>
+
+  <div class="section">MORE</div>
+  <a class="nav-item" href="?page=updates">Updates</a>
+  <a class="nav-item" href="?page=glossary">Glossary</a>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <span>Knowledge Base / AuraClicker</span>
+    <span>OFFICIAL DOCUMENTATION</span>
+  </div>
+
+  <div class="content" id="content">
+    <h1>⚡ AuraClicker Wiki</h1>
+    <p>Welcome to the official AuraClicker knowledge base.</p>
+  </div>
+</main>
+
+</body>
+</html>
+
