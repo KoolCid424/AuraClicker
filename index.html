@@ -33,6 +33,10 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visib
 .top-actions{flex-wrap:wrap;justify-content:flex-end}
 .pillbtn,.smallbtn{border:1px solid var(--line);background:#ffffff0b;padding:9px 12px;border-radius:12px;font-weight:800}
 .pillbtn:hover,.smallbtn:hover{background:#ffffff18}
+.wiki-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border:1px solid #d7a4ff;border-radius:13px;background:linear-gradient(110deg,#a855f7,#7138d8 52%,#258fc4);color:#fff;text-decoration:none;font-size:.9rem;font-weight:1000;letter-spacing:.035em;box-shadow:0 0 0 1px #a855f733,0 7px 24px #8b42e866,inset 0 1px 0 #ffffff55;transition:transform .2s,box-shadow .2s,filter .2s}
+.wiki-link:hover{transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 0 0 1px #d7a4ff88,0 10px 30px #8b42e899,inset 0 1px 0 #ffffff77}
+.wiki-link:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media(max-width:800px){.wiki-link{padding:10px 14px;font-size:.78rem}}
 .hero{text-align:center;margin:20px 0 25px}.eyebrow{color:var(--lime);font-size:.72rem;font-weight:1000;letter-spacing:.18em}
 h1{font-size:clamp(2.5rem,8vw,5.8rem);line-height:.92;letter-spacing:-.075em;margin:12px 0;background:linear-gradient(100deg,#fff,#ff83e6,#bba1ff,#74efff,#fff);background-clip:text;color:transparent}
 .hero p{color:var(--muted);max-width:620px;margin:auto;line-height:1.5}
@@ -126,6 +130,7 @@ textarea{width:100%;min-height:100px;background:#090611;color:white;border:1px s
     <button class="pillbtn" id="accountBtn">👤 Account</button>
     <button class="pillbtn" id="saveBtn">💾 Save code</button>
     <button class="pillbtn" id="settingsBtn">⚙️ Settings</button>
+    <a class="wiki-link" href="/wiki/" aria-label="Open the AuraClicker Wiki">📖 OPEN THE WIKI</a>
   </div>
 </header>
 
