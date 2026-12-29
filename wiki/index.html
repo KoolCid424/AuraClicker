@@ -1,156 +1,300 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0713">
+<meta name="description" content="The official AuraClicker wiki. Guides, gameplay information, ranks, achievements and updates.">
 <title>AuraClicker Wiki</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b0713;
-  color: #f5edff;
-}
-
-.sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: 260px;
-  padding: 28px 20px;
-  background: #110b1d;
-  border-right: 1px solid #291b3b;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 900;
-  color: #c49aff;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  color: #82718f;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 35px;
-}
-
-.section {
-  color: #78658c;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  margin: 25px 0 10px;
-}
-
-.nav-item {
-  display: block;
-  color: #b9abc9;
-  text-decoration: none;
-  padding: 11px 13px;
-  border-radius: 9px;
-  margin: 3px 0;
-  font-size: 14px;
-  transition: .2s;
-}
-
-.nav-item:hover,
-.nav-item.active {
-  background: #29183c;
-  color: #d4b5ff;
-}
-
-.main {
-  margin-left: 260px;
-  padding: 45px;
-  min-height: 100vh;
-}
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #251a32;
-  padding-bottom: 20px;
-}
-
-.topbar span {
-  color: #9584a7;
-  font-size: 13px;
-}
-
-.content {
-  max-width: 950px;
-  margin: 65px auto;
-}
-
-@media(max-width: 700px) {
-  .sidebar {
-    position: relative;
-    width: 100%;
-    height: auto;
-    border-right: 0;
-    border-bottom: 1px solid #291b3b;
-  }
-
-  .main {
-    margin-left: 0;
-    padding: 25px 18px;
-  }
-
-  .content {
-    margin-top: 35px;
-  }
-}
+:root{color-scheme:dark;--bg:#0b0713;--panel:#120c1d;--panel2:#191126;--line:#2b1d3b;--text:#f5efff;--muted:#a99ab9;--purple:#bd91ff;--blue:#7c9dff;--pink:#f18bd5;--green:#9ce6c0;--shadow:0 18px 60px #0005}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,#38205255,transparent 42%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}
+button,input{font:inherit}
+.sidebar{position:fixed;inset:0 auto 0 0;width:270px;padding:25px 18px;background:#100a19ed;border-right:1px solid var(--line);overflow-y:auto;z-index:20;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 24px;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#a66aff,#5d65df);box-shadow:0 7px 25px #8959ff55;font-size:21px}
+.brand-name{font-weight:850;font-size:18px;letter-spacing:-.5px;line-height:1.15}
+.brand-sub{font-size:10px;color:#9c89b2;letter-spacing:2px;font-weight:800;margin-top:4px}
+.nav-label{margin:19px 10px 7px;color:#806f91;font-size:10px;font-weight:850;letter-spacing:1.7px}
+.nav-link{display:flex;align-items:center;gap:11px;padding:9px 11px;margin:3px 0;border-radius:10px;color:#b9acc8;text-decoration:none;font-size:13px;transition:.18s;border:1px solid transparent}
+.nav-link:hover{background:#21162f;color:#fff}
+.nav-link.active{background:linear-gradient(100deg,#392451,#261b3d);color:#e3caff;border-color:#65448a}
+.nav-icon{width:19px;text-align:center;font-size:15px}
+.sidebar-note{margin:26px 5px 5px;padding:13px;border:1px solid var(--line);background:#171020;border-radius:13px;color:var(--muted);font-size:11px}
+.sidebar-note strong{display:block;color:#d9c5f2;margin-bottom:3px}
+.main{margin-left:270px;min-height:100vh}
+.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 42px;border-bottom:1px solid #241a30;background:#0d0914a8;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.crumb{font-size:12px;color:#9e90ad}
+.crumb b{color:#e7dafa;font-weight:650}
+.top-actions{display:flex;align-items:center;gap:10px}
+.search-wrap{position:relative}
+.search-wrap input{width:min(260px,35vw);background:#171020;border:1px solid #332442;border-radius:10px;padding:9px 12px 9px 34px;color:var(--text);outline:none;font-size:12px}
+.search-wrap input:focus{border-color:#9c6bd1;box-shadow:0 0 0 3px #a66aff20}
+.search-icon{position:absolute;left:12px;top:7px;color:#9e8bad}
+.menu-btn{display:none;background:#1c1427;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}
+.content{max-width:1040px;margin:0 auto;padding:42px 42px 80px}
+.eyebrow{color:#b995f3;font-size:10px;letter-spacing:2px;font-weight:850;text-transform:uppercase}
+h1{font-size:clamp(31px,5vw,49px);line-height:1.1;letter-spacing:-1.8px;margin:12px 0 15px}
+h2{font-size:22px;letter-spacing:-.5px;margin:34px 0 10px}
+h3{font-size:15px;margin:0 0 7px}
+p{color:#b9aec7;margin:9px 0 15px}
+.lead{font-size:16px;max-width:720px;color:#c5b8d2}
+.hero{position:relative;overflow:hidden;padding:39px;border:1px solid #49315f;border-radius:23px;background:linear-gradient(120deg,#241435 0%,#17112a 56%,#17152c 100%);box-shadow:var(--shadow)}
+.hero:after{content:"⚡";position:absolute;right:7%;top:50%;transform:translateY(-50%) rotate(-12deg);font-size:clamp(90px,15vw,180px);opacity:.09;filter:drop-shadow(0 0 35px #bd91ff);pointer-events:none}
+.hero h1{max-width:650px}
+.hero p{max-width:620px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid #65468b;border-radius:10px;padding:10px 14px;background:#38234e;color:#f3eaff;font-size:12px;font-weight:750}
+.btn.secondary{background:#171020;border-color:#3b2b4a;color:#c7b9d5}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.card{padding:18px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(145deg,#191126,#120d1b);min-height:132px}
+.card-icon{font-size:21px;margin-bottom:10px}
+.card p{font-size:12px;margin:4px 0 0}
+.card a{display:block;text-decoration:none}
+.card:hover{border-color:#76539a;transform:translateY(-2px);transition:.2s}
+.callout{padding:15px 17px;border:1px solid #49365c;background:#1b1327;border-radius:12px;margin:18px 0;color:#c9bdd5;font-size:13px}
+.callout strong{color:#e8d8ff}
+.callout.info{border-color:#35466d;background:#121a2c}
+.article-list{display:grid;gap:9px;margin:15px 0}
+.article-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#15101e;text-decoration:none}
+.article-row:hover{border-color:#76539a;background:#1b1427}
+.article-row small{display:block;color:var(--muted);font-size:11px}
+.tag{font-size:10px;color:#cbb1f1;border:1px solid #49365f;background:#241833;border-radius:20px;padding:3px 8px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #2a2034}
+th{color:#cbb8df;font-size:11px;text-transform:uppercase;letter-spacing:1px;background:#171020}
+td{color:#bdb1c9}
+footer{border-top:1px solid #251b30;margin-top:55px;padding-top:20px;color:#786b86;font-size:11px}
+.search-results{position:absolute;right:0;top:43px;width:min(340px,85vw);max-height:360px;overflow:auto;background:#171020;border:1px solid #49365f;border-radius:12px;box-shadow:var(--shadow);padding:7px;display:none;z-index:30}
+.search-results.show{display:block}
+.search-result{display:block;padding:10px;border-radius:8px;text-decoration:none;font-size:12px;color:#e8def2}
+.search-result:hover{background:#2a1d3a}
+.search-result small{display:block;color:#9e90ad}
+.mobile-shade{display:none}
+@media(max-width:900px){.sidebar{width:235px}.main{margin-left:235px}.topbar{padding:0 24px}.content{padding:32px 24px 65px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.sidebar{transform:translateX(-100%);width:275px;transition:transform .22s ease;box-shadow:var(--shadow)}body.nav-open .sidebar{transform:translateX(0)}.mobile-shade{display:block;position:fixed;inset:0;background:#0009;z-index:15;opacity:0;pointer-events:none;transition:.2s}body.nav-open .mobile-shade{opacity:1;pointer-events:auto}.main{margin-left:0}.topbar{height:62px;padding:0 15px}.menu-btn{display:block}.crumb{font-size:11px}.search-wrap input{width:min(190px,43vw)}.content{padding:23px 16px 55px}.hero{padding:25px 21px}.cards{grid-template-columns:1fr 1fr;gap:9px}.card{padding:14px;min-height:125px}.hero:after{right:-5%;font-size:110px;top:25%}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.top-actions{gap:6px}.search-wrap input{width:145px}.hero h1{font-size:34px}}
 </style>
 </head>
-
 <body>
-
-<aside class="sidebar">
-  <div class="logo">⚡ AuraClicker</div>
-  <div class="subtitle">OFFICIAL WIKI</div>
-
-  <div class="section">GENERAL</div>
-  <a class="nav-item active" href="?page=home">Home</a>
-  <a class="nav-item" href="?page=about">About AuraClicker</a>
-  <a class="nav-item" href="?page=getting-started">Getting Started</a>
-
-  <div class="section">GAMEPLAY</div>
-  <a class="nav-item" href="?page=aura">Aura</a>
-  <a class="nav-item" href="?page=upgrades">Upgrades</a>
-  <a class="nav-item" href="?page=rebirths">Rebirths</a>
-  <a class="nav-item" href="?page=leaderboards">Leaderboards</a>
-
-  <div class="section">DISCOVER</div>
-  <a class="nav-item" href="?page=ranks">Ranks</a>
-  <a class="nav-item" href="?page=achievements">Achievements</a>
-  <a class="nav-item" href="?page=faq">FAQ</a>
-
-  <div class="section">MORE</div>
-  <a class="nav-item" href="?page=updates">Updates</a>
-  <a class="nav-item" href="?page=glossary">Glossary</a>
+<div class="mobile-shade" id="shade"></div>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="?page=home" data-page="home">
+    <span class="brand-mark">⚡</span><span><span class="brand-name">AuraClicker</span><span class="brand-sub">OFFICIAL WIKI</span></span>
+  </a>
+  <div class="nav-label">START HERE</div>
+  <a class="nav-link" href="?page=home" data-page="home"><span class="nav-icon">⌂</span>Home</a>
+  <a class="nav-link" href="?page=about" data-page="about"><span class="nav-icon">✦</span>About AuraClicker</a>
+  <a class="nav-link" href="?page=getting-started" data-page="getting-started"><span class="nav-icon">🚀</span>Getting Started</a>
+  <div class="nav-label">GAMEPLAY</div>
+  <a class="nav-link" href="?page=aura" data-page="aura"><span class="nav-icon">⚡</span>Aura & Clicking</a>
+  <a class="nav-link" href="?page=upgrades" data-page="upgrades"><span class="nav-icon">⬆</span>Upgrades</a>
+  <a class="nav-link" href="?page=rebirths" data-page="rebirths"><span class="nav-icon">♻</span>Rebirths</a>
+  <a class="nav-link" href="?page=progression" data-page="progression"><span class="nav-icon">◈</span>Progression</a>
+  <a class="nav-link" href="?page=leaderboards" data-page="leaderboards"><span class="nav-icon">🏆</span>Leaderboards</a>
+  <div class="nav-label">COLLECTION</div>
+  <a class="nav-link" href="?page=ranks" data-page="ranks"><span class="nav-icon">🎖</span>Ranks</a>
+  <a class="nav-link" href="?page=achievements" data-page="achievements"><span class="nav-icon">🏅</span>Achievements</a>
+  <div class="nav-label">COMMUNITY & HELP</div>
+  <a class="nav-link" href="?page=profiles" data-page="profiles"><span class="nav-icon">👤</span>Player Profiles</a>
+  <a class="nav-link" href="?page=accounts" data-page="accounts"><span class="nav-icon">🔐</span>Accounts & Saves</a>
+  <a class="nav-link" href="?page=faq" data-page="faq"><span class="nav-icon">❔</span>FAQ</a>
+  <a class="nav-link" href="?page=glossary" data-page="glossary"><span class="nav-icon">📖</span>Glossary</a>
+  <div class="nav-label">THE GAME</div>
+  <a class="nav-link" href="?page=updates" data-page="updates"><span class="nav-icon">📋</span>Updates & Changelog</a>
+  <a class="nav-link" href="?page=credits" data-page="credits"><span class="nav-icon">♥</span>Credits</a>
+  <div class="sidebar-note"><strong>Wiki information</strong>This is the official player guide. Exact live values should always match the current game.</div>
 </aside>
-
 <main class="main">
-  <div class="topbar">
-    <span>Knowledge Base / AuraClicker</span>
-    <span>OFFICIAL DOCUMENTATION</span>
-  </div>
-
-  <div class="content" id="content">
-    <h1>⚡ AuraClicker Wiki</h1>
-    <p>Welcome to the official AuraClicker knowledge base.</p>
-  </div>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:11px"><button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button><div class="crumb" id="breadcrumb">Wiki <span style="color:#62536f">/</span> <b>Home</b></div></div>
+    <div class="top-actions">
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search the wiki..." autocomplete="off" aria-label="Search the wiki"><div class="search-results" id="searchResults"></div></div>
+    </div>
+  </header>
+  <article class="content" id="content" aria-live="polite"></article>
 </main>
-
+<script>
+const pageInfo = {
+ home:["Home","Welcome to the official AuraClicker knowledge base."],
+ about:["About AuraClicker","An overview of the game and this wiki."],
+ "getting-started":["Getting Started","A simple introduction for new players."],
+ aura:["Aura & Clicking","The core currency and clicking loop."],
+ upgrades:["Upgrades","A guide to improving your progress."],
+ rebirths:["Rebirths","Understanding the rebirth system."],
+ progression:["Progression","How to approach long-term progress."],
+ leaderboards:["Leaderboards","How competitive rankings are presented."],
+ ranks:["Ranks","The rank system and how to track your next milestone."],
+ achievements:["Achievements","A guide to achievement hunting."],
+ profiles:["Player Profiles","Public player pages and profile information."],
+ accounts:["Accounts & Saves","Account features and save data."],
+ faq:["Frequently Asked Questions","Quick answers to common questions."],
+ glossary:["Glossary","Useful AuraClicker terminology."],
+ updates:["Updates & Changelog","A record of game changes."],
+ credits:["Credits","People and resources behind AuraClicker."]
+};
+const pages = {
+ home:()=>`
+  <section class="hero">
+   <div class="eyebrow">OFFICIAL GAME KNOWLEDGE BASE</div>
+   <h1>Welcome to the<br><span style="background:linear-gradient(90deg,#d4b4ff,#8fa7ff,#f2a2df);-webkit-background-clip:text;background-clip:text;color:transparent">AuraClicker Wiki.</span></h1>
+   <p class="lead">Your central hub for game guides, progression information, ranks, achievements and everything in the AuraClicker universe.</p>
+   <div class="hero-actions"><a class="btn" href="?page=getting-started" data-page="getting-started">🚀 Start playing <span>→</span></a><a class="btn secondary" href="?page=ranks" data-page="ranks">Explore the ranks</a></div>
+  </section>
+  <h2>Explore the wiki</h2><p>Choose a topic to learn more about the game.</p>
+  <div class="cards">
+   ${card("⚡","Aura & Clicking","Understand the core gameplay loop.","aura")}
+   ${card("⬆","Upgrades","Learn how upgrades support your progress.","upgrades")}
+   ${card("♻","Rebirths","Read about resetting progress for another run.","rebirths")}
+   ${card("🎖","Ranks","Explore the game's rank progression.","ranks")}
+   ${card("🏅","Achievements","Find out how achievements work.","achievements")}
+   ${card("🏆","Leaderboards","Learn about player rankings.","leaderboards")}
+  </div>
+  <div class="callout"><strong>New to AuraClicker?</strong> Start with the Getting Started guide, then explore upgrades, rebirths and ranks as you play.</div>
+  <h2>Wiki at a glance</h2><div class="article-list">
+   ${row("Getting Started","A quick introduction to the game.","getting-started")}
+   ${row("Accounts & Saves","Understand account-based progress and saving.","accounts")}
+   ${row("Frequently Asked Questions","Answers to common player questions.","faq")}
+  </div>`,
+ about:()=>`
+  <div class="eyebrow">THE GAME</div><h1>About AuraClicker</h1>
+  <p class="lead">AuraClicker is a browser-based clicking and progression game built around earning Aura, improving your progress and climbing through the game's systems.</p>
+  <h2>What is the goal?</h2><p>Build up your Aura total, use the available progression systems, earn achievements and work towards higher ranks. Your personal progress is represented through your player account and in-game statistics.</p>
+  <h2>What can you do?</h2><div class="cards">
+   ${card("⚡","Earn Aura","Build your total through the main clicking gameplay.","aura")}
+   ${card("🛍️","Improve","Use available upgrades to support your run.","upgrades")}
+   ${card("♻️","Progress further","Explore rebirths and longer-term progression.","rebirths")}
+  </div><div class="callout info"><strong>About this wiki:</strong> This site is a player reference guide. Game values and mechanics can change as AuraClicker is updated. In-game information takes priority if something differs.</div>`,
+ "getting-started":()=>`
+  <div class="eyebrow">NEW PLAYER GUIDE</div><h1>Getting Started</h1><p class="lead">Welcome to AuraClicker. This guide introduces the basic loop and the main places to explore.</p>
+  <h2>Your first steps</h2><div class="article-list">
+   ${row("1. Open the game","Launch AuraClicker and familiarise yourself with the main screen.","aura")}
+   ${row("2. Start earning Aura","Use the main click interaction and watch your total increase.","aura")}
+   ${row("3. Explore upgrades","Check the shop for ways to improve your progress.","upgrades")}
+   ${row("4. Learn about ranks","Your rank gives you another way to track progression.","ranks")}
+   ${row("5. Check achievements","Visit the achievements area to see goals to work towards.","achievements")}
+  </div><h2>Save your progress</h2><p>If you use an account, sign in using the options available in the game. Account and save behaviour is explained in the <a href="?page=accounts" data-page="accounts">Accounts & Saves guide</a>.</p>
+  <div class="callout"><strong>Tip:</strong> Explore each game section at your own pace. The best next step is the one that matches the options currently shown in your game.</div>`,
+ aura:()=>`
+  <div class="eyebrow">GAMEPLAY BASICS</div><h1>Aura & Clicking</h1><p class="lead">Aura is the central progression currency in AuraClicker. The main gameplay loop is built around earning it and using game systems to make further progress.</p>
+  <h2>The basic loop</h2><div class="cards">
+   ${card("①","Click","Use the main interaction in the game to earn Aura.","")}
+   ${card("②","Build","Grow your total and explore the available shop.","upgrades")}
+   ${card("③","Progress","Work towards milestones, ranks and achievements.","ranks")}
+  </div><h2>Your Aura total</h2><p>Your current total is one of the key figures shown in your game. Player profiles and leaderboards may also display progression statistics.</p>
+  <div class="callout info"><strong>Exact values:</strong> Aura-per-click rates, multipliers and bonus formulas are intentionally not listed here until they have been checked against the current live game.</div>`,
+ upgrades:()=>`
+  <div class="eyebrow">GAMEPLAY SYSTEMS</div><h1>Upgrades</h1><p class="lead">Upgrades are part of the game's progression loop. They help you develop your run and work towards larger Aura milestones.</p>
+  <h2>Using the shop</h2><p>Open the Glow-up Shop in AuraClicker to see the upgrades currently available to your account. Each item should show its own cost and effect in the game.</p>
+  <h2>Before purchasing</h2><ul><li>Read the displayed effect and price.</li><li>Check whether an upgrade is permanent or applies only to the current run.</li><li>Compare the available options with your current goal.</li><li>Check the in-game description if an upgrade's effect is unclear.</li></ul>
+  <div class="callout info"><strong>Catalogue coming together:</strong> Individual upgrade names, prices and exact effects should be copied from the current live shop so this guide stays accurate.</div>`,
+ rebirths:()=>`
+  <div class="eyebrow">PROGRESSION SYSTEMS</div><h1>Rebirths</h1><p class="lead">Rebirths are a progression feature in AuraClicker that let players begin another stage of their journey.</p>
+  <h2>Before rebirthing</h2><p>Read the rebirth information shown in the game before confirming. Make sure you understand which parts of your current progress will reset and which statistics or benefits will remain.</p>
+  <h2>Rebirth checklist</h2><ul><li>Check the current rebirth requirement.</li><li>Review the confirmation message.</li><li>Understand what will reset.</li><li>Check what benefit the rebirth provides.</li></ul>
+  <div class="callout info"><strong>Important:</strong> Exact requirements, reset rules and multipliers can change. The current in-game rebirth screen is the source of truth for these values.</div>`,
+ progression:()=>`
+  <div class="eyebrow">LONG-TERM PLAY</div><h1>Progression</h1><p class="lead">AuraClicker's progression is made up of several connected systems. Your Aura total, upgrades, rebirths, ranks and achievements each provide a way to track your journey.</p>
+  <h2>Progression areas</h2><div class="article-list">
+   ${row("Aura total","Your accumulated in-game currency.","aura")}
+   ${row("Upgrades","Improvements available through the shop.","upgrades")}
+   ${row("Rebirths","A further progression system.","rebirths")}
+   ${row("Ranks","Milestones associated with your progress.","ranks")}
+   ${row("Achievements","Goals and milestones to unlock.","achievements")}
+  </div>`,
+ leaderboards:()=>`
+  <div class="eyebrow">COMPETITION</div><h1>Leaderboards</h1><p class="lead">The leaderboard lets players compare their progression with other AuraClicker players.</p>
+  <h2>Player positions</h2><p>Leaderboard entries can show player names, ranks and progression statistics. Your position may be displayed separately from the main list so you can find your own standing.</p>
+  <h2>Finding a player</h2><p>Use the in-game leaderboard search if available. Selecting a player's username may open their public profile.</p>
+  <div class="callout info"><strong>Live rankings:</strong> Leaderboard positions change as players progress. This wiki does not publish a static copy of the live leaderboard.</div>`,
+ ranks:()=>`
+  <div class="eyebrow">RANK DIRECTORY</div><h1>Ranks</h1><p class="lead">Ranks are a way to represent progression in AuraClicker. As players build their Aura total, they can work towards further milestones.</p>
+  <h2>How ranks work</h2><p>Your current rank is shown in the game and may also appear on your player profile or leaderboard entry. Rank requirements should be checked against the live game.</p>
+  <div class="callout info"><strong>Rank catalogue:</strong> The complete rank names, order and Aura thresholds need to be verified against the current game before being published. No unverified thresholds are shown here.</div>
+  <h2>Rank information</h2><table><thead><tr><th>Information</th><th>Where to check</th></tr></thead><tbody><tr><td>Your current rank</td><td>Game interface / player profile</td></tr><tr><td>Next rank requirement</td><td>Current in-game rank display</td></tr><tr><td>Leaderboard position</td><td>Leaderboard</td></tr></tbody></table>`,
+ achievements:()=>`
+  <div class="eyebrow">ACHIEVEMENT DIRECTORY</div><h1>Achievements</h1><p class="lead">Achievements recognise milestones and goals reached during your AuraClicker journey.</p>
+  <h2>Tracking achievements</h2><p>Check the achievements section in the game to see which goals are available and which ones you have already earned. Some achievements may track time played, Aura milestones or progression milestones.</p>
+  <h2>Achievement checklist</h2><ul><li>Read the achievement title and description.</li><li>Check whether it is locked or already earned.</li><li>Follow the requirement shown in the game.</li><li>Return to the achievement list to check your progress.</li></ul>
+  <div class="callout info"><strong>Achievement catalogue:</strong> Exact names and unlock conditions should be transcribed from the current in-game achievement list. This avoids publishing incorrect requirements.</div>`,
+ profiles:()=>`
+  <div class="eyebrow">PLAYER COMMUNITY</div><h1>Player Profiles</h1><p class="lead">AuraClicker player profiles provide a public place to view player information and progression.</p>
+  <h2>Profile information</h2><p>Depending on the profile settings and available fields, a player page may display a username, avatar, bio, Aura total, rebirth count and rank.</p>
+  <h2>Opening a profile</h2><p>Where usernames are clickable in the game, select one to open that player's profile. Only information made public by the game should appear on a public profile.</p>
+  <div class="callout">Be respectful when choosing a username, avatar and profile bio. Do not include personal contact details or private information.</div>`,
+ accounts:()=>`
+  <div class="eyebrow">ACCOUNT HELP</div><h1>Accounts & Saves</h1><p class="lead">AuraClicker supports player accounts and saved game progress.</p>
+  <h2>Account access</h2><p>Use the sign-in and registration options provided on the official AuraClicker website. Follow the instructions shown on screen when creating an account or signing in.</p>
+  <h2>Keeping your progress safe</h2><ul><li>Use an email address you can access.</li><li>Keep your password private.</li><li>Use the official website when signing in.</li><li>Do not share verification codes with anyone.</li></ul>
+  <h2>Guest progress</h2><p>Guest progress may be stored in your browser. Browser resets, clearing site data or changing devices can affect locally stored progress. An account may provide a way to keep progress associated with your player identity.</p>
+  <div class="callout info"><strong>Having trouble?</strong> Check the game's current account screen and any error message shown there. Never send your password or verification code to support.</div>`,
+ faq:()=>`
+  <div class="eyebrow">HELP CENTRE</div><h1>Frequently Asked Questions</h1>
+  <h2>What is AuraClicker?</h2><p>A browser-based clicking and progression game focused on earning Aura and advancing through its game systems.</p>
+  <h2>How do I earn Aura?</h2><p>Use the main clicking interaction in the game. Check the live interface for the current earning rate and available bonuses.</p>
+  <h2>What are rebirths?</h2><p>Rebirths are a progression feature. Review the in-game explanation to see the current requirement and what changes when you rebirth.</p>
+  <h2>Where can I see my rank?</h2><p>Check your game interface or player profile.</p>
+  <h2>Why is my progress missing?</h2><p>Check whether you are signed into the correct account. If you played as a guest, your progress may have been stored locally in the browser you used.</p>
+  <h2>Where can I find the latest changes?</h2><p>Visit the Updates & Changelog section of this wiki and check announcements on the official game website.</p>
+  <h2>Are leaderboard positions permanent?</h2><p>No. Player positions can change as players earn more Aura and progress.</p>`,
+ glossary:()=>`
+  <div class="eyebrow">REFERENCE</div><h1>Glossary</h1><p class="lead">A quick guide to words used throughout AuraClicker.</p>
+  <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+  <tr><td><strong>Aura</strong></td><td>The main progression currency in the game.</td></tr>
+  <tr><td><strong>Click</strong></td><td>The main interaction used to earn Aura.</td></tr>
+  <tr><td><strong>Upgrade</strong></td><td>An item or improvement available through the shop.</td></tr>
+  <tr><td><strong>Rebirth</strong></td><td>A progression feature that starts another stage of a run.</td></tr>
+  <tr><td><strong>Rank</strong></td><td>A progression label associated with a player's progress.</td></tr>
+  <tr><td><strong>Achievement</strong></td><td>A goal or milestone recognised by the game.</td></tr>
+  <tr><td><strong>Leaderboard</strong></td><td>A ranked list comparing player statistics.</td></tr>
+  <tr><td><strong>Guest</strong></td><td>A player using the game without signing into an account.</td></tr>
+  </tbody></table>`,
+ updates:()=>`
+  <div class="eyebrow">RELEASE NOTES</div><h1>Updates & Changelog</h1><p class="lead">A record of changes to AuraClicker and its wiki.</p>
+  <div class="callout info"><strong>Wiki launch</strong><br>This official wiki is being established as a central reference for AuraClicker guides and game information.</div>
+  <h2>Keeping this page current</h2><p>New entries should be added when a game update is released and its changes have been confirmed. Include the version or release date, a short summary and any affected game systems.</p>
+  <p>No unverified release dates or patch notes are listed.</p>`,
+ credits:()=>`
+  <div class="eyebrow">ABOUT THIS RESOURCE</div><h1>Credits</h1><p class="lead">The AuraClicker Wiki is an information resource for players of AuraClicker.</p>
+  <h2>Project</h2><p><strong style="color:#eadcff">AuraClicker</strong><br>Official game website: <a href="https://auraclicker.online" target="_blank" rel="noopener">auraclicker.online</a></p>
+  <h2>Accuracy</h2><p>Game mechanics, values and features may change over time. The live game is the authoritative source when information differs.</p>
+  <h2>Contact</h2><p>For questions or corrections, use the contact method published on the official AuraClicker website.</p>`
+};
+function card(icon,title,desc,page){return `<div class="card"><a href="${page?'?page='+page:'#'}" ${page?`data-page="${page}"`:''}><div class="card-icon">${icon}</div><h3>${title}</h3><p>${desc}</p></a></div>`}
+function row(title,desc,page){return `<a class="article-row" href="?page=${page}" data-page="${page}"><span><strong>${title}</strong><small>${desc}</small></span><span class="tag">Read guide ↗</span></a>`}
+const content=document.getElementById("content");
+function render(){
+ const requested=new URLSearchParams(location.search).get("page")||"home";
+ const page=pageInfo[requested]?requested:"home";
+ const [title,description]=pageInfo[page];
+ content.innerHTML=`<div class="eyebrow">AURACLICKER KNOWLEDGE BASE</div>${pages[page]()}<footer>⚡ AuraClicker Wiki · An unofficially styled official game reference. Game information may change as the game is updated.</footer>`;
+ document.title=`${title} | AuraClicker Wiki`;
+ document.getElementById("breadcrumb").innerHTML=`Wiki <span style="color:#62536f">/</span> <b>${title}</b>`;
+ document.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("active",a.dataset.page===page));
+ document.body.classList.remove("nav-open");
+ window.scrollTo({top:0,behavior:"instant"});
+}
+document.addEventListener("click",e=>{
+ const link=e.target.closest("[data-page]");
+ if(link){e.preventDefault();const page=link.dataset.page;history.pushState({}, "", `?page=${encodeURIComponent(page)}`);render();}
+});
+window.addEventListener("popstate",render);
+document.getElementById("menuBtn").addEventListener("click",()=>document.body.classList.toggle("nav-open"));
+document.getElementById("shade").addEventListener("click",()=>document.body.classList.remove("nav-open"));
+const search=document.getElementById("search"),results=document.getElementById("searchResults");
+search.addEventListener("input",()=>{
+ const q=search.value.trim().toLowerCase();
+ if(!q){results.classList.remove("show");results.innerHTML="";return;}
+ const matches=Object.entries(pageInfo).filter(([key,v])=>(key+" "+v.join(" ")).toLowerCase().includes(q)).slice(0,8);
+ results.innerHTML=matches.length?matches.map(([key,v])=>`<a class="search-result" href="?page=${key}" data-page="${key}">${v[0]}<small>${v[1]}</small></a>`).join(""):`<div class="search-result">No matching pages found.</div>`;
+ results.classList.add("show");
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".search-wrap"))results.classList.remove("show");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){results.classList.remove("show");document.body.classList.remove("nav-open");}});
+render();
+</script>
 </body>
 </html>
-
