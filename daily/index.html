@@ -1,1 +1,904 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuraClicker Daily</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+ --bg:#090817;
+ --panel:#17142d;
+ --purple:#a875ff;
+ --cyan:#65e9ff;
+ --pink:#ff70d5;
+ --lime:#c7ff78;
+ --text:#f4efff;
+ --muted:#aaa0c8;
+ --border:#514276;
+}
+
+* {box-sizing:border-box}
+
+body {
+ margin:0;
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'VT323',monospace;
+ font-size:23px;
+}
+
+body:before {
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.18;
+ background-image:
+ linear-gradient(#55458a 1px,transparent 1px),
+ linear-gradient(90deg,#55458a 1px,transparent 1px);
+ background-size:32px 32px;
+}
+
+button,input {font:inherit}
+button {cursor:pointer;color:inherit}
+
+.wrap {
+ width:min(940px,calc(100% - 28px));
+ margin:auto;
+ position:relative;
+ z-index:1;
+}
+
+.top {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 0;
+ color:var(--muted);
+ font-size:18px;
+}
+
+.brand {
+ font-family:'Press Start 2P';
+ font-size:10px;
+ color:var(--cyan);
+}
+
+.screen {display:none;padding:22px 0 55px}
+.screen.active {display:block}
+
+.card {
+ background:var(--panel);
+ border:3px solid var(--border);
+ box-shadow:6px 6px 0 #05040d,inset 0 0 0 2px #282044;
+ border-radius:2px;
+}
+
+.home {
+ text-align:center;
+ padding:34px 18px 38px;
+}
+
+.logo {
+ width:172px;
+ height:150px;
+ display:block;
+ margin:0 auto 20px;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 0 18px #9c54ff88);
+}
+
+h1,h2,.pixel {
+ font-family:'Press Start 2P';
+ text-transform:uppercase;
+}
+
+h1 {
+ font-size:clamp(17px,3vw,25px);
+ line-height:1.8;
+ margin:0 0 12px;
+ text-shadow:4px 4px #6336a4;
+}
+
+h2 {
+ font-size:13px;
+ line-height:1.8;
+ margin:0 0 16px;
+}
+
+p {
+ color:var(--muted);
+ line-height:1.35;
+ margin:10px 0 20px;
+}
+
+.btn {
+ border:0;
+ background:var(--purple);
+ color:#100b20;
+ padding:17px 20px;
+ font-family:'Press Start 2P';
+ font-size:11px;
+ line-height:1.8;
+ box-shadow:0 6px 0 #56328d,0 0 22px #a875ff55;
+ transition:.12s;
+}
+
+.btn:hover {
+ transform:translateY(-2px);
+ filter:brightness(1.12);
+}
+
+.btn:active {
+ transform:translateY(4px);
+ box-shadow:0 2px 0 #56328d;
+}
+
+.btn:disabled {
+ opacity:.4;
+ cursor:not-allowed;
+ transform:none;
+}
+
+.secondary {
+ background:#34294f;
+ color:white;
+ box-shadow:0 5px 0 #171126;
+}
+
+.small {font-size:9px;padding:12px 14px}
+
+.scene {
+ height:150px;
+ margin:18px 0 22px;
+ position:relative;
+ overflow:hidden;
+ background:#100d23;
+ border:3px solid #443465;
+}
+
+.scene:before {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(#17102e,#090817);
+}
+
+.stars {
+ position:absolute;
+ inset:0;
+ background-image:
+ radial-gradient(#c9a5ff 1.5px,transparent 2px),
+ radial-gradient(#65e9ff 1px,transparent 2px);
+ background-size:53px 41px,79px 61px;
+ background-position:7px 3px,25px 18px;
+}
+
+.tunnel {
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:-28px;
+ height:105px;
+ background:#34264c;
+ clip-path:polygon(0 35%,18% 10%,36% 28%,52% 0,73% 22%,100% 4%,100% 100%,0 100%);
+}
+
+.crystal {
+ position:absolute;
+ bottom:12px;
+ width:22px;
+ height:38px;
+ background:linear-gradient(90deg,#6a3fc1,#c08bff,#7041c2);
+ clip-path:polygon(50% 0,100% 28%,82% 100%,15% 100%,0 30%);
+ filter:drop-shadow(0 0 8px #a875ff);
+}
+
+.c1 {left:16%;height:31px}
+.c2 {left:28%;height:48px;bottom:8px}
+.c3 {right:22%;height:39px;bottom:9px}
+.c4 {right:12%;height:25px}
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:20px auto;
+ max-width:640px;
+}
+
+.stat {
+ padding:13px 7px;
+ background:#100e22;
+ border:2px solid #3d315f;
+}
+
+.stat b {
+ display:block;
+ color:var(--lime);
+ font-family:'Press Start 2P';
+ font-size:12px;
+ margin-bottom:9px;
+}
+
+.stat span {font-size:17px;color:var(--muted)}
+
+.gamebox {padding:22px}
+
+.qhead {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.round {
+ font-family:'Press Start 2P';
+ font-size:9px;
+ line-height:1.8;
+ color:var(--cyan);
+}
+
+.timer {
+ font-family:'Press Start 2P';
+ font-size:15px;
+ color:var(--lime);
+ border:2px solid #526b43;
+ padding:10px;
+ background:#121d1b;
+}
+
+.progress {
+ height:12px;
+ background:#090817;
+ border:2px solid var(--border);
+ margin:14px 0 19px;
+}
+
+.progress div {
+ height:100%;
+ background:linear-gradient(90deg,var(--purple),var(--cyan));
+ transition:width .25s;
+}
+
+.answerbox {
+ width:100%;
+ padding:15px 14px;
+ background:#0e0c1d;
+ border:2px solid #65518f;
+ color:white;
+ outline:none;
+ font-size:25px;
+}
+
+.answerbox:focus {
+ border-color:var(--cyan);
+ box-shadow:0 0 0 3px #65e9ff22;
+}
+
+.answerbox::placeholder {color:#71678d}
+
+.feedback {
+ padding:12px;
+ background:#100e22;
+ border:2px dashed var(--border);
+ color:var(--muted);
+ min-height:48px;
+ margin:14px 0;
+}
+
+.feedback strong {color:var(--lime)}
+
+.actions {
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.result-depth {
+ font-family:'Press Start 2P';
+ font-size:clamp(22px,5vw,38px);
+ color:var(--cyan);
+ text-shadow:4px 4px #56328d;
+ margin:18px 0;
+}
+
+.log {
+ width:100%;
+ border-collapse:collapse;
+ margin:16px 0;
+ font-size:19px;
+}
+
+.log td,.log th {
+ padding:9px 6px;
+ border-bottom:1px solid #40345e;
+ text-align:left;
+}
+
+.log th {
+ font-family:'Press Start 2P';
+ font-size:8px;
+ color:var(--muted);
+}
+
+.tier {color:var(--lime)}
+
+.reward {
+ padding:20px;
+ margin-top:22px;
+ text-align:center;
+ border-color:var(--purple);
+}
+
+.reward-amount {
+ font-family:'Press Start 2P';
+ font-size:15px;
+ color:var(--lime);
+ margin:18px 0;
+}
+
+.notice {
+ font-size:17px;
+ color:var(--muted);
+ margin-top:13px;
+}
+
+@media(max-width:560px) {
+ .stats {gap:6px}
+ .stat b {font-size:10px}
+ .home {padding:25px 12px}
+ .top {padding:14px 0}
+ .logo {width:145px;height:128px}
+ .gamebox {padding:15px}
+ .log {font-size:15px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="top">
+ <div class="brand">⚡ AURACLICKER</div>
+ <div>DAILY MINING</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="screen active">
+<div class="card home">
+
+<svg class="logo" viewBox="0 0 180 150"
+ xmlns="http://www.w3.org/2000/svg"
+ shape-rendering="crispEdges">
+
+ <rect x="72" y="5" width="36" height="12" fill="#e8d2ff"/>
+ <rect x="60" y="17" width="60" height="12" fill="#bd8aff"/>
+ <rect x="48" y="29" width="84" height="24" fill="#8e56e8"/>
+ <rect x="36" y="53" width="108" height="48" fill="#6a3bb8"/>
+ <rect x="48" y="53" width="24" height="48" fill="#d7aaff"/>
+ <rect x="72" y="29" width="12" height="72" fill="#f0dfff"/>
+ <rect x="84" y="53" width="36" height="48" fill="#a875ff"/>
+ <rect x="120" y="53" width="12" height="48" fill="#4a2a88"/>
+ <rect x="48" y="101" width="84" height="12" fill="#38245f"/>
+ <rect x="60" y="113" width="60" height="12" fill="#24183f"/>
+
+ <rect x="18" y="65" width="12" height="12" fill="#65e9ff"/>
+ <rect x="150" y="41" width="12" height="12" fill="#65e9ff"/>
+ <rect x="30" y="29" width="12" height="12" fill="#ff70d5"/>
+ <rect x="138" y="89" width="12" height="12" fill="#ff70d5"/>
+ <rect x="77" y="125" width="26" height="6" fill="#c7ff78"/>
+
+</svg>
+
+<h1>AuraClicker Daily</h1>
+
+<p>
+7 QUESTIONS. 25 SECONDS EACH.<br>
+THE RARER YOUR ANSWER, THE DEEPER YOU MINE.
+</p>
+
+<div class="scene">
+ <div class="stars"></div>
+ <div class="tunnel"></div>
+ <i class="crystal c1"></i>
+ <i class="crystal c2"></i>
+ <i class="crystal c3"></i>
+ <i class="crystal c4"></i>
+</div>
+
+<div class="stats">
+ <div class="stat"><b>07</b><span>QUESTIONS</span></div>
+ <div class="stat"><b>25s</b><span>PER ROUND</span></div>
+ <div class="stat"><b>7KM</b><span>MAX DEPTH</span></div>
+</div>
+
+<button class="btn" id="start">START MINING</button>
+
+<p class="notice">PREVIEW BUILD · FIXED QUESTIONS</p>
+
+</div>
+</section>
+
+<!-- GAME -->
+
+<section id="game" class="screen">
+<div class="card gamebox">
+
+<div class="qhead">
+ <div class="round" id="round">ROUND 1 / 7</div>
+ <div class="timer" id="timer">25</div>
+</div>
+
+<div class="progress"><div id="progress"></div></div>
+
+<div class="scene">
+ <div class="stars"></div>
+ <div class="tunnel"></div>
+ <i class="crystal c1"></i>
+ <i class="crystal c2"></i>
+ <i class="crystal c3"></i>
+ <i class="crystal c4"></i>
+</div>
+
+<h2 id="question"></h2>
+
+<p>Think beyond the obvious. The rarer your valid answer, the deeper you mine!</p>
+
+<input
+ id="answer"
+ class="answerbox"
+ type="text"
+ maxlength="70"
+ autocomplete="off"
+ placeholder="Type your answer..."
+>
+
+<div class="feedback" id="feedback">
+Your answer will be checked against the accepted-answer database.
+</div>
+
+<div class="actions">
+ <button class="btn small" id="submit">SUBMIT ANSWER</button>
+</div>
+
+<p class="notice">25 SECONDS. ONE ANSWER.</p>
+
+</div>
+</section>
+
+<!-- RESULTS -->
+
+<section id="results" class="screen">
+<div class="card gamebox" style="text-align:center">
+
+<div class="round">MINING REPORT</div>
+
+<h1 style="margin-top:14px">MINE COMPLETE!</h1>
+
+<div class="scene">
+ <div class="stars"></div>
+ <div class="tunnel"></div>
+ <i class="crystal c1"></i>
+ <i class="crystal c2"></i>
+ <i class="crystal c3"></i>
+ <i class="crystal c4"></i>
+</div>
+
+<div class="result-depth" id="depth">0M</div>
+
+<div class="round" id="score">0 / 700 POINTS</div>
+
+<table class="log">
+<thead>
+<tr>
+<th>QUESTION</th>
+<th>ANSWER</th>
+<th>TIER</th>
+<th>DEPTH</th>
+</tr>
+</thead>
+<tbody id="log"></tbody>
+</table>
+
+<div class="card reward">
+
+<div class="round" style="color:var(--lime)">
+YOUR REWARDS ARE WAITING
+</div>
+
+<h2 style="margin:15px 0">Create an AuraClicker account</h2>
+
+<p>
+Save your daily results, build a streak,
+appear on the leaderboard and claim Aura
+rewards in the full game.
+</p>
+
+<div class="reward-amount">+2,500 AURA*</div>
+
+<button class="btn" id="signup">CREATE FREE ACCOUNT</button>
+
+<p class="notice">
+Already have an account?
+<a href="#" id="login" style="color:var(--cyan)">Log in</a>
+</p>
+
+<p class="notice">
+*Illustrative reward only. Not actually credited in this preview.
+</p>
+
+</div>
+
+<p class="notice">Your run is displayed locally. Nothing is uploaded.</p>
+
+<button class="btn secondary small" id="again">
+BACK TO HOME
+</button>
+
+</div>
+</section>
+
+</main>
+</div>
+
+<script>
+
+/* ===================================
+   FIXED QUESTION AND ANSWER DATABASE
+=================================== */
+
+const questions = [
+
+{
+ q:"Name a dinosaur",
+ answers:{
+  "tyrannosaurus rex":["Plankton",10],
+  "t rex":["Plankton",10],
+  "trex":["Plankton",10],
+  "velociraptor":["Plankton",10],
+  "stegosaurus":["Schooler",30],
+  "triceratops":["Too Clever",15],
+  "ankylosaurus":["Rare",60],
+  "deinocheirus":["Deep Cut",85],
+  "irritator":["One in a Million",100],
+  "parasaurolophus":["Deep Cut",85],
+  "iguanodon":["Schooler",30],
+  "diplodocus":["Schooler",30],
+  "allosaurus":["Rare",60],
+  "compsognathus":["Deep Cut",85]
+ }
+},
+
+{
+ q:"Name a chocolate bar",
+ answers:{
+  "dairy milk":["Plankton",10],
+  "cadbury dairy milk":["Plankton",10],
+  "kitkat":["Plankton",10],
+  "kit kat":["Plankton",10],
+  "mars":["Plankton",10],
+  "snickers":["Plankton",10],
+  "wispa":["Schooler",30],
+  "boost":["Rare",60],
+  "double decker":["Deep Cut",85],
+  "curly wurly":["Too Clever",15],
+  "picnic":["Rare",60],
+  "timeout":["Schooler",30],
+  "drifter":["Deep Cut",85],
+  "frys turkish delight":["Rare",60]
+ }
+},
+
+{
+ q:"Name a country with a double letter in its name",
+ answers:{
+  "australia":["Plankton",10],
+  "cameroon":["Schooler",30],
+  "canada":["Plankton",10],
+  "finland":["Plankton",10],
+  "greece":["Schooler",30],
+  "jamaica":["Plankton",10],
+  "latvia":["Plankton",10],
+  "morocco":["Rare",60],
+  "philippines":["Rare",60],
+  "seychelles":["Deep Cut",85],
+  "switzerland":["Too Clever",15],
+  "guatemala":["Rare",60]
+ }
+},
+
+{
+ q:"Name a car manufacturer",
+ answers:{
+  "toyota":["Plankton",10],
+  "ford":["Plankton",10],
+  "volkswagen":["Plankton",10],
+  "ferrari":["Schooler",30],
+  "skoda":["Too Clever",15],
+  "koenigsegg":["Rare",60],
+  "rimac":["Deep Cut",85],
+  "wiesmann":["One in a Million",100],
+  "pagani":["Rare",60],
+  "maserati":["Schooler",30],
+  "lotus":["Schooler",30],
+  "tvr":["Deep Cut",85],
+  "polestar":["Rare",60]
+ }
+},
+
+{
+ q:"Name a fruit",
+ answers:{
+  "apple":["Plankton",10],
+  "banana":["Plankton",10],
+  "orange":["Plankton",10],
+  "mango":["Schooler",30],
+  "guava":["Rare",60],
+  "mangosteen":["Deep Cut",85],
+  "quince":["Too Clever",15],
+  "salak":["One in a Million",100],
+  "rambutan":["Deep Cut",85],
+  "jackfruit":["Rare",60],
+  "persimmon":["Rare",60],
+  "dragon fruit":["Schooler",30],
+  "pitaya":["Deep Cut",85]
+ }
+},
+
+{
+ q:"Name a sea creature",
+ answers:{
+  "shark":["Plankton",10],
+  "dolphin":["Plankton",10],
+  "octopus":["Schooler",30],
+  "manta ray":["Rare",60],
+  "nudibranch":["Deep Cut",85],
+  "hagfish":["One in a Million",100],
+  "sea cucumber":["Too Clever",15],
+  "narwhal":["Rare",60],
+  "sea urchin":["Schooler",30],
+  "nautilus":["Deep Cut",85],
+  "blobfish":["Rare",60],
+  "moray eel":["Rare",60]
+ }
+},
+
+{
+ q:"Name a video game",
+ answers:{
+  "minecraft":["Plankton",10],
+  "fortnite":["Plankton",10],
+  "roblox":["Schooler",30],
+  "terraria":["Rare",60],
+  "katamari damacy":["Deep Cut",85],
+  "stardew valley":["Too Clever",15],
+  "chicory a colorful tale":["One in a Million",100],
+  "celeste":["Rare",60],
+  "outer wilds":["Deep Cut",85],
+  "undertale":["Schooler",30],
+  "hollow knight":["Rare",60],
+  "fez":["Deep Cut",85],
+  "factorio":["Rare",60]
+ }
+}
+
+];
+
+/* ===================================
+   GAME ENGINE
+=================================== */
+
+let index=0;
+let results=[];
+let remaining=25;
+let clock=null;
+let locked=false;
+
+const $ = id => document.getElementById(id);
+
+function normalize(value) {
+ return value.toLowerCase()
+ .trim()
+ .normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"")
+ .replace(/[^a-z0-9 ]/g,"")
+ .replace(/\s+/g," ");
+}
+
+function show(id) {
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+ $(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function start() {
+ index=0;
+ results=[];
+ show("game");
+ render();
+}
+
+function render() {
+
+ clearInterval(clock);
+
+ locked=false;
+ remaining=25;
+
+ const q=questions[index];
+
+ $("round").textContent=`ROUND ${index+1} / 7`;
+ $("timer").textContent=remaining;
+ $("question").textContent=q.q;
+
+ $("answer").value="";
+ $("answer").disabled=false;
+
+ $("submit").disabled=false;
+ $("submit").textContent="SUBMIT ANSWER";
+
+ $("feedback").textContent=
+ "Your answer will be checked against the accepted-answer database.";
+
+ $("progress").querySelector("div").style.width=
+ `${index/7*100}%`;
+
+ $("answer").focus();
+
+ clock=setInterval(()=>{
+  remaining--;
+  $("timer").textContent=remaining;
+
+  if(remaining<=0) {
+   resolve("",true);
+  }
+
+ },1000);
+}
+
+function resolve(raw,timeout=false) {
+
+ if(locked) return;
+
+ locked=true;
+ clearInterval(clock);
+
+ const q=questions[index];
+ const key=normalize(raw);
+ const match=q.answers[key];
+
+ let result;
+
+ if(match) {
+
+  result={
+   q:q.q,
+   answer:raw.trim(),
+   tier:match[0],
+   points:match[1]
+  };
+
+  $("feedback").innerHTML=
+   `<strong>${match[0]} · ${match[1]} POINTS</strong>
+   · ${(match[1]*10).toLocaleString()}m mined`;
+
+ } else {
+
+  result={
+   q:q.q,
+   answer:raw.trim()||"No answer",
+   tier:"Miss",
+   points:0
+  };
+
+  $("feedback").innerHTML=timeout
+   ? "<strong>TIME'S UP · MISS</strong> · No depth gained"
+   : "<strong>NOT RECOGNISED · MISS</strong> · This answer isn't in the demo database.";
+
+ }
+
+ results.push(result);
+
+ $("answer").disabled=true;
+ $("submit").textContent=
+ index===6?"VIEW MINING REPORT":"NEXT QUESTION";
+
+ $("submit").onclick=next;
+
+}
+
+function next() {
+
+ if(!locked) return;
+
+ index++;
+
+ if(index>=questions.length) {
+  finish();
+  return;
+ }
+
+ render();
+
+}
+
+function finish() {
+
+ clearInterval(clock);
+
+ const total=results.reduce((n,r)=>n+r.points,0);
+
+ $("depth").textContent=
+ (total*10).toLocaleString()+"M";
+
+ $("score").textContent=
+ `${total} / 700 POINTS`;
+
+ $("progress").querySelector("div").style.width="100%";
+
+ $("log").innerHTML=results.map(r=>`
+  <tr>
+   <td>${escapeHtml(r.q)}</td>
+   <td>${escapeHtml(r.answer)}</td>
+   <td class="tier">${r.tier}</td>
+   <td>${(r.points*10).toLocaleString()}m</td>
+  </tr>
+ `).join("");
+
+ show("results");
+
+}
+
+function escapeHtml(s) {
+ return s.replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+/* ===================================
+   BUTTONS
+=================================== */
+
+$("start").onclick=start;
+
+$("submit").onclick=()=>{
+ resolve($("answer").value);
+};
+
+$("answer").addEventListener("keydown",e=>{
+ if(e.key==="Enter") {
+  resolve($("answer").value);
+ }
+});
+
+$("again").onclick=()=>{
+ show("home");
+};
+
+$("signup").onclick=()=>{
+ alert("Preview only: connect this button to AuraClicker registration.");
+};
+
+$("login").onclick=e=>{
+ e.preventDefault();
+ alert("Preview only: connect this to AuraClicker login.");
+};
+
+</script>
+</body>
+</html>
+
