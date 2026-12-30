@@ -1,0 +1,37 @@
+import { easeInOut } from './presentation.mjs';
+const mix=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const seed=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453123;return v-Math.floor(v)};
+export class Ocean {
+  constructor(canvas,mascot){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});this.mascot=mascot;this.phase='intro';this.depth=0;this.target=0;this.cameraDepth=-45;this.cameraTarget=-45;this.active=0;this.targetActive=0;this.time=0;this.particles=[];this.fx=null;this.lowPower=false;this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;this.last=0;this.mx=.72;this.my=.66;this.resize();this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas);requestAnimationFrame(t=>this.tick(t));}
+  layout(){const mobile=this.w<700,rail=this.w>=1200?180:0,bottom=mobile?50:90;return{mobile,rail,bottom,height:this.h-bottom,left:rail,width:this.w-rail*2,center:this.w/2-24};}
+  resize(){const ph=this.h,pw=this.w;this.w=this.canvas.clientWidth;this.h=this.canvas.clientHeight;this.canvas.width=Math.ceil(this.w/2);this.canvas.height=Math.ceil(this.h/2);this.ctx.setTransform(.5,0,0,.5,0,0);this.ctx.imageSmoothingEnabled=false;if(ph&&(ph!==this.h||pw!==this.w)&&['preview','answering'].includes(this.phase)){const l=this.layout(),ch=document.getElementById('prompt-card')?.offsetHeight||180;this.roundAnchor=Math.max(8,Math.min(l.mobile?175:210,(l.height-80-ch)/2));this.cameraDepth=this.cameraTarget=(this.roundBase||0)+(l.height/2-this.roundAnchor)/2;this.cameraJob=null;}this.draw();}
+  moveCamera(to,duration=2200,ease=easeInOut){this.cameraTarget=to;this.cameraJob={from:this.cameraDepth,to,start:performance.now(),duration:this.reduced?1:duration,ease};}
+  setPhase(p){this.phase=p;this.targetActive=p==='intro'||p==='done'?0:1;if(p==='intro')this.moveCamera(-45,700);}
+  setDepth(v){this.target=v;if(!['plunge','surface'].includes(this.phase)){this.depth=v;if(this.phase==='landed')this.moveCamera(v+30,500);}}
+  round(depth){this.target=depth;this.depth=depth;this.fx=null;this.roundBase=depth;const l=this.layout(),ch=document.getElementById('prompt-card')?.offsetHeight||180;this.roundAnchor=Math.max(8,Math.min(l.mobile?175:210,(l.height-80-ch)/2));this.moveCamera(depth+(l.height/2-this.roundAnchor)/2,2200);}
+  drop(old,result,p){this.cameraJob=null;this.fx={tier:result.tier,progress:p,startDepth:old,resultDepth:old+result.score*10};const e=easeInOut(p);this.cameraDepth=mix(old+120,old+result.score*10+30,e);this.cameraTarget=old+result.score*10+30;this.depth=result.tier==='krillion'?old:mix(old,old+result.score*10,e);this.target=old+result.score*10;}
+  typeAt(x,y,n=2){if(this.reduced)return;for(let i=0;i<n;i++)this.particles.push({x:x+(Math.random()-.5)*8,y:y+Math.random()*10,vx:(Math.random()-.5)*8,vy:-30-Math.random()*20,life:1,color:'#b86bff'});}
+  burst(color='#b86bff',n=30){if(this.reduced)return;const l=this.layout();for(let i=0;i<(this.lowPower?n/3:n);i++)this.particles.push({x:l.center,y:l.height/2-60,vx:(Math.random()-.5)*220,vy:(Math.random()-.5)*240-40,life:1,color});}
+  tick(now){const dt=Math.min(.05,(now-this.last)/1000||.016);if(!document.hidden&&(!this.lowPower||now-this.last>=50)){this.dt=dt;this.last=now;this.time+=this.reduced?0:dt;if(this.cameraJob){const j=this.cameraJob,t=clamp((now-j.start)/j.duration,0,1);this.cameraDepth=mix(j.from,j.to,j.ease(t));if(t===1)this.cameraJob=null;}this.active=mix(this.active,this.targetActive,1-Math.exp(-3.6*dt));for(const p of this.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=55*dt;p.life-=dt*.7;}this.particles=this.particles.filter(p=>p.life>0);this.draw();}requestAnimationFrame(t=>this.tick(t));}
+  crystal(x,y,s,color='#b86bff'){const c=this.ctx;c.save();c.translate(Math.round(x),Math.round(y));c.scale(s,s);c.fillStyle='#10091d';c.fillRect(-8,3,17,5);c.fillStyle=color;c.beginPath();c.moveTo(-7,2);c.lineTo(-5,-8);c.lineTo(0,-16);c.lineTo(6,-7);c.lineTo(8,2);c.closePath();c.fill();c.fillStyle='#f4d8ff';c.fillRect(-1,-12,2,10);c.fillStyle='#6e35a8';c.fillRect(3,-6,2,7);c.restore();}
+  support(x,y,w){const c=this.ctx;c.fillStyle='#24132d';c.fillRect(x,y,w,7);c.fillRect(x,y,7,70);c.fillRect(x+w-7,y,7,70);c.fillStyle='#75452f';c.fillRect(x+4,y+4,w-8,3);c.fillRect(x+4,y+4,3,62);c.fillRect(x+w-7,y+4,3,62);c.fillStyle='#b47a48';c.fillRect(x+10,y+10,3,3);c.fillRect(x+w-13,y+10,3,3);}
+  draw(){const c=this.ctx;if(!c)return;const w=this.w,h=this.h,t=this.time,l=this.layout(),worldY=d=>l.height/2+(d-this.cameraDepth)*2,cam=this.cameraDepth;c.fillStyle='#090713';c.fillRect(0,0,w,h);
+    const glow=c.createRadialGradient(w*.5,l.height*.42,20,w*.5,l.height*.42,w*.75);glow.addColorStop(0,'#30164d');glow.addColorStop(.55,'#160d27');glow.addColorStop(1,'#090713');c.fillStyle=glow;c.fillRect(0,0,w,l.height);
+    // Mine walls and layered stone strata.
+    c.fillStyle='#120d1c';c.fillRect(0,0,w,l.height);
+    for(let side=0;side<2;side++){const x=side? w-82:0,ww=82;c.fillStyle='#24172e';c.fillRect(x,0,ww,l.height);for(let y=-100;y<l.height+120;y+=38){const yy=((y+cam*1.4)%(l.height+100)+(l.height+100))%(l.height+100)-50;c.fillStyle=side?'#382344':'#30203a';c.fillRect(x+(side?0:8),yy,ww-8,3);c.fillStyle='#0b0812';c.fillRect(x+(side?12:0),yy+12,ww-12,2);}}
+    // Repeating timber supports give a convincing shaft as the camera descends.
+    for(let d=Math.floor((cam-250)/180)*180;d<cam+650;d+=180){const y=worldY(d);if(y<-100||y>l.height+100)continue;this.support(78,y,w-156,70);}
+    // Ore seams and crystals are anchored to world depth so they move with the camera.
+    for(let i=0;i<42;i++){const d=Math.floor((cam-350)/95)*95+i*95, y=worldY(d),side=i%2, x=side? w-120-seed(i+11)*42:92+seed(i+11)*42;if(y<-60||y>l.height+60)continue;c.fillStyle=i%3?'#4a3158':'#59406a';c.fillRect(x-18,y+8,42,5);c.fillRect(x-10,y+3,28,5);this.crystal(x,y+3,0.7+seed(i+90)*.8,['#b86bff','#8de65b','#54d9ef','#e77bff'][i%4]);}
+    // Suspended dust and tiny glints.
+    for(let i=0;i<(this.lowPower?55:150);i++){const x=seed(i+91)*w,yy=((seed(i+331)*l.height+t*(5+seed(i)*10)+cam*.4)%l.height+l.height)%l.height;c.fillStyle=`rgba(218,185,255,${.08+seed(i+2)*.25})`;c.fillRect(x,yy,seed(i+20)>.8?2:1,seed(i+20)>.8?2:1);}
+    // Mine floor appears at the maximum depth.
+    if(cam>3200){const fy=worldY(7000);c.fillStyle='#24152d';c.fillRect(80,fy,w-160,l.height-fy);for(let x=90;x<w-90;x+=22){c.fillStyle='#49304f';c.fillRect(x,fy+8,14,4);}}
+    // Depth ruler remains, now labelled as metres mined.
+    const rx=w-l.rail-14;c.strokeStyle='#a18bb9aa';c.fillStyle='#cbb7df';c.font='13px VT323';c.textAlign='right';c.beginPath();c.moveTo(rx,0);c.lineTo(rx,l.height);c.stroke();const min=Math.max(0,Math.floor((cam-l.height/4)/10)*10),max=cam+l.height/4;for(let d=min;d<=max;d+=10){const y=worldY(d);if(y<0||y>l.height)continue;const sz=d%100===0?16:d%50===0?10:5;c.beginPath();c.moveTo(rx-sz,y);c.lineTo(rx,y);c.stroke();if(d%100===0){c.fillText(d.toLocaleString('en-US')+'m',rx-20,y+4);}}
+    for(const p of this.particles){c.globalAlpha=Math.max(0,p.life);c.fillStyle=p.color;c.fillRect(p.x,p.y,3,3);}c.globalAlpha=1;
+    const target={x:w*(.5+Math.sin(t*.6)*.13),y:l.height*.66+Math.sin(t*1.3)*12},f=1-Math.exp(-2.6*(this.dt||.016));this.mx=mix(this.mx*w,target.x,f)/w;this.my=mix(this.my*h,target.y,f)/h;const size=this.phase==='landed'&&this.fx?.tier==='krillion'?82:64;this.mascot.style.width=size+'px';this.mascot.style.height=size+'px';this.mascot.style.left=(this.mx*w-size/2)+'px';this.mascot.style.top=(this.my*h-size/2)+'px';this.mascot.style.transform='none';
+  }
+}
